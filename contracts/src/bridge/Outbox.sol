@@ -29,8 +29,21 @@ contract Outbox is DelegateCallAware, IOutbox {
     L2ToL1Context internal context;
     uint128 public constant OUTBOX_VERSION = 2;
 
+    modifier outboxIsRunning() {
+        if(context.l2Block == type(uint128).max) revert OutboxNotStart();
+        _;
+    }
+
     function initialize(address _rollup, IBridge _bridge) external onlyDelegated {
         if (rollup != address(0)) revert AlreadyInit();
+        bytes32 initialBytes = keccak256(abi.encode(block.timestamp));
+        context = L2ToL1Context({
+            l2Block: type(uint128).max,
+            l1Block: type(uint128).max,
+            timestamp: type(uint128).max,
+            outputId: initialBytes,
+            sender: address(this)
+        });
         rollup = _rollup;
         bridge = _bridge;
     }
@@ -44,19 +57,19 @@ contract Outbox is DelegateCallAware, IOutbox {
     /// @notice When l2ToL1Sender returns a nonzero address, the message was originated by an L2 account
     /// When the return value is zero, that means this is a system message
     /// @dev the l2ToL1Sender behaves as the tx.origin, the msg.sender should be validated to protect against reentrancies
-    function l2ToL1Sender() external view override returns (address) {
+    function l2ToL1Sender() external view override outboxIsRunning returns (address) {
         return context.sender;
     }
 
-    function l2ToL1Block() external view override returns (uint256) {
+    function l2ToL1Block() external view override outboxIsRunning returns (uint256) {
         return uint256(context.l2Block);
     }
 
-    function l2ToL1EthBlock() external view override returns (uint256) {
+    function l2ToL1EthBlock() external view override outboxIsRunning returns (uint256) {
         return uint256(context.l1Block);
     }
 
-    function l2ToL1Timestamp() external view override returns (uint256) {
+    function l2ToL1Timestamp() external view override outboxIsRunning returns (uint256) {
         return uint256(context.timestamp);
     }
 
@@ -65,7 +78,7 @@ contract Outbox is DelegateCallAware, IOutbox {
         return 0;
     }
 
-    function l2ToL1OutputId() external view override returns (bytes32) {
+    function l2ToL1OutputId() external view override outboxIsRunning returns (bytes32) {
         return context.outputId;
     }
 
