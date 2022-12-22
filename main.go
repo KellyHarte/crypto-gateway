@@ -168,26 +168,59 @@ func (s *server) startBackgroundRoutines(ctx context.Context, cfg *config) {
 	log.Infof("Started application background routines successfully with config %+v", s.cfg)
 }
 
+type event struct {
+	Typ      string `json:"typ"`
+	Contents string `json:"contents"`
+}
+
 func (s *server) sendChainEventsToClients(
 	ctx context.Context,
 	chalEvs <-chan protocol.ChallengeEvent,
 	chainEvs <-chan protocol.AssertionChainEvent,
 ) {
-	t := time.NewTicker(time.Second)
-	defer t.Stop()
 	for {
 		select {
 		case ev := <-chalEvs:
 			log.Infof("Got challenge event: %+T, and %+v", ev, ev)
-		case ev := <-chainEvs:
-			log.Infof("Got chain event: %+T, and %+v", ev, ev)
-		case <-t.C:
 			s.lock.RLock()
+			eventToSend := &event{
+				Typ:      fmt.Sprintf("%+T", ev),
+				Contents: fmt.Sprintf("%+v", ev),
+			}
+			enc, err := json.Marshal(eventToSend)
+			if err != nil {
+				log.Error(err)
+				continue
+			}
+
 			// send to every client that is currently connected
 			for client := range s.wsClients {
-				err := client.WriteMessage(websocket.TextMessage, []byte("hi"))
+				err := client.WriteMessage(websocket.TextMessage, enc)
 				if err != nil {
-					log.Printf("Websocket error: %s", err)
+					log.Errorf("Websocket error: %s", err)
+					client.Close()
+					delete(s.wsClients, client)
+				}
+			}
+			s.lock.RUnlock()
+		case ev := <-chainEvs:
+			log.Infof("Got chain event: %+T, and %+v", ev, ev)
+			s.lock.RLock()
+			eventToSend := &event{
+				Typ:      fmt.Sprintf("%+T", ev),
+				Contents: fmt.Sprintf("%+v", ev),
+			}
+			enc, err := json.Marshal(eventToSend)
+			if err != nil {
+				log.Error(err)
+				continue
+			}
+
+			// send to every client that is currently connected
+			for client := range s.wsClients {
+				err := client.WriteMessage(websocket.TextMessage, enc)
+				if err != nil {
+					log.Errorf("Websocket error: %s", err)
 					client.Close()
 					delete(s.wsClients, client)
 				}
@@ -215,7 +248,7 @@ func (s *server) registerRoutes(e *echo.Echo) {
 
 	// API triggers of validator actions, such as leaf creation at a validator's
 	// latest height via the web app.
-	e.POST("/api/assertions/create", s.triggerAssertionCreation)
+	e.POST("/api/assertions", s.triggerAssertionCreation)
 }
 
 func initializeSystem(
