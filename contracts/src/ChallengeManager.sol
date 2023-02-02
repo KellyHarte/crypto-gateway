@@ -12,20 +12,18 @@ import {
 } from "./DataEntities.sol";
 
 library ChallengeVertexLib {
-    function newRoot() internal pure returns (ChallengeVertex memory) {
+    function newRoot(bytes32 historyCommitment) internal pure returns (ChallengeVertex memory) {
         // CHRIS: TODO: the root should have a height 1 and should inherit the state commitment from above right?
         return ChallengeVertex({
             predecessorId: 0,
             successionChallenge: 0,
-            historyCommitment: 0, // CHRIS: TODO: this isnt correct - we should compute this from the claim apparently
+            historyCommitment: historyCommitment, // CHRIS: TODO: this isnt correct - we should compute this from the claim apparently
             height: 0, // CHRIS: TODO: this should be 1 from the spec/paper - DIFF to paper - also in the id
             claimId: 0, // CHRIS: TODO: should this be a reference to the assertion on which this challenge is based? 2-way link?
             status: Status.Confirmed,
             staker: address(0),
-            presumptiveSuccessorId: 0, // we dont know who the presumptive successor was
-            presumptiveSuccessorLastUpdated: 0, // CHRIS: TODO: maybe we wanna update this?
-            // but when adding a new leaf if the presumptive successor is still 0, then we say that the
-            // CHRIS: TODO: although this migh violate an invariant about lowest height
+            presumptiveSuccessorId: 0,
+            presumptiveSuccessorLastUpdated: 0, // CHRIS: TODO: maybe we wanna update this? We should set it as the start time? or are we gonna do special stuff for root?
             flushedPsTime: 0, // always zero for the root
             lowestHeightSucessorId: 0
         });
@@ -538,7 +536,11 @@ abstract contract ChallengeManager is IChallengeManager {
     function createChallenge(bytes32 predecessorId) public returns (bytes32) {
         require(msg.sender == challengeCreator, "Only challenge creator can create challenges");
         bytes32 rootId = ChallengeVertexLib.id(predecessorId, 0);
-        vertices[rootId][rootId] = ChallengeVertexLib.newRoot();
+
+        // CHRIS: TODO: we could be more consistent with the root here - it cannot be the same as a vertex id?
+        
+        vertices[predecessorId][rootId] = ChallengeVertexLib.newRoot(predecessorId);
+        challenges[predecessorId].rootId = rootId;
         return rootId;
     }
 
