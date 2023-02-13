@@ -9440,179 +9440,6 @@ func (_AssertionChain *AssertionChainTransactorSession) UpdateChallengeManager(_
 	return _AssertionChain.Contract.UpdateChallengeManager(&_AssertionChain.TransactOpts, _challengeManager)
 }
 
-// AssertionLibMetaData contains all meta data concerning the AssertionLib contract.
-var AssertionLibMetaData = &bind.MetaData{
-	ABI: "[]",
-	Bin: "0x60566037600b82828239805160001a607314602a57634e487b7160e01b600052600060045260246000fd5b30600052607381538281f3fe73000000000000000000000000000000000000000030146080604052600080fdfea26469706673582212202965f8afb99cb66dd1c7367cf124d5585910a684a57fd96e6aa4c8d350f1efe164736f6c63430008110033",
-}
-
-// AssertionLibABI is the input ABI used to generate the binding from.
-// Deprecated: Use AssertionLibMetaData.ABI instead.
-var AssertionLibABI = AssertionLibMetaData.ABI
-
-// AssertionLibBin is the compiled bytecode used for deploying new contracts.
-// Deprecated: Use AssertionLibMetaData.Bin instead.
-var AssertionLibBin = AssertionLibMetaData.Bin
-
-// DeployAssertionLib deploys a new Ethereum contract, binding an instance of AssertionLib to it.
-func DeployAssertionLib(auth *bind.TransactOpts, backend bind.ContractBackend) (common.Address, *types.Transaction, *AssertionLib, error) {
-	parsed, err := AssertionLibMetaData.GetAbi()
-	if err != nil {
-		return common.Address{}, nil, nil, err
-	}
-	if parsed == nil {
-		return common.Address{}, nil, nil, errors.New("GetABI returned nil")
-	}
-
-	address, tx, contract, err := bind.DeployContract(auth, *parsed, common.FromHex(AssertionLibBin), backend)
-	if err != nil {
-		return common.Address{}, nil, nil, err
-	}
-	return address, tx, &AssertionLib{AssertionLibCaller: AssertionLibCaller{contract: contract}, AssertionLibTransactor: AssertionLibTransactor{contract: contract}, AssertionLibFilterer: AssertionLibFilterer{contract: contract}}, nil
-}
-
-// AssertionLib is an auto generated Go binding around an Ethereum contract.
-type AssertionLib struct {
-	AssertionLibCaller     // Read-only binding to the contract
-	AssertionLibTransactor // Write-only binding to the contract
-	AssertionLibFilterer   // Log filterer for contract events
-}
-
-// AssertionLibCaller is an auto generated read-only Go binding around an Ethereum contract.
-type AssertionLibCaller struct {
-	contract *bind.BoundContract // Generic contract wrapper for the low level calls
-}
-
-// AssertionLibTransactor is an auto generated write-only Go binding around an Ethereum contract.
-type AssertionLibTransactor struct {
-	contract *bind.BoundContract // Generic contract wrapper for the low level calls
-}
-
-// AssertionLibFilterer is an auto generated log filtering Go binding around an Ethereum contract events.
-type AssertionLibFilterer struct {
-	contract *bind.BoundContract // Generic contract wrapper for the low level calls
-}
-
-// AssertionLibSession is an auto generated Go binding around an Ethereum contract,
-// with pre-set call and transact options.
-type AssertionLibSession struct {
-	Contract     *AssertionLib     // Generic contract binding to set the session for
-	CallOpts     bind.CallOpts     // Call options to use throughout this session
-	TransactOpts bind.TransactOpts // Transaction auth options to use throughout this session
-}
-
-// AssertionLibCallerSession is an auto generated read-only Go binding around an Ethereum contract,
-// with pre-set call options.
-type AssertionLibCallerSession struct {
-	Contract *AssertionLibCaller // Generic contract caller binding to set the session for
-	CallOpts bind.CallOpts       // Call options to use throughout this session
-}
-
-// AssertionLibTransactorSession is an auto generated write-only Go binding around an Ethereum contract,
-// with pre-set transact options.
-type AssertionLibTransactorSession struct {
-	Contract     *AssertionLibTransactor // Generic contract transactor binding to set the session for
-	TransactOpts bind.TransactOpts       // Transaction auth options to use throughout this session
-}
-
-// AssertionLibRaw is an auto generated low-level Go binding around an Ethereum contract.
-type AssertionLibRaw struct {
-	Contract *AssertionLib // Generic contract binding to access the raw methods on
-}
-
-// AssertionLibCallerRaw is an auto generated low-level read-only Go binding around an Ethereum contract.
-type AssertionLibCallerRaw struct {
-	Contract *AssertionLibCaller // Generic read-only contract binding to access the raw methods on
-}
-
-// AssertionLibTransactorRaw is an auto generated low-level write-only Go binding around an Ethereum contract.
-type AssertionLibTransactorRaw struct {
-	Contract *AssertionLibTransactor // Generic write-only contract binding to access the raw methods on
-}
-
-// NewAssertionLib creates a new instance of AssertionLib, bound to a specific deployed contract.
-func NewAssertionLib(address common.Address, backend bind.ContractBackend) (*AssertionLib, error) {
-	contract, err := bindAssertionLib(address, backend, backend, backend)
-	if err != nil {
-		return nil, err
-	}
-	return &AssertionLib{AssertionLibCaller: AssertionLibCaller{contract: contract}, AssertionLibTransactor: AssertionLibTransactor{contract: contract}, AssertionLibFilterer: AssertionLibFilterer{contract: contract}}, nil
-}
-
-// NewAssertionLibCaller creates a new read-only instance of AssertionLib, bound to a specific deployed contract.
-func NewAssertionLibCaller(address common.Address, caller bind.ContractCaller) (*AssertionLibCaller, error) {
-	contract, err := bindAssertionLib(address, caller, nil, nil)
-	if err != nil {
-		return nil, err
-	}
-	return &AssertionLibCaller{contract: contract}, nil
-}
-
-// NewAssertionLibTransactor creates a new write-only instance of AssertionLib, bound to a specific deployed contract.
-func NewAssertionLibTransactor(address common.Address, transactor bind.ContractTransactor) (*AssertionLibTransactor, error) {
-	contract, err := bindAssertionLib(address, nil, transactor, nil)
-	if err != nil {
-		return nil, err
-	}
-	return &AssertionLibTransactor{contract: contract}, nil
-}
-
-// NewAssertionLibFilterer creates a new log filterer instance of AssertionLib, bound to a specific deployed contract.
-func NewAssertionLibFilterer(address common.Address, filterer bind.ContractFilterer) (*AssertionLibFilterer, error) {
-	contract, err := bindAssertionLib(address, nil, nil, filterer)
-	if err != nil {
-		return nil, err
-	}
-	return &AssertionLibFilterer{contract: contract}, nil
-}
-
-// bindAssertionLib binds a generic wrapper to an already deployed contract.
-func bindAssertionLib(address common.Address, caller bind.ContractCaller, transactor bind.ContractTransactor, filterer bind.ContractFilterer) (*bind.BoundContract, error) {
-	parsed, err := abi.JSON(strings.NewReader(AssertionLibABI))
-	if err != nil {
-		return nil, err
-	}
-	return bind.NewBoundContract(address, parsed, caller, transactor, filterer), nil
-}
-
-// Call invokes the (constant) contract method with params as input values and
-// sets the output to result. The result type might be a single field for simple
-// returns, a slice of interfaces for anonymous returns and a struct for named
-// returns.
-func (_AssertionLib *AssertionLibRaw) Call(opts *bind.CallOpts, result *[]interface{}, method string, params ...interface{}) error {
-	return _AssertionLib.Contract.AssertionLibCaller.contract.Call(opts, result, method, params...)
-}
-
-// Transfer initiates a plain transaction to move funds to the contract, calling
-// its default method if one is available.
-func (_AssertionLib *AssertionLibRaw) Transfer(opts *bind.TransactOpts) (*types.Transaction, error) {
-	return _AssertionLib.Contract.AssertionLibTransactor.contract.Transfer(opts)
-}
-
-// Transact invokes the (paid) contract method with params as input values.
-func (_AssertionLib *AssertionLibRaw) Transact(opts *bind.TransactOpts, method string, params ...interface{}) (*types.Transaction, error) {
-	return _AssertionLib.Contract.AssertionLibTransactor.contract.Transact(opts, method, params...)
-}
-
-// Call invokes the (constant) contract method with params as input values and
-// sets the output to result. The result type might be a single field for simple
-// returns, a slice of interfaces for anonymous returns and a struct for named
-// returns.
-func (_AssertionLib *AssertionLibCallerRaw) Call(opts *bind.CallOpts, result *[]interface{}, method string, params ...interface{}) error {
-	return _AssertionLib.Contract.contract.Call(opts, result, method, params...)
-}
-
-// Transfer initiates a plain transaction to move funds to the contract, calling
-// its default method if one is available.
-func (_AssertionLib *AssertionLibTransactorRaw) Transfer(opts *bind.TransactOpts) (*types.Transaction, error) {
-	return _AssertionLib.Contract.contract.Transfer(opts)
-}
-
-// Transact invokes the (paid) contract method with params as input values.
-func (_AssertionLib *AssertionLibTransactorRaw) Transact(opts *bind.TransactOpts, method string, params ...interface{}) (*types.Transaction, error) {
-	return _AssertionLib.Contract.contract.Transact(opts, method, params...)
-}
-
 // AssertionNodeLibMetaData contains all meta data concerning the AssertionNodeLib contract.
 var AssertionNodeLibMetaData = &bind.MetaData{
 	ABI: "[]",
@@ -21647,179 +21474,6 @@ func (_ChallengeVertexLib *ChallengeVertexLibTransactorRaw) Transact(opts *bind.
 	return _ChallengeVertexLib.Contract.contract.Transact(opts, method, params...)
 }
 
-// ChallengeVertexMappingLibMetaData contains all meta data concerning the ChallengeVertexMappingLib contract.
-var ChallengeVertexMappingLibMetaData = &bind.MetaData{
-	ABI: "[]",
-	Bin: "0x60566037600b82828239805160001a607314602a57634e487b7160e01b600052600060045260246000fd5b30600052607381538281f3fe73000000000000000000000000000000000000000030146080604052600080fdfea2646970667358221220933ca1f213bb08d42d6060a9e4891a571dda1a220f6dcf9605d6f7aa9bc87fad64736f6c63430008110033",
-}
-
-// ChallengeVertexMappingLibABI is the input ABI used to generate the binding from.
-// Deprecated: Use ChallengeVertexMappingLibMetaData.ABI instead.
-var ChallengeVertexMappingLibABI = ChallengeVertexMappingLibMetaData.ABI
-
-// ChallengeVertexMappingLibBin is the compiled bytecode used for deploying new contracts.
-// Deprecated: Use ChallengeVertexMappingLibMetaData.Bin instead.
-var ChallengeVertexMappingLibBin = ChallengeVertexMappingLibMetaData.Bin
-
-// DeployChallengeVertexMappingLib deploys a new Ethereum contract, binding an instance of ChallengeVertexMappingLib to it.
-func DeployChallengeVertexMappingLib(auth *bind.TransactOpts, backend bind.ContractBackend) (common.Address, *types.Transaction, *ChallengeVertexMappingLib, error) {
-	parsed, err := ChallengeVertexMappingLibMetaData.GetAbi()
-	if err != nil {
-		return common.Address{}, nil, nil, err
-	}
-	if parsed == nil {
-		return common.Address{}, nil, nil, errors.New("GetABI returned nil")
-	}
-
-	address, tx, contract, err := bind.DeployContract(auth, *parsed, common.FromHex(ChallengeVertexMappingLibBin), backend)
-	if err != nil {
-		return common.Address{}, nil, nil, err
-	}
-	return address, tx, &ChallengeVertexMappingLib{ChallengeVertexMappingLibCaller: ChallengeVertexMappingLibCaller{contract: contract}, ChallengeVertexMappingLibTransactor: ChallengeVertexMappingLibTransactor{contract: contract}, ChallengeVertexMappingLibFilterer: ChallengeVertexMappingLibFilterer{contract: contract}}, nil
-}
-
-// ChallengeVertexMappingLib is an auto generated Go binding around an Ethereum contract.
-type ChallengeVertexMappingLib struct {
-	ChallengeVertexMappingLibCaller     // Read-only binding to the contract
-	ChallengeVertexMappingLibTransactor // Write-only binding to the contract
-	ChallengeVertexMappingLibFilterer   // Log filterer for contract events
-}
-
-// ChallengeVertexMappingLibCaller is an auto generated read-only Go binding around an Ethereum contract.
-type ChallengeVertexMappingLibCaller struct {
-	contract *bind.BoundContract // Generic contract wrapper for the low level calls
-}
-
-// ChallengeVertexMappingLibTransactor is an auto generated write-only Go binding around an Ethereum contract.
-type ChallengeVertexMappingLibTransactor struct {
-	contract *bind.BoundContract // Generic contract wrapper for the low level calls
-}
-
-// ChallengeVertexMappingLibFilterer is an auto generated log filtering Go binding around an Ethereum contract events.
-type ChallengeVertexMappingLibFilterer struct {
-	contract *bind.BoundContract // Generic contract wrapper for the low level calls
-}
-
-// ChallengeVertexMappingLibSession is an auto generated Go binding around an Ethereum contract,
-// with pre-set call and transact options.
-type ChallengeVertexMappingLibSession struct {
-	Contract     *ChallengeVertexMappingLib // Generic contract binding to set the session for
-	CallOpts     bind.CallOpts              // Call options to use throughout this session
-	TransactOpts bind.TransactOpts          // Transaction auth options to use throughout this session
-}
-
-// ChallengeVertexMappingLibCallerSession is an auto generated read-only Go binding around an Ethereum contract,
-// with pre-set call options.
-type ChallengeVertexMappingLibCallerSession struct {
-	Contract *ChallengeVertexMappingLibCaller // Generic contract caller binding to set the session for
-	CallOpts bind.CallOpts                    // Call options to use throughout this session
-}
-
-// ChallengeVertexMappingLibTransactorSession is an auto generated write-only Go binding around an Ethereum contract,
-// with pre-set transact options.
-type ChallengeVertexMappingLibTransactorSession struct {
-	Contract     *ChallengeVertexMappingLibTransactor // Generic contract transactor binding to set the session for
-	TransactOpts bind.TransactOpts                    // Transaction auth options to use throughout this session
-}
-
-// ChallengeVertexMappingLibRaw is an auto generated low-level Go binding around an Ethereum contract.
-type ChallengeVertexMappingLibRaw struct {
-	Contract *ChallengeVertexMappingLib // Generic contract binding to access the raw methods on
-}
-
-// ChallengeVertexMappingLibCallerRaw is an auto generated low-level read-only Go binding around an Ethereum contract.
-type ChallengeVertexMappingLibCallerRaw struct {
-	Contract *ChallengeVertexMappingLibCaller // Generic read-only contract binding to access the raw methods on
-}
-
-// ChallengeVertexMappingLibTransactorRaw is an auto generated low-level write-only Go binding around an Ethereum contract.
-type ChallengeVertexMappingLibTransactorRaw struct {
-	Contract *ChallengeVertexMappingLibTransactor // Generic write-only contract binding to access the raw methods on
-}
-
-// NewChallengeVertexMappingLib creates a new instance of ChallengeVertexMappingLib, bound to a specific deployed contract.
-func NewChallengeVertexMappingLib(address common.Address, backend bind.ContractBackend) (*ChallengeVertexMappingLib, error) {
-	contract, err := bindChallengeVertexMappingLib(address, backend, backend, backend)
-	if err != nil {
-		return nil, err
-	}
-	return &ChallengeVertexMappingLib{ChallengeVertexMappingLibCaller: ChallengeVertexMappingLibCaller{contract: contract}, ChallengeVertexMappingLibTransactor: ChallengeVertexMappingLibTransactor{contract: contract}, ChallengeVertexMappingLibFilterer: ChallengeVertexMappingLibFilterer{contract: contract}}, nil
-}
-
-// NewChallengeVertexMappingLibCaller creates a new read-only instance of ChallengeVertexMappingLib, bound to a specific deployed contract.
-func NewChallengeVertexMappingLibCaller(address common.Address, caller bind.ContractCaller) (*ChallengeVertexMappingLibCaller, error) {
-	contract, err := bindChallengeVertexMappingLib(address, caller, nil, nil)
-	if err != nil {
-		return nil, err
-	}
-	return &ChallengeVertexMappingLibCaller{contract: contract}, nil
-}
-
-// NewChallengeVertexMappingLibTransactor creates a new write-only instance of ChallengeVertexMappingLib, bound to a specific deployed contract.
-func NewChallengeVertexMappingLibTransactor(address common.Address, transactor bind.ContractTransactor) (*ChallengeVertexMappingLibTransactor, error) {
-	contract, err := bindChallengeVertexMappingLib(address, nil, transactor, nil)
-	if err != nil {
-		return nil, err
-	}
-	return &ChallengeVertexMappingLibTransactor{contract: contract}, nil
-}
-
-// NewChallengeVertexMappingLibFilterer creates a new log filterer instance of ChallengeVertexMappingLib, bound to a specific deployed contract.
-func NewChallengeVertexMappingLibFilterer(address common.Address, filterer bind.ContractFilterer) (*ChallengeVertexMappingLibFilterer, error) {
-	contract, err := bindChallengeVertexMappingLib(address, nil, nil, filterer)
-	if err != nil {
-		return nil, err
-	}
-	return &ChallengeVertexMappingLibFilterer{contract: contract}, nil
-}
-
-// bindChallengeVertexMappingLib binds a generic wrapper to an already deployed contract.
-func bindChallengeVertexMappingLib(address common.Address, caller bind.ContractCaller, transactor bind.ContractTransactor, filterer bind.ContractFilterer) (*bind.BoundContract, error) {
-	parsed, err := abi.JSON(strings.NewReader(ChallengeVertexMappingLibABI))
-	if err != nil {
-		return nil, err
-	}
-	return bind.NewBoundContract(address, parsed, caller, transactor, filterer), nil
-}
-
-// Call invokes the (constant) contract method with params as input values and
-// sets the output to result. The result type might be a single field for simple
-// returns, a slice of interfaces for anonymous returns and a struct for named
-// returns.
-func (_ChallengeVertexMappingLib *ChallengeVertexMappingLibRaw) Call(opts *bind.CallOpts, result *[]interface{}, method string, params ...interface{}) error {
-	return _ChallengeVertexMappingLib.Contract.ChallengeVertexMappingLibCaller.contract.Call(opts, result, method, params...)
-}
-
-// Transfer initiates a plain transaction to move funds to the contract, calling
-// its default method if one is available.
-func (_ChallengeVertexMappingLib *ChallengeVertexMappingLibRaw) Transfer(opts *bind.TransactOpts) (*types.Transaction, error) {
-	return _ChallengeVertexMappingLib.Contract.ChallengeVertexMappingLibTransactor.contract.Transfer(opts)
-}
-
-// Transact invokes the (paid) contract method with params as input values.
-func (_ChallengeVertexMappingLib *ChallengeVertexMappingLibRaw) Transact(opts *bind.TransactOpts, method string, params ...interface{}) (*types.Transaction, error) {
-	return _ChallengeVertexMappingLib.Contract.ChallengeVertexMappingLibTransactor.contract.Transact(opts, method, params...)
-}
-
-// Call invokes the (constant) contract method with params as input values and
-// sets the output to result. The result type might be a single field for simple
-// returns, a slice of interfaces for anonymous returns and a struct for named
-// returns.
-func (_ChallengeVertexMappingLib *ChallengeVertexMappingLibCallerRaw) Call(opts *bind.CallOpts, result *[]interface{}, method string, params ...interface{}) error {
-	return _ChallengeVertexMappingLib.Contract.contract.Call(opts, result, method, params...)
-}
-
-// Transfer initiates a plain transaction to move funds to the contract, calling
-// its default method if one is available.
-func (_ChallengeVertexMappingLib *ChallengeVertexMappingLibTransactorRaw) Transfer(opts *bind.TransactOpts) (*types.Transaction, error) {
-	return _ChallengeVertexMappingLib.Contract.contract.Transfer(opts)
-}
-
-// Transact invokes the (paid) contract method with params as input values.
-func (_ChallengeVertexMappingLib *ChallengeVertexMappingLibTransactorRaw) Transact(opts *bind.TransactOpts, method string, params ...interface{}) (*types.Transaction, error) {
-	return _ChallengeVertexMappingLib.Contract.contract.Transact(opts, method, params...)
-}
-
 // CommonBaseMetaData contains all meta data concerning the CommonBase contract.
 var CommonBaseMetaData = &bind.MetaData{
 	ABI: "[]",
@@ -30416,183 +30070,10 @@ func (_HashProofHelper *HashProofHelperFilterer) ParseOneStepProofCompleted(log 
 	return event, nil
 }
 
-// HistoryCommitmentLibMetaData contains all meta data concerning the HistoryCommitmentLib contract.
-var HistoryCommitmentLibMetaData = &bind.MetaData{
-	ABI: "[]",
-	Bin: "0x60566037600b82828239805160001a607314602a57634e487b7160e01b600052600060045260246000fd5b30600052607381538281f3fe73000000000000000000000000000000000000000030146080604052600080fdfea264697066735822122016f52d078e308dda2f7c67c30cabe3e6810673a4ce335645633224dfea731ed764736f6c63430008110033",
-}
-
-// HistoryCommitmentLibABI is the input ABI used to generate the binding from.
-// Deprecated: Use HistoryCommitmentLibMetaData.ABI instead.
-var HistoryCommitmentLibABI = HistoryCommitmentLibMetaData.ABI
-
-// HistoryCommitmentLibBin is the compiled bytecode used for deploying new contracts.
-// Deprecated: Use HistoryCommitmentLibMetaData.Bin instead.
-var HistoryCommitmentLibBin = HistoryCommitmentLibMetaData.Bin
-
-// DeployHistoryCommitmentLib deploys a new Ethereum contract, binding an instance of HistoryCommitmentLib to it.
-func DeployHistoryCommitmentLib(auth *bind.TransactOpts, backend bind.ContractBackend) (common.Address, *types.Transaction, *HistoryCommitmentLib, error) {
-	parsed, err := HistoryCommitmentLibMetaData.GetAbi()
-	if err != nil {
-		return common.Address{}, nil, nil, err
-	}
-	if parsed == nil {
-		return common.Address{}, nil, nil, errors.New("GetABI returned nil")
-	}
-
-	address, tx, contract, err := bind.DeployContract(auth, *parsed, common.FromHex(HistoryCommitmentLibBin), backend)
-	if err != nil {
-		return common.Address{}, nil, nil, err
-	}
-	return address, tx, &HistoryCommitmentLib{HistoryCommitmentLibCaller: HistoryCommitmentLibCaller{contract: contract}, HistoryCommitmentLibTransactor: HistoryCommitmentLibTransactor{contract: contract}, HistoryCommitmentLibFilterer: HistoryCommitmentLibFilterer{contract: contract}}, nil
-}
-
-// HistoryCommitmentLib is an auto generated Go binding around an Ethereum contract.
-type HistoryCommitmentLib struct {
-	HistoryCommitmentLibCaller     // Read-only binding to the contract
-	HistoryCommitmentLibTransactor // Write-only binding to the contract
-	HistoryCommitmentLibFilterer   // Log filterer for contract events
-}
-
-// HistoryCommitmentLibCaller is an auto generated read-only Go binding around an Ethereum contract.
-type HistoryCommitmentLibCaller struct {
-	contract *bind.BoundContract // Generic contract wrapper for the low level calls
-}
-
-// HistoryCommitmentLibTransactor is an auto generated write-only Go binding around an Ethereum contract.
-type HistoryCommitmentLibTransactor struct {
-	contract *bind.BoundContract // Generic contract wrapper for the low level calls
-}
-
-// HistoryCommitmentLibFilterer is an auto generated log filtering Go binding around an Ethereum contract events.
-type HistoryCommitmentLibFilterer struct {
-	contract *bind.BoundContract // Generic contract wrapper for the low level calls
-}
-
-// HistoryCommitmentLibSession is an auto generated Go binding around an Ethereum contract,
-// with pre-set call and transact options.
-type HistoryCommitmentLibSession struct {
-	Contract     *HistoryCommitmentLib // Generic contract binding to set the session for
-	CallOpts     bind.CallOpts         // Call options to use throughout this session
-	TransactOpts bind.TransactOpts     // Transaction auth options to use throughout this session
-}
-
-// HistoryCommitmentLibCallerSession is an auto generated read-only Go binding around an Ethereum contract,
-// with pre-set call options.
-type HistoryCommitmentLibCallerSession struct {
-	Contract *HistoryCommitmentLibCaller // Generic contract caller binding to set the session for
-	CallOpts bind.CallOpts               // Call options to use throughout this session
-}
-
-// HistoryCommitmentLibTransactorSession is an auto generated write-only Go binding around an Ethereum contract,
-// with pre-set transact options.
-type HistoryCommitmentLibTransactorSession struct {
-	Contract     *HistoryCommitmentLibTransactor // Generic contract transactor binding to set the session for
-	TransactOpts bind.TransactOpts               // Transaction auth options to use throughout this session
-}
-
-// HistoryCommitmentLibRaw is an auto generated low-level Go binding around an Ethereum contract.
-type HistoryCommitmentLibRaw struct {
-	Contract *HistoryCommitmentLib // Generic contract binding to access the raw methods on
-}
-
-// HistoryCommitmentLibCallerRaw is an auto generated low-level read-only Go binding around an Ethereum contract.
-type HistoryCommitmentLibCallerRaw struct {
-	Contract *HistoryCommitmentLibCaller // Generic read-only contract binding to access the raw methods on
-}
-
-// HistoryCommitmentLibTransactorRaw is an auto generated low-level write-only Go binding around an Ethereum contract.
-type HistoryCommitmentLibTransactorRaw struct {
-	Contract *HistoryCommitmentLibTransactor // Generic write-only contract binding to access the raw methods on
-}
-
-// NewHistoryCommitmentLib creates a new instance of HistoryCommitmentLib, bound to a specific deployed contract.
-func NewHistoryCommitmentLib(address common.Address, backend bind.ContractBackend) (*HistoryCommitmentLib, error) {
-	contract, err := bindHistoryCommitmentLib(address, backend, backend, backend)
-	if err != nil {
-		return nil, err
-	}
-	return &HistoryCommitmentLib{HistoryCommitmentLibCaller: HistoryCommitmentLibCaller{contract: contract}, HistoryCommitmentLibTransactor: HistoryCommitmentLibTransactor{contract: contract}, HistoryCommitmentLibFilterer: HistoryCommitmentLibFilterer{contract: contract}}, nil
-}
-
-// NewHistoryCommitmentLibCaller creates a new read-only instance of HistoryCommitmentLib, bound to a specific deployed contract.
-func NewHistoryCommitmentLibCaller(address common.Address, caller bind.ContractCaller) (*HistoryCommitmentLibCaller, error) {
-	contract, err := bindHistoryCommitmentLib(address, caller, nil, nil)
-	if err != nil {
-		return nil, err
-	}
-	return &HistoryCommitmentLibCaller{contract: contract}, nil
-}
-
-// NewHistoryCommitmentLibTransactor creates a new write-only instance of HistoryCommitmentLib, bound to a specific deployed contract.
-func NewHistoryCommitmentLibTransactor(address common.Address, transactor bind.ContractTransactor) (*HistoryCommitmentLibTransactor, error) {
-	contract, err := bindHistoryCommitmentLib(address, nil, transactor, nil)
-	if err != nil {
-		return nil, err
-	}
-	return &HistoryCommitmentLibTransactor{contract: contract}, nil
-}
-
-// NewHistoryCommitmentLibFilterer creates a new log filterer instance of HistoryCommitmentLib, bound to a specific deployed contract.
-func NewHistoryCommitmentLibFilterer(address common.Address, filterer bind.ContractFilterer) (*HistoryCommitmentLibFilterer, error) {
-	contract, err := bindHistoryCommitmentLib(address, nil, nil, filterer)
-	if err != nil {
-		return nil, err
-	}
-	return &HistoryCommitmentLibFilterer{contract: contract}, nil
-}
-
-// bindHistoryCommitmentLib binds a generic wrapper to an already deployed contract.
-func bindHistoryCommitmentLib(address common.Address, caller bind.ContractCaller, transactor bind.ContractTransactor, filterer bind.ContractFilterer) (*bind.BoundContract, error) {
-	parsed, err := abi.JSON(strings.NewReader(HistoryCommitmentLibABI))
-	if err != nil {
-		return nil, err
-	}
-	return bind.NewBoundContract(address, parsed, caller, transactor, filterer), nil
-}
-
-// Call invokes the (constant) contract method with params as input values and
-// sets the output to result. The result type might be a single field for simple
-// returns, a slice of interfaces for anonymous returns and a struct for named
-// returns.
-func (_HistoryCommitmentLib *HistoryCommitmentLibRaw) Call(opts *bind.CallOpts, result *[]interface{}, method string, params ...interface{}) error {
-	return _HistoryCommitmentLib.Contract.HistoryCommitmentLibCaller.contract.Call(opts, result, method, params...)
-}
-
-// Transfer initiates a plain transaction to move funds to the contract, calling
-// its default method if one is available.
-func (_HistoryCommitmentLib *HistoryCommitmentLibRaw) Transfer(opts *bind.TransactOpts) (*types.Transaction, error) {
-	return _HistoryCommitmentLib.Contract.HistoryCommitmentLibTransactor.contract.Transfer(opts)
-}
-
-// Transact invokes the (paid) contract method with params as input values.
-func (_HistoryCommitmentLib *HistoryCommitmentLibRaw) Transact(opts *bind.TransactOpts, method string, params ...interface{}) (*types.Transaction, error) {
-	return _HistoryCommitmentLib.Contract.HistoryCommitmentLibTransactor.contract.Transact(opts, method, params...)
-}
-
-// Call invokes the (constant) contract method with params as input values and
-// sets the output to result. The result type might be a single field for simple
-// returns, a slice of interfaces for anonymous returns and a struct for named
-// returns.
-func (_HistoryCommitmentLib *HistoryCommitmentLibCallerRaw) Call(opts *bind.CallOpts, result *[]interface{}, method string, params ...interface{}) error {
-	return _HistoryCommitmentLib.Contract.contract.Call(opts, result, method, params...)
-}
-
-// Transfer initiates a plain transaction to move funds to the contract, calling
-// its default method if one is available.
-func (_HistoryCommitmentLib *HistoryCommitmentLibTransactorRaw) Transfer(opts *bind.TransactOpts) (*types.Transaction, error) {
-	return _HistoryCommitmentLib.Contract.contract.Transfer(opts)
-}
-
-// Transact invokes the (paid) contract method with params as input values.
-func (_HistoryCommitmentLib *HistoryCommitmentLibTransactorRaw) Transact(opts *bind.TransactOpts, method string, params ...interface{}) (*types.Transaction, error) {
-	return _HistoryCommitmentLib.Contract.contract.Transact(opts, method, params...)
-}
-
 // HistoryRootLibMetaData contains all meta data concerning the HistoryRootLib contract.
 var HistoryRootLibMetaData = &bind.MetaData{
-	ABI: "[{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"fullHash\",\"type\":\"bytes32\"},{\"internalType\":\"uint64\",\"name\":\"offset\",\"type\":\"uint64\"}],\"name\":\"NotProven\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"fullHash\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"uint64\",\"name\":\"offset\",\"type\":\"uint64\"},{\"indexed\":false,\"internalType\":\"bytes\",\"name\":\"part\",\"type\":\"bytes\"}],\"name\":\"PreimagePartProven\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"clearSplitProof\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"fullHash\",\"type\":\"bytes32\"},{\"internalType\":\"uint64\",\"name\":\"offset\",\"type\":\"uint64\"}],\"name\":\"getPreimagePart\",\"outputs\":[{\"internalType\":\"bytes\",\"name\":\"\",\"type\":\"bytes\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"keccakStates\",\"outputs\":[{\"internalType\":\"uint64\",\"name\":\"offset\",\"type\":\"uint64\"},{\"internalType\":\"bytes\",\"name\":\"part\",\"type\":\"bytes\"},{\"internalType\":\"uint256\",\"name\":\"length\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"},{\"internalType\":\"uint64\",\"name\":\"offset\",\"type\":\"uint64\"}],\"name\":\"proveWithFullPreimage\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"fullHash\",\"type\":\"bytes32\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"},{\"internalType\":\"uint64\",\"name\":\"offset\",\"type\":\"uint64\"},{\"internalType\":\"uint256\",\"name\":\"flags\",\"type\":\"uint256\"}],\"name\":\"proveWithSplitPreimage\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"fullHash\",\"type\":\"bytes32\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}]",
-	Bin: "0x608060405234801561001057600080fd5b50611d4e806100206000396000f3fe608060405234801561001057600080fd5b50600436106100575760003560e01c8063740085d71461005c57806379754cba14610085578063ae364ac2146100a6578063b7465799146100b0578063d4e5dd2b146100d2575b600080fd5b61006f61006a366004611858565b6100e5565b60405161007c91906118ca565b60405180910390f35b61009861009336600461192c565b6101d9565b60405190815260200161007c565b6100ae6106c4565b005b6100c36100be366004611987565b61070c565b60405161007c939291906119b0565b6100986100e03660046119e2565b6107c2565b6000828152602081815260408083206001600160401b0385168452909152902080546060919060ff16610142576040516309cb23c960e11b8152600481018590526001600160401b03841660248201526044015b60405180910390fd5b80600101805461015190611a35565b80601f016020809104026020016040519081016040528092919081815260200182805461017d90611a35565b80156101ca5780601f1061019f576101008083540402835291602001916101ca565b820191906000526020600020905b8154815290600101906020018083116101ad57829003601f168201915b50505050509150505b92915050565b60006001821615156002831615610231573360009081526001602081905260408220805467ffffffffffffffff1916815591906102189083018261179a565b6102266002830160006117d7565b600982016000905550505b80806102455750610243608886611a85565b155b6102855760405162461bcd60e51b81526020600482015260116024820152701393d517d09313d0d2d7d0531251d39151607a1b6044820152606401610139565b336000908152600160205260408120600981015490918190036102c157815467ffffffffffffffff19166001600160401b03871617825561030b565b81546001600160401b0387811691161461030b5760405162461bcd60e51b815260206004820152600b60248201526a1112519197d3d19194d15560aa1b6044820152606401610139565b61031782898986610914565b8061032c60206001600160401b038916611aaf565b11801561034557508160090154866001600160401b0316105b1561045a57600081876001600160401b0316111561037357610370826001600160401b038916611ac2565b90505b60008261038a60206001600160401b038b16611aaf565b6103949190611ac2565b9050888111156103a15750875b815b8181101561045657846001018b8b838181106103c1576103c1611ad5565b9050013560f81c60f81b90808054806103d990611a35565b80601f81036103f85783600052602060002060ff1984168155603f9350505b506002919091019091558154600116156104215790600052602060002090602091828204019190065b909190919091601f036101000a81548160ff02191690600160f81b84040217905550808061044e90611aeb565b9150506103a3565b5050505b8261046c5750600092506106bc915050565b60005b602081101561053c576000610485600883611b04565b9050610492600582611b04565b61049d600583611a85565b6104a8906005611b18565b6104b29190611aaf565b905060006104c1600884611a85565b6104cc906008611b18565b8560020183601981106104e1576104e1611ad5565b60048104909101546001600160401b036008600390931683026101000a9091041690911c9150610512908490611b18565b61051d9060f8611ac2565b60ff909116901b9590951794508061053481611aeb565b91505061046f565b50604051806040016040528060011515815260200183600101805461056090611a35565b80601f016020809104026020016040519081016040528092919081815260200182805461058c90611a35565b80156105d95780601f106105ae576101008083540402835291602001916105d9565b820191906000526020600020905b8154815290600101906020018083116105bc57829003601f168201915b50505091909252505060008581526020818152604080832086546001600160401b0316845282529091208251815460ff19169015151781559082015160018201906106249082611b94565b505082546040516001600160401b03909116915085907ff88493e8ac6179d3c1ba8712068367d7ecdd6f30d3b5de01198e7a449fe2802c9061066a906001870190611c53565b60405180910390a33360009081526001602081905260408220805467ffffffffffffffff1916815591906106a09083018261179a565b6106ae6002830160006117d7565b600982016000905550505050505b949350505050565b3360009081526001602081905260408220805467ffffffffffffffff1916815591906106f29083018261179a565b6107006002830160006117d7565b60098201600090555050565b6001602081905260009182526040909120805491810180546001600160401b039093169261073990611a35565b80601f016020809104026020016040519081016040528092919081815260200182805461076590611a35565b80156107b25780601f10610787576101008083540402835291602001916107b2565b820191906000526020600020905b81548152906001019060200180831161079557829003601f168201915b5050505050908060090154905083565b600083836040516107d4929190611cde565b604051908190039020905060606001600160401b0383168411156108725760006108076001600160401b03851686611ac2565b90506020811115610816575060205b856001600160401b0385168661082c8483611aaf565b9261083993929190611cee565b8080601f016020809104026020016040519081016040528093929190818152602001838380828437600092019190915250929450505050505b6040805180820182526001808252602080830185815260008781528083528581206001600160401b038a1682529092529390208251815460ff19169015151781559251919291908201906108c69082611b94565b50905050826001600160401b0316827ff88493e8ac6179d3c1ba8712068367d7ecdd6f30d3b5de01198e7a449fe2802c8360405161090491906118ca565b60405180910390a3509392505050565b8282905084600901600082825461092b9190611aaf565b90915550505b8115801561093d575080155b610b8e5760005b6088811015610a665760008382101561097a5784848381811061096957610969611ad5565b919091013560f81c915061099b9050565b838203610985576001175b61099160016088611ac2565b820361099b576080175b60006109a8600884611b04565b90506109b5600582611b04565b6109c0600583611a85565b6109cb906005611b18565b6109d59190611aaf565b90506109e2600884611a85565b6109ed906008611b18565b6001600160401b03168260ff166001600160401b0316901b876002018260198110610a1a57610a1a611ad5565b6004810490910180546001600160401b0360086003909416939093026101000a808204841690941883168402929093021990921617905550819050610a5e81611aeb565b915050610944565b50610a6f6117e6565b60005b6019811015610ae157856002018160198110610a9057610a90611ad5565b600491828204019190066008029054906101000a90046001600160401b03166001600160401b0316828260198110610aca57610aca611ad5565b602002015280610ad981611aeb565b915050610a72565b50610aeb81610b94565b905060005b6019811015610b6757818160198110610b0b57610b0b611ad5565b6020020151866002018260198110610b2557610b25611ad5565b600491828204019190066008026101000a8154816001600160401b0302191690836001600160401b031602179055508080610b5f90611aeb565b915050610af0565b506088831015610b775750610b8e565b610b848360888187611cee565b9350935050610931565b50505050565b610b9c6117e6565b610ba4611805565b610bac611805565b610bb46117e6565b600060405180610300016040528060018152602001618082815260200167800000000000808a8152602001678000000080008000815260200161808b81526020016380000001815260200167800000008000808181526020016780000000000080098152602001608a81526020016088815260200163800080098152602001638000000a8152602001638000808b815260200167800000000000008b8152602001678000000000008089815260200167800000000000800381526020016780000000000080028152602001678000000000000080815260200161800a815260200167800000008000000a81526020016780000000800080818152602001678000000000008080815260200163800000018152602001678000000080008008815250905060005b601881101561178f576080878101516060808a01516040808c01516020808e01518e511890911890921890931889526101208b01516101008c015160e08d015160c08e015160a08f0151181818189089018190526101c08b01516101a08c01516101808d01516101608e01516101408f0151181818189289019283526102608b01516102408c01516102208d01516102008e01516101e08f015118181818918901919091526103008a01516102e08b01516102c08c01516102a08d01516102808e0151181818189288018390526001600160401b0360028202166001603f1b91829004179092188652510485600260200201516002026001600160401b03161785600060200201511884600160200201526001603f1b856003602002015181610e0557610e05611a6f565b0485600360200201516002026001600160401b03161785600160200201511884600260200201526001603f1b856004602002015181610e4657610e46611a6f565b0485600460200201516002026001600160401b03161785600260058110610e6f57610e6f611ad5565b602002015118606085015284516001603f1b9086516060808901519390920460029091026001600160401b031617909118608086810191825286518a5118808b5287516020808d018051909218825289516040808f0180519092189091528a518e8801805190911890528a51948e0180519095189094528901805160a08e0180519091189052805160c08e0180519091189052805160e08e018051909118905280516101008e0180519091189052516101208d018051909118905291880180516101408d018051909118905280516101608d018051909118905280516101808d018051909118905280516101a08d0180519091189052516101c08c018051909118905292870180516101e08c018051909118905280516102008c018051909118905280516102208c018051909118905280516102408c0180519091189052516102608b018051909118905281516102808b018051909118905281516102a08b018051909118905281516102c08b018051909118905281516102e08b018051909118905290516103008a01805190911890529084525163100000009060208901516001600160401b03641000000000909102169190041761010084015260408701516001603d1b9060408901516001600160401b03600890910216919004176101608401526060870151628000009060608901516001600160401b036502000000000090910216919004176102608401526080870151654000000000009060808901516001600160401b036204000090910216919004176102c084015260a08701516001603f1b900487600560200201516002026001600160401b031617836002601981106110df576110df611ad5565b602002015260c0870151621000008104651000000000009091026001600160401b039081169190911760a085015260e0880151664000000000000081046104009091028216176101a08501526101008801516208000081046520000000000090910282161761020085015261012088015160048082029092166001603e1b909104176103008501526101408801516101408901516001600160401b036001603e1b90910216919004176080840152610160870151670400000000000000906101608901516001600160401b036040909102169190041760e084015261018087015162200000906101808901516001600160401b036508000000000090910216919004176101408401526101a08701516602000000000000906101a08901516001600160401b0361800090910216919004176102408401526101c08701516008906101c08901516001600160401b036001603d1b90910216919004176102a08401526101e0870151641000000000906101e08901516001600160401b03631000000090910216919004176020840152610200808801516102008901516001600160401b0366800000000000009091021691900417610120840152610220870151648000000000906102208901516001600160401b036302000000909102169190041761018084015261024087015165080000000000906102408901516001600160401b036220000090910216919004176101e0840152610260870151610100906102608901516001600160401b03600160381b90910216919004176102e0840152610280870151642000000000906102808901516001600160401b036308000000909102169190041760608401526102a087015165100000000000906102a08901516001600160401b0362100000909102169190041760c08401526102c08701516302000000906102c08901516001600160401b0364800000000090910216919004176101c08401526102e0870151600160381b906102e08901516001600160401b036101009091021691900417610220840152610300870151660400000000000090048760186020020151614000026001600160401b031617836014602002015282600a602002015183600560200201511916836000602002015118876000602002015282600b602002015183600660200201511916836001602002015118876001602002015282600c602002015183600760200201511916836002602002015118876002602002015282600d602002015183600860200201511916836003602002015118876003602002015282600e602002015183600960200201511916836004602002015118876004602002015282600f602002015183600a602002015119168360056020020151188760056020020152826010602002015183600b602002015119168360066020020151188760066020020152826011602002015183600c602002015119168360076020020151188760076020020152826012602002015183600d602002015119168360086020020151188760086020020152826013602002015183600e602002015119168360096020020151188760096020020152826014602002015183600f6020020151191683600a60200201511887600a602002015282601560200201518360106020020151191683600b60200201511887600b602002015282601660200201518360116020020151191683600c60200201511887600c602002015282601760200201518360126020020151191683600d60200201511887600d602002015282601860200201518360136020020151191683600e60200201511887600e602002015282600060200201518360146020020151191683600f60200201511887600f602002015282600160200201518360156020020151191683601060200201511887601060200201528260026020020151836016602002015119168360116020020151188760116020020152826003602002015183601760200201511916836012602002015118876012602002015282600460200201518360186020020151191683601360200201511887601360200201528260056020020151836000602002015119168360146020020151188760146020020152826006602002015183600160200201511916836015602002015118876015602002015282600760200201518360026020020151191683601660200201511887601660200201528260086020020151836003602002015119168360176020020151188760176020020152826009602002015183600460200201511916836018602002015118876018602002015281816018811061177d5761177d611ad5565b60200201518751188752600101610cda565b509495945050505050565b5080546117a690611a35565b6000825580601f106117b6575050565b601f0160209004906000526020600020908101906117d49190611823565b50565b506117d4906007810190611823565b6040518061032001604052806019906020820280368337509192915050565b6040518060a001604052806005906020820280368337509192915050565b5b808211156118385760008155600101611824565b5090565b80356001600160401b038116811461185357600080fd5b919050565b6000806040838503121561186b57600080fd5b8235915061187b6020840161183c565b90509250929050565b6000815180845260005b818110156118aa5760208185018101518683018201520161188e565b506000602082860101526020601f19601f83011685010191505092915050565b6020815260006118dd6020830184611884565b9392505050565b60008083601f8401126118f657600080fd5b5081356001600160401b0381111561190d57600080fd5b60208301915083602082850101111561192557600080fd5b9250929050565b6000806000806060858703121561194257600080fd5b84356001600160401b0381111561195857600080fd5b611964878288016118e4565b909550935061197790506020860161183c565b9396929550929360400135925050565b60006020828403121561199957600080fd5b81356001600160a01b03811681146118dd57600080fd5b6001600160401b03841681526060602082015260006119d26060830185611884565b9050826040830152949350505050565b6000806000604084860312156119f757600080fd5b83356001600160401b03811115611a0d57600080fd5b611a19868287016118e4565b9094509250611a2c90506020850161183c565b90509250925092565b600181811c90821680611a4957607f821691505b602082108103611a6957634e487b7160e01b600052602260045260246000fd5b50919050565b634e487b7160e01b600052601260045260246000fd5b600082611a9457611a94611a6f565b500690565b634e487b7160e01b600052601160045260246000fd5b808201808211156101d3576101d3611a99565b818103818111156101d3576101d3611a99565b634e487b7160e01b600052603260045260246000fd5b600060018201611afd57611afd611a99565b5060010190565b600082611b1357611b13611a6f565b500490565b80820281158282048414176101d3576101d3611a99565b634e487b7160e01b600052604160045260246000fd5b601f821115611b8f57600081815260208120601f850160051c81016020861015611b6c5750805b601f850160051c820191505b81811015611b8b57828155600101611b78565b5050505b505050565b81516001600160401b03811115611bad57611bad611b2f565b611bc181611bbb8454611a35565b84611b45565b602080601f831160018114611bf65760008415611bde5750858301515b600019600386901b1c1916600185901b178555611b8b565b600085815260208120601f198616915b82811015611c2557888601518255948401946001909101908401611c06565b5085821015611c435787850151600019600388901b60f8161c191681555b5050505050600190811b01905550565b6000602080835260008454611c6781611a35565b80848701526040600180841660008114611c885760018114611ca257611cd0565b60ff1985168984015283151560051b890183019550611cd0565b896000528660002060005b85811015611cc85781548b8201860152908301908801611cad565b8a0184019650505b509398975050505050505050565b8183823760009101908152919050565b60008085851115611cfe57600080fd5b83861115611d0b57600080fd5b505082019391909203915056fea264697066735822122008bbd2f78df6db93b61e72896eecd7a6a8e790140a681c792715b0c070ef05bf64736f6c63430008110033",
+	ABI: "[]",
+	Bin: "0x60566037600b82828239805160001a607314602a57634e487b7160e01b600052600060045260246000fd5b30600052607381538281f3fe73000000000000000000000000000000000000000030146080604052600080fdfea264697066735822122016f52d078e308dda2f7c67c30cabe3e6810673a4ce335645633224dfea731ed764736f6c63430008110033",
 }
 
 // HistoryRootLibABI is the input ABI used to generate the binding from.
@@ -30760,304 +30241,6 @@ func (_HistoryRootLib *HistoryRootLibTransactorRaw) Transfer(opts *bind.Transact
 // Transact invokes the (paid) contract method with params as input values.
 func (_HistoryRootLib *HistoryRootLibTransactorRaw) Transact(opts *bind.TransactOpts, method string, params ...interface{}) (*types.Transaction, error) {
 	return _HistoryRootLib.Contract.contract.Transact(opts, method, params...)
-}
-
-// GetPreimagePart is a free data retrieval call binding the contract method 0x740085d7.
-//
-// Solidity: function getPreimagePart(bytes32 fullHash, uint64 offset) view returns(bytes)
-func (_HistoryRootLib *HistoryRootLibCaller) GetPreimagePart(opts *bind.CallOpts, fullHash [32]byte, offset uint64) ([]byte, error) {
-	var out []interface{}
-	err := _HistoryRootLib.contract.Call(opts, &out, "getPreimagePart", fullHash, offset)
-
-	if err != nil {
-		return *new([]byte), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new([]byte)).(*[]byte)
-
-	return out0, err
-
-}
-
-// GetPreimagePart is a free data retrieval call binding the contract method 0x740085d7.
-//
-// Solidity: function getPreimagePart(bytes32 fullHash, uint64 offset) view returns(bytes)
-func (_HistoryRootLib *HistoryRootLibSession) GetPreimagePart(fullHash [32]byte, offset uint64) ([]byte, error) {
-	return _HistoryRootLib.Contract.GetPreimagePart(&_HistoryRootLib.CallOpts, fullHash, offset)
-}
-
-// GetPreimagePart is a free data retrieval call binding the contract method 0x740085d7.
-//
-// Solidity: function getPreimagePart(bytes32 fullHash, uint64 offset) view returns(bytes)
-func (_HistoryRootLib *HistoryRootLibCallerSession) GetPreimagePart(fullHash [32]byte, offset uint64) ([]byte, error) {
-	return _HistoryRootLib.Contract.GetPreimagePart(&_HistoryRootLib.CallOpts, fullHash, offset)
-}
-
-// KeccakStates is a free data retrieval call binding the contract method 0xb7465799.
-//
-// Solidity: function keccakStates(address ) view returns(uint64 offset, bytes part, uint256 length)
-func (_HistoryRootLib *HistoryRootLibCaller) KeccakStates(opts *bind.CallOpts, arg0 common.Address) (struct {
-	Offset uint64
-	Part   []byte
-	Length *big.Int
-}, error) {
-	var out []interface{}
-	err := _HistoryRootLib.contract.Call(opts, &out, "keccakStates", arg0)
-
-	outstruct := new(struct {
-		Offset uint64
-		Part   []byte
-		Length *big.Int
-	})
-	if err != nil {
-		return *outstruct, err
-	}
-
-	outstruct.Offset = *abi.ConvertType(out[0], new(uint64)).(*uint64)
-	outstruct.Part = *abi.ConvertType(out[1], new([]byte)).(*[]byte)
-	outstruct.Length = *abi.ConvertType(out[2], new(*big.Int)).(**big.Int)
-
-	return *outstruct, err
-
-}
-
-// KeccakStates is a free data retrieval call binding the contract method 0xb7465799.
-//
-// Solidity: function keccakStates(address ) view returns(uint64 offset, bytes part, uint256 length)
-func (_HistoryRootLib *HistoryRootLibSession) KeccakStates(arg0 common.Address) (struct {
-	Offset uint64
-	Part   []byte
-	Length *big.Int
-}, error) {
-	return _HistoryRootLib.Contract.KeccakStates(&_HistoryRootLib.CallOpts, arg0)
-}
-
-// KeccakStates is a free data retrieval call binding the contract method 0xb7465799.
-//
-// Solidity: function keccakStates(address ) view returns(uint64 offset, bytes part, uint256 length)
-func (_HistoryRootLib *HistoryRootLibCallerSession) KeccakStates(arg0 common.Address) (struct {
-	Offset uint64
-	Part   []byte
-	Length *big.Int
-}, error) {
-	return _HistoryRootLib.Contract.KeccakStates(&_HistoryRootLib.CallOpts, arg0)
-}
-
-// ClearSplitProof is a paid mutator transaction binding the contract method 0xae364ac2.
-//
-// Solidity: function clearSplitProof() returns()
-func (_HistoryRootLib *HistoryRootLibTransactor) ClearSplitProof(opts *bind.TransactOpts) (*types.Transaction, error) {
-	return _HistoryRootLib.contract.Transact(opts, "clearSplitProof")
-}
-
-// ClearSplitProof is a paid mutator transaction binding the contract method 0xae364ac2.
-//
-// Solidity: function clearSplitProof() returns()
-func (_HistoryRootLib *HistoryRootLibSession) ClearSplitProof() (*types.Transaction, error) {
-	return _HistoryRootLib.Contract.ClearSplitProof(&_HistoryRootLib.TransactOpts)
-}
-
-// ClearSplitProof is a paid mutator transaction binding the contract method 0xae364ac2.
-//
-// Solidity: function clearSplitProof() returns()
-func (_HistoryRootLib *HistoryRootLibTransactorSession) ClearSplitProof() (*types.Transaction, error) {
-	return _HistoryRootLib.Contract.ClearSplitProof(&_HistoryRootLib.TransactOpts)
-}
-
-// ProveWithFullPreimage is a paid mutator transaction binding the contract method 0xd4e5dd2b.
-//
-// Solidity: function proveWithFullPreimage(bytes data, uint64 offset) returns(bytes32 fullHash)
-func (_HistoryRootLib *HistoryRootLibTransactor) ProveWithFullPreimage(opts *bind.TransactOpts, data []byte, offset uint64) (*types.Transaction, error) {
-	return _HistoryRootLib.contract.Transact(opts, "proveWithFullPreimage", data, offset)
-}
-
-// ProveWithFullPreimage is a paid mutator transaction binding the contract method 0xd4e5dd2b.
-//
-// Solidity: function proveWithFullPreimage(bytes data, uint64 offset) returns(bytes32 fullHash)
-func (_HistoryRootLib *HistoryRootLibSession) ProveWithFullPreimage(data []byte, offset uint64) (*types.Transaction, error) {
-	return _HistoryRootLib.Contract.ProveWithFullPreimage(&_HistoryRootLib.TransactOpts, data, offset)
-}
-
-// ProveWithFullPreimage is a paid mutator transaction binding the contract method 0xd4e5dd2b.
-//
-// Solidity: function proveWithFullPreimage(bytes data, uint64 offset) returns(bytes32 fullHash)
-func (_HistoryRootLib *HistoryRootLibTransactorSession) ProveWithFullPreimage(data []byte, offset uint64) (*types.Transaction, error) {
-	return _HistoryRootLib.Contract.ProveWithFullPreimage(&_HistoryRootLib.TransactOpts, data, offset)
-}
-
-// ProveWithSplitPreimage is a paid mutator transaction binding the contract method 0x79754cba.
-//
-// Solidity: function proveWithSplitPreimage(bytes data, uint64 offset, uint256 flags) returns(bytes32 fullHash)
-func (_HistoryRootLib *HistoryRootLibTransactor) ProveWithSplitPreimage(opts *bind.TransactOpts, data []byte, offset uint64, flags *big.Int) (*types.Transaction, error) {
-	return _HistoryRootLib.contract.Transact(opts, "proveWithSplitPreimage", data, offset, flags)
-}
-
-// ProveWithSplitPreimage is a paid mutator transaction binding the contract method 0x79754cba.
-//
-// Solidity: function proveWithSplitPreimage(bytes data, uint64 offset, uint256 flags) returns(bytes32 fullHash)
-func (_HistoryRootLib *HistoryRootLibSession) ProveWithSplitPreimage(data []byte, offset uint64, flags *big.Int) (*types.Transaction, error) {
-	return _HistoryRootLib.Contract.ProveWithSplitPreimage(&_HistoryRootLib.TransactOpts, data, offset, flags)
-}
-
-// ProveWithSplitPreimage is a paid mutator transaction binding the contract method 0x79754cba.
-//
-// Solidity: function proveWithSplitPreimage(bytes data, uint64 offset, uint256 flags) returns(bytes32 fullHash)
-func (_HistoryRootLib *HistoryRootLibTransactorSession) ProveWithSplitPreimage(data []byte, offset uint64, flags *big.Int) (*types.Transaction, error) {
-	return _HistoryRootLib.Contract.ProveWithSplitPreimage(&_HistoryRootLib.TransactOpts, data, offset, flags)
-}
-
-// HistoryRootLibPreimagePartProvenIterator is returned from FilterPreimagePartProven and is used to iterate over the raw logs and unpacked data for PreimagePartProven events raised by the HistoryRootLib contract.
-type HistoryRootLibPreimagePartProvenIterator struct {
-	Event *HistoryRootLibPreimagePartProven // Event containing the contract specifics and raw log
-
-	contract *bind.BoundContract // Generic contract to use for unpacking event data
-	event    string              // Event name to use for unpacking event data
-
-	logs chan types.Log        // Log channel receiving the found contract events
-	sub  ethereum.Subscription // Subscription for errors, completion and termination
-	done bool                  // Whether the subscription completed delivering logs
-	fail error                 // Occurred error to stop iteration
-}
-
-// Next advances the iterator to the subsequent event, returning whether there
-// are any more events found. In case of a retrieval or parsing error, false is
-// returned and Error() can be queried for the exact failure.
-func (it *HistoryRootLibPreimagePartProvenIterator) Next() bool {
-	// If the iterator failed, stop iterating
-	if it.fail != nil {
-		return false
-	}
-	// If the iterator completed, deliver directly whatever's available
-	if it.done {
-		select {
-		case log := <-it.logs:
-			it.Event = new(HistoryRootLibPreimagePartProven)
-			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-				it.fail = err
-				return false
-			}
-			it.Event.Raw = log
-			return true
-
-		default:
-			return false
-		}
-	}
-	// Iterator still in progress, wait for either a data or an error event
-	select {
-	case log := <-it.logs:
-		it.Event = new(HistoryRootLibPreimagePartProven)
-		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-			it.fail = err
-			return false
-		}
-		it.Event.Raw = log
-		return true
-
-	case err := <-it.sub.Err():
-		it.done = true
-		it.fail = err
-		return it.Next()
-	}
-}
-
-// Error returns any retrieval or parsing error occurred during filtering.
-func (it *HistoryRootLibPreimagePartProvenIterator) Error() error {
-	return it.fail
-}
-
-// Close terminates the iteration process, releasing any pending underlying
-// resources.
-func (it *HistoryRootLibPreimagePartProvenIterator) Close() error {
-	it.sub.Unsubscribe()
-	return nil
-}
-
-// HistoryRootLibPreimagePartProven represents a PreimagePartProven event raised by the HistoryRootLib contract.
-type HistoryRootLibPreimagePartProven struct {
-	FullHash [32]byte
-	Offset   uint64
-	Part     []byte
-	Raw      types.Log // Blockchain specific contextual infos
-}
-
-// FilterPreimagePartProven is a free log retrieval operation binding the contract event 0xf88493e8ac6179d3c1ba8712068367d7ecdd6f30d3b5de01198e7a449fe2802c.
-//
-// Solidity: event PreimagePartProven(bytes32 indexed fullHash, uint64 indexed offset, bytes part)
-func (_HistoryRootLib *HistoryRootLibFilterer) FilterPreimagePartProven(opts *bind.FilterOpts, fullHash [][32]byte, offset []uint64) (*HistoryRootLibPreimagePartProvenIterator, error) {
-
-	var fullHashRule []interface{}
-	for _, fullHashItem := range fullHash {
-		fullHashRule = append(fullHashRule, fullHashItem)
-	}
-	var offsetRule []interface{}
-	for _, offsetItem := range offset {
-		offsetRule = append(offsetRule, offsetItem)
-	}
-
-	logs, sub, err := _HistoryRootLib.contract.FilterLogs(opts, "PreimagePartProven", fullHashRule, offsetRule)
-	if err != nil {
-		return nil, err
-	}
-	return &HistoryRootLibPreimagePartProvenIterator{contract: _HistoryRootLib.contract, event: "PreimagePartProven", logs: logs, sub: sub}, nil
-}
-
-// WatchPreimagePartProven is a free log subscription operation binding the contract event 0xf88493e8ac6179d3c1ba8712068367d7ecdd6f30d3b5de01198e7a449fe2802c.
-//
-// Solidity: event PreimagePartProven(bytes32 indexed fullHash, uint64 indexed offset, bytes part)
-func (_HistoryRootLib *HistoryRootLibFilterer) WatchPreimagePartProven(opts *bind.WatchOpts, sink chan<- *HistoryRootLibPreimagePartProven, fullHash [][32]byte, offset []uint64) (event.Subscription, error) {
-
-	var fullHashRule []interface{}
-	for _, fullHashItem := range fullHash {
-		fullHashRule = append(fullHashRule, fullHashItem)
-	}
-	var offsetRule []interface{}
-	for _, offsetItem := range offset {
-		offsetRule = append(offsetRule, offsetItem)
-	}
-
-	logs, sub, err := _HistoryRootLib.contract.WatchLogs(opts, "PreimagePartProven", fullHashRule, offsetRule)
-	if err != nil {
-		return nil, err
-	}
-	return event.NewSubscription(func(quit <-chan struct{}) error {
-		defer sub.Unsubscribe()
-		for {
-			select {
-			case log := <-logs:
-				// New log arrived, parse the event and forward to the user
-				event := new(HistoryRootLibPreimagePartProven)
-				if err := _HistoryRootLib.contract.UnpackLog(event, "PreimagePartProven", log); err != nil {
-					return err
-				}
-				event.Raw = log
-
-				select {
-				case sink <- event:
-				case err := <-sub.Err():
-					return err
-				case <-quit:
-					return nil
-				}
-			case err := <-sub.Err():
-				return err
-			case <-quit:
-				return nil
-			}
-		}
-	}), nil
-}
-
-// ParsePreimagePartProven is a log parse operation binding the contract event 0xf88493e8ac6179d3c1ba8712068367d7ecdd6f30d3b5de01198e7a449fe2802c.
-//
-// Solidity: event PreimagePartProven(bytes32 indexed fullHash, uint64 indexed offset, bytes part)
-func (_HistoryRootLib *HistoryRootLibFilterer) ParsePreimagePartProven(log types.Log) (*HistoryRootLibPreimagePartProven, error) {
-	event := new(HistoryRootLibPreimagePartProven)
-	if err := _HistoryRootLib.contract.UnpackLog(event, "PreimagePartProven", log); err != nil {
-		return nil, err
-	}
-	event.Raw = log
-	return event, nil
 }
 
 // IAssertionChainMetaData contains all meta data concerning the IAssertionChain contract.
@@ -31297,8 +30480,8 @@ func (_IAssertionChain *IAssertionChainCallerSession) Sha256Block(inputChunk [2]
 
 // IBeaconMetaData contains all meta data concerning the IBeacon contract.
 var IBeaconMetaData = &bind.MetaData{
-	ABI: "[]",
-	Bin: "0x60566037600b82828239805160001a607314602a57634e487b7160e01b600052600060045260246000fd5b30600052607381538281f3fe73000000000000000000000000000000000000000030146080604052600080fdfea2646970667358221220efb08139773a3ed9d128e6745d986300a29e1172ed325dca750615ef320140f764736f6c63430008110033",
+	ABI: "[{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"fullHash\",\"type\":\"bytes32\"},{\"internalType\":\"uint64\",\"name\":\"offset\",\"type\":\"uint64\"}],\"name\":\"NotProven\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"fullHash\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"uint64\",\"name\":\"offset\",\"type\":\"uint64\"},{\"indexed\":false,\"internalType\":\"bytes\",\"name\":\"part\",\"type\":\"bytes\"}],\"name\":\"PreimagePartProven\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"clearSplitProof\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"fullHash\",\"type\":\"bytes32\"},{\"internalType\":\"uint64\",\"name\":\"offset\",\"type\":\"uint64\"}],\"name\":\"getPreimagePart\",\"outputs\":[{\"internalType\":\"bytes\",\"name\":\"\",\"type\":\"bytes\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"keccakStates\",\"outputs\":[{\"internalType\":\"uint64\",\"name\":\"offset\",\"type\":\"uint64\"},{\"internalType\":\"bytes\",\"name\":\"part\",\"type\":\"bytes\"},{\"internalType\":\"uint256\",\"name\":\"length\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"},{\"internalType\":\"uint64\",\"name\":\"offset\",\"type\":\"uint64\"}],\"name\":\"proveWithFullPreimage\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"fullHash\",\"type\":\"bytes32\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"},{\"internalType\":\"uint64\",\"name\":\"offset\",\"type\":\"uint64\"},{\"internalType\":\"uint256\",\"name\":\"flags\",\"type\":\"uint256\"}],\"name\":\"proveWithSplitPreimage\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"fullHash\",\"type\":\"bytes32\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}]",
+	Bin: "0x608060405234801561001057600080fd5b50611d4e806100206000396000f3fe608060405234801561001057600080fd5b50600436106100575760003560e01c8063740085d71461005c57806379754cba14610085578063ae364ac2146100a6578063b7465799146100b0578063d4e5dd2b146100d2575b600080fd5b61006f61006a366004611858565b6100e5565b60405161007c91906118ca565b60405180910390f35b61009861009336600461192c565b6101d9565b60405190815260200161007c565b6100ae6106c4565b005b6100c36100be366004611987565b61070c565b60405161007c939291906119b0565b6100986100e03660046119e2565b6107c2565b6000828152602081815260408083206001600160401b0385168452909152902080546060919060ff16610142576040516309cb23c960e11b8152600481018590526001600160401b03841660248201526044015b60405180910390fd5b80600101805461015190611a35565b80601f016020809104026020016040519081016040528092919081815260200182805461017d90611a35565b80156101ca5780601f1061019f576101008083540402835291602001916101ca565b820191906000526020600020905b8154815290600101906020018083116101ad57829003601f168201915b50505050509150505b92915050565b60006001821615156002831615610231573360009081526001602081905260408220805467ffffffffffffffff1916815591906102189083018261179a565b6102266002830160006117d7565b600982016000905550505b80806102455750610243608886611a85565b155b6102855760405162461bcd60e51b81526020600482015260116024820152701393d517d09313d0d2d7d0531251d39151607a1b6044820152606401610139565b336000908152600160205260408120600981015490918190036102c157815467ffffffffffffffff19166001600160401b03871617825561030b565b81546001600160401b0387811691161461030b5760405162461bcd60e51b815260206004820152600b60248201526a1112519197d3d19194d15560aa1b6044820152606401610139565b61031782898986610914565b8061032c60206001600160401b038916611aaf565b11801561034557508160090154866001600160401b0316105b1561045a57600081876001600160401b0316111561037357610370826001600160401b038916611ac2565b90505b60008261038a60206001600160401b038b16611aaf565b6103949190611ac2565b9050888111156103a15750875b815b8181101561045657846001018b8b838181106103c1576103c1611ad5565b9050013560f81c60f81b90808054806103d990611a35565b80601f81036103f85783600052602060002060ff1984168155603f9350505b506002919091019091558154600116156104215790600052602060002090602091828204019190065b909190919091601f036101000a81548160ff02191690600160f81b84040217905550808061044e90611aeb565b9150506103a3565b5050505b8261046c5750600092506106bc915050565b60005b602081101561053c576000610485600883611b04565b9050610492600582611b04565b61049d600583611a85565b6104a8906005611b18565b6104b29190611aaf565b905060006104c1600884611a85565b6104cc906008611b18565b8560020183601981106104e1576104e1611ad5565b60048104909101546001600160401b036008600390931683026101000a9091041690911c9150610512908490611b18565b61051d9060f8611ac2565b60ff909116901b9590951794508061053481611aeb565b91505061046f565b50604051806040016040528060011515815260200183600101805461056090611a35565b80601f016020809104026020016040519081016040528092919081815260200182805461058c90611a35565b80156105d95780601f106105ae576101008083540402835291602001916105d9565b820191906000526020600020905b8154815290600101906020018083116105bc57829003601f168201915b50505091909252505060008581526020818152604080832086546001600160401b0316845282529091208251815460ff19169015151781559082015160018201906106249082611b94565b505082546040516001600160401b03909116915085907ff88493e8ac6179d3c1ba8712068367d7ecdd6f30d3b5de01198e7a449fe2802c9061066a906001870190611c53565b60405180910390a33360009081526001602081905260408220805467ffffffffffffffff1916815591906106a09083018261179a565b6106ae6002830160006117d7565b600982016000905550505050505b949350505050565b3360009081526001602081905260408220805467ffffffffffffffff1916815591906106f29083018261179a565b6107006002830160006117d7565b60098201600090555050565b6001602081905260009182526040909120805491810180546001600160401b039093169261073990611a35565b80601f016020809104026020016040519081016040528092919081815260200182805461076590611a35565b80156107b25780601f10610787576101008083540402835291602001916107b2565b820191906000526020600020905b81548152906001019060200180831161079557829003601f168201915b5050505050908060090154905083565b600083836040516107d4929190611cde565b604051908190039020905060606001600160401b0383168411156108725760006108076001600160401b03851686611ac2565b90506020811115610816575060205b856001600160401b0385168661082c8483611aaf565b9261083993929190611cee565b8080601f016020809104026020016040519081016040528093929190818152602001838380828437600092019190915250929450505050505b6040805180820182526001808252602080830185815260008781528083528581206001600160401b038a1682529092529390208251815460ff19169015151781559251919291908201906108c69082611b94565b50905050826001600160401b0316827ff88493e8ac6179d3c1ba8712068367d7ecdd6f30d3b5de01198e7a449fe2802c8360405161090491906118ca565b60405180910390a3509392505050565b8282905084600901600082825461092b9190611aaf565b90915550505b8115801561093d575080155b610b8e5760005b6088811015610a665760008382101561097a5784848381811061096957610969611ad5565b919091013560f81c915061099b9050565b838203610985576001175b61099160016088611ac2565b820361099b576080175b60006109a8600884611b04565b90506109b5600582611b04565b6109c0600583611a85565b6109cb906005611b18565b6109d59190611aaf565b90506109e2600884611a85565b6109ed906008611b18565b6001600160401b03168260ff166001600160401b0316901b876002018260198110610a1a57610a1a611ad5565b6004810490910180546001600160401b0360086003909416939093026101000a808204841690941883168402929093021990921617905550819050610a5e81611aeb565b915050610944565b50610a6f6117e6565b60005b6019811015610ae157856002018160198110610a9057610a90611ad5565b600491828204019190066008029054906101000a90046001600160401b03166001600160401b0316828260198110610aca57610aca611ad5565b602002015280610ad981611aeb565b915050610a72565b50610aeb81610b94565b905060005b6019811015610b6757818160198110610b0b57610b0b611ad5565b6020020151866002018260198110610b2557610b25611ad5565b600491828204019190066008026101000a8154816001600160401b0302191690836001600160401b031602179055508080610b5f90611aeb565b915050610af0565b506088831015610b775750610b8e565b610b848360888187611cee565b9350935050610931565b50505050565b610b9c6117e6565b610ba4611805565b610bac611805565b610bb46117e6565b600060405180610300016040528060018152602001618082815260200167800000000000808a8152602001678000000080008000815260200161808b81526020016380000001815260200167800000008000808181526020016780000000000080098152602001608a81526020016088815260200163800080098152602001638000000a8152602001638000808b815260200167800000000000008b8152602001678000000000008089815260200167800000000000800381526020016780000000000080028152602001678000000000000080815260200161800a815260200167800000008000000a81526020016780000000800080818152602001678000000000008080815260200163800000018152602001678000000080008008815250905060005b601881101561178f576080878101516060808a01516040808c01516020808e01518e511890911890921890931889526101208b01516101008c015160e08d015160c08e015160a08f0151181818189089018190526101c08b01516101a08c01516101808d01516101608e01516101408f0151181818189289019283526102608b01516102408c01516102208d01516102008e01516101e08f015118181818918901919091526103008a01516102e08b01516102c08c01516102a08d01516102808e0151181818189288018390526001600160401b0360028202166001603f1b91829004179092188652510485600260200201516002026001600160401b03161785600060200201511884600160200201526001603f1b856003602002015181610e0557610e05611a6f565b0485600360200201516002026001600160401b03161785600160200201511884600260200201526001603f1b856004602002015181610e4657610e46611a6f565b0485600460200201516002026001600160401b03161785600260058110610e6f57610e6f611ad5565b602002015118606085015284516001603f1b9086516060808901519390920460029091026001600160401b031617909118608086810191825286518a5118808b5287516020808d018051909218825289516040808f0180519092189091528a518e8801805190911890528a51948e0180519095189094528901805160a08e0180519091189052805160c08e0180519091189052805160e08e018051909118905280516101008e0180519091189052516101208d018051909118905291880180516101408d018051909118905280516101608d018051909118905280516101808d018051909118905280516101a08d0180519091189052516101c08c018051909118905292870180516101e08c018051909118905280516102008c018051909118905280516102208c018051909118905280516102408c0180519091189052516102608b018051909118905281516102808b018051909118905281516102a08b018051909118905281516102c08b018051909118905281516102e08b018051909118905290516103008a01805190911890529084525163100000009060208901516001600160401b03641000000000909102169190041761010084015260408701516001603d1b9060408901516001600160401b03600890910216919004176101608401526060870151628000009060608901516001600160401b036502000000000090910216919004176102608401526080870151654000000000009060808901516001600160401b036204000090910216919004176102c084015260a08701516001603f1b900487600560200201516002026001600160401b031617836002601981106110df576110df611ad5565b602002015260c0870151621000008104651000000000009091026001600160401b039081169190911760a085015260e0880151664000000000000081046104009091028216176101a08501526101008801516208000081046520000000000090910282161761020085015261012088015160048082029092166001603e1b909104176103008501526101408801516101408901516001600160401b036001603e1b90910216919004176080840152610160870151670400000000000000906101608901516001600160401b036040909102169190041760e084015261018087015162200000906101808901516001600160401b036508000000000090910216919004176101408401526101a08701516602000000000000906101a08901516001600160401b0361800090910216919004176102408401526101c08701516008906101c08901516001600160401b036001603d1b90910216919004176102a08401526101e0870151641000000000906101e08901516001600160401b03631000000090910216919004176020840152610200808801516102008901516001600160401b0366800000000000009091021691900417610120840152610220870151648000000000906102208901516001600160401b036302000000909102169190041761018084015261024087015165080000000000906102408901516001600160401b036220000090910216919004176101e0840152610260870151610100906102608901516001600160401b03600160381b90910216919004176102e0840152610280870151642000000000906102808901516001600160401b036308000000909102169190041760608401526102a087015165100000000000906102a08901516001600160401b0362100000909102169190041760c08401526102c08701516302000000906102c08901516001600160401b0364800000000090910216919004176101c08401526102e0870151600160381b906102e08901516001600160401b036101009091021691900417610220840152610300870151660400000000000090048760186020020151614000026001600160401b031617836014602002015282600a602002015183600560200201511916836000602002015118876000602002015282600b602002015183600660200201511916836001602002015118876001602002015282600c602002015183600760200201511916836002602002015118876002602002015282600d602002015183600860200201511916836003602002015118876003602002015282600e602002015183600960200201511916836004602002015118876004602002015282600f602002015183600a602002015119168360056020020151188760056020020152826010602002015183600b602002015119168360066020020151188760066020020152826011602002015183600c602002015119168360076020020151188760076020020152826012602002015183600d602002015119168360086020020151188760086020020152826013602002015183600e602002015119168360096020020151188760096020020152826014602002015183600f6020020151191683600a60200201511887600a602002015282601560200201518360106020020151191683600b60200201511887600b602002015282601660200201518360116020020151191683600c60200201511887600c602002015282601760200201518360126020020151191683600d60200201511887600d602002015282601860200201518360136020020151191683600e60200201511887600e602002015282600060200201518360146020020151191683600f60200201511887600f602002015282600160200201518360156020020151191683601060200201511887601060200201528260026020020151836016602002015119168360116020020151188760116020020152826003602002015183601760200201511916836012602002015118876012602002015282600460200201518360186020020151191683601360200201511887601360200201528260056020020151836000602002015119168360146020020151188760146020020152826006602002015183600160200201511916836015602002015118876015602002015282600760200201518360026020020151191683601660200201511887601660200201528260086020020151836003602002015119168360176020020151188760176020020152826009602002015183600460200201511916836018602002015118876018602002015281816018811061177d5761177d611ad5565b60200201518751188752600101610cda565b509495945050505050565b5080546117a690611a35565b6000825580601f106117b6575050565b601f0160209004906000526020600020908101906117d49190611823565b50565b506117d4906007810190611823565b6040518061032001604052806019906020820280368337509192915050565b6040518060a001604052806005906020820280368337509192915050565b5b808211156118385760008155600101611824565b5090565b80356001600160401b038116811461185357600080fd5b919050565b6000806040838503121561186b57600080fd5b8235915061187b6020840161183c565b90509250929050565b6000815180845260005b818110156118aa5760208185018101518683018201520161188e565b506000602082860101526020601f19601f83011685010191505092915050565b6020815260006118dd6020830184611884565b9392505050565b60008083601f8401126118f657600080fd5b5081356001600160401b0381111561190d57600080fd5b60208301915083602082850101111561192557600080fd5b9250929050565b6000806000806060858703121561194257600080fd5b84356001600160401b0381111561195857600080fd5b611964878288016118e4565b909550935061197790506020860161183c565b9396929550929360400135925050565b60006020828403121561199957600080fd5b81356001600160a01b03811681146118dd57600080fd5b6001600160401b03841681526060602082015260006119d26060830185611884565b9050826040830152949350505050565b6000806000604084860312156119f757600080fd5b83356001600160401b03811115611a0d57600080fd5b611a19868287016118e4565b9094509250611a2c90506020850161183c565b90509250925092565b600181811c90821680611a4957607f821691505b602082108103611a6957634e487b7160e01b600052602260045260246000fd5b50919050565b634e487b7160e01b600052601260045260246000fd5b600082611a9457611a94611a6f565b500690565b634e487b7160e01b600052601160045260246000fd5b808201808211156101d3576101d3611a99565b818103818111156101d3576101d3611a99565b634e487b7160e01b600052603260045260246000fd5b600060018201611afd57611afd611a99565b5060010190565b600082611b1357611b13611a6f565b500490565b80820281158282048414176101d3576101d3611a99565b634e487b7160e01b600052604160045260246000fd5b601f821115611b8f57600081815260208120601f850160051c81016020861015611b6c5750805b601f850160051c820191505b81811015611b8b57828155600101611b78565b5050505b505050565b81516001600160401b03811115611bad57611bad611b2f565b611bc181611bbb8454611a35565b84611b45565b602080601f831160018114611bf65760008415611bde5750858301515b600019600386901b1c1916600185901b178555611b8b565b600085815260208120601f198616915b82811015611c2557888601518255948401946001909101908401611c06565b5085821015611c435787850151600019600388901b60f8161c191681555b5050505050600190811b01905550565b6000602080835260008454611c6781611a35565b80848701526040600180841660008114611c885760018114611ca257611cd0565b60ff1985168984015283151560051b890183019550611cd0565b896000528660002060005b85811015611cc85781548b8201860152908301908801611cad565b8a0184019650505b509398975050505050505050565b8183823760009101908152919050565b60008085851115611cfe57600080fd5b83861115611d0b57600080fd5b505082019391909203915056fea264697066735822122008bbd2f78df6db93b61e72896eecd7a6a8e790140a681c792715b0c070ef05bf64736f6c63430008110033",
 }
 
 // IBeaconABI is the input ABI used to generate the binding from.
@@ -31466,6 +30649,304 @@ func (_IBeacon *IBeaconTransactorRaw) Transfer(opts *bind.TransactOpts) (*types.
 // Transact invokes the (paid) contract method with params as input values.
 func (_IBeacon *IBeaconTransactorRaw) Transact(opts *bind.TransactOpts, method string, params ...interface{}) (*types.Transaction, error) {
 	return _IBeacon.Contract.contract.Transact(opts, method, params...)
+}
+
+// GetPreimagePart is a free data retrieval call binding the contract method 0x740085d7.
+//
+// Solidity: function getPreimagePart(bytes32 fullHash, uint64 offset) view returns(bytes)
+func (_IBeacon *IBeaconCaller) GetPreimagePart(opts *bind.CallOpts, fullHash [32]byte, offset uint64) ([]byte, error) {
+	var out []interface{}
+	err := _IBeacon.contract.Call(opts, &out, "getPreimagePart", fullHash, offset)
+
+	if err != nil {
+		return *new([]byte), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new([]byte)).(*[]byte)
+
+	return out0, err
+
+}
+
+// GetPreimagePart is a free data retrieval call binding the contract method 0x740085d7.
+//
+// Solidity: function getPreimagePart(bytes32 fullHash, uint64 offset) view returns(bytes)
+func (_IBeacon *IBeaconSession) GetPreimagePart(fullHash [32]byte, offset uint64) ([]byte, error) {
+	return _IBeacon.Contract.GetPreimagePart(&_IBeacon.CallOpts, fullHash, offset)
+}
+
+// GetPreimagePart is a free data retrieval call binding the contract method 0x740085d7.
+//
+// Solidity: function getPreimagePart(bytes32 fullHash, uint64 offset) view returns(bytes)
+func (_IBeacon *IBeaconCallerSession) GetPreimagePart(fullHash [32]byte, offset uint64) ([]byte, error) {
+	return _IBeacon.Contract.GetPreimagePart(&_IBeacon.CallOpts, fullHash, offset)
+}
+
+// KeccakStates is a free data retrieval call binding the contract method 0xb7465799.
+//
+// Solidity: function keccakStates(address ) view returns(uint64 offset, bytes part, uint256 length)
+func (_IBeacon *IBeaconCaller) KeccakStates(opts *bind.CallOpts, arg0 common.Address) (struct {
+	Offset uint64
+	Part   []byte
+	Length *big.Int
+}, error) {
+	var out []interface{}
+	err := _IBeacon.contract.Call(opts, &out, "keccakStates", arg0)
+
+	outstruct := new(struct {
+		Offset uint64
+		Part   []byte
+		Length *big.Int
+	})
+	if err != nil {
+		return *outstruct, err
+	}
+
+	outstruct.Offset = *abi.ConvertType(out[0], new(uint64)).(*uint64)
+	outstruct.Part = *abi.ConvertType(out[1], new([]byte)).(*[]byte)
+	outstruct.Length = *abi.ConvertType(out[2], new(*big.Int)).(**big.Int)
+
+	return *outstruct, err
+
+}
+
+// KeccakStates is a free data retrieval call binding the contract method 0xb7465799.
+//
+// Solidity: function keccakStates(address ) view returns(uint64 offset, bytes part, uint256 length)
+func (_IBeacon *IBeaconSession) KeccakStates(arg0 common.Address) (struct {
+	Offset uint64
+	Part   []byte
+	Length *big.Int
+}, error) {
+	return _IBeacon.Contract.KeccakStates(&_IBeacon.CallOpts, arg0)
+}
+
+// KeccakStates is a free data retrieval call binding the contract method 0xb7465799.
+//
+// Solidity: function keccakStates(address ) view returns(uint64 offset, bytes part, uint256 length)
+func (_IBeacon *IBeaconCallerSession) KeccakStates(arg0 common.Address) (struct {
+	Offset uint64
+	Part   []byte
+	Length *big.Int
+}, error) {
+	return _IBeacon.Contract.KeccakStates(&_IBeacon.CallOpts, arg0)
+}
+
+// ClearSplitProof is a paid mutator transaction binding the contract method 0xae364ac2.
+//
+// Solidity: function clearSplitProof() returns()
+func (_IBeacon *IBeaconTransactor) ClearSplitProof(opts *bind.TransactOpts) (*types.Transaction, error) {
+	return _IBeacon.contract.Transact(opts, "clearSplitProof")
+}
+
+// ClearSplitProof is a paid mutator transaction binding the contract method 0xae364ac2.
+//
+// Solidity: function clearSplitProof() returns()
+func (_IBeacon *IBeaconSession) ClearSplitProof() (*types.Transaction, error) {
+	return _IBeacon.Contract.ClearSplitProof(&_IBeacon.TransactOpts)
+}
+
+// ClearSplitProof is a paid mutator transaction binding the contract method 0xae364ac2.
+//
+// Solidity: function clearSplitProof() returns()
+func (_IBeacon *IBeaconTransactorSession) ClearSplitProof() (*types.Transaction, error) {
+	return _IBeacon.Contract.ClearSplitProof(&_IBeacon.TransactOpts)
+}
+
+// ProveWithFullPreimage is a paid mutator transaction binding the contract method 0xd4e5dd2b.
+//
+// Solidity: function proveWithFullPreimage(bytes data, uint64 offset) returns(bytes32 fullHash)
+func (_IBeacon *IBeaconTransactor) ProveWithFullPreimage(opts *bind.TransactOpts, data []byte, offset uint64) (*types.Transaction, error) {
+	return _IBeacon.contract.Transact(opts, "proveWithFullPreimage", data, offset)
+}
+
+// ProveWithFullPreimage is a paid mutator transaction binding the contract method 0xd4e5dd2b.
+//
+// Solidity: function proveWithFullPreimage(bytes data, uint64 offset) returns(bytes32 fullHash)
+func (_IBeacon *IBeaconSession) ProveWithFullPreimage(data []byte, offset uint64) (*types.Transaction, error) {
+	return _IBeacon.Contract.ProveWithFullPreimage(&_IBeacon.TransactOpts, data, offset)
+}
+
+// ProveWithFullPreimage is a paid mutator transaction binding the contract method 0xd4e5dd2b.
+//
+// Solidity: function proveWithFullPreimage(bytes data, uint64 offset) returns(bytes32 fullHash)
+func (_IBeacon *IBeaconTransactorSession) ProveWithFullPreimage(data []byte, offset uint64) (*types.Transaction, error) {
+	return _IBeacon.Contract.ProveWithFullPreimage(&_IBeacon.TransactOpts, data, offset)
+}
+
+// ProveWithSplitPreimage is a paid mutator transaction binding the contract method 0x79754cba.
+//
+// Solidity: function proveWithSplitPreimage(bytes data, uint64 offset, uint256 flags) returns(bytes32 fullHash)
+func (_IBeacon *IBeaconTransactor) ProveWithSplitPreimage(opts *bind.TransactOpts, data []byte, offset uint64, flags *big.Int) (*types.Transaction, error) {
+	return _IBeacon.contract.Transact(opts, "proveWithSplitPreimage", data, offset, flags)
+}
+
+// ProveWithSplitPreimage is a paid mutator transaction binding the contract method 0x79754cba.
+//
+// Solidity: function proveWithSplitPreimage(bytes data, uint64 offset, uint256 flags) returns(bytes32 fullHash)
+func (_IBeacon *IBeaconSession) ProveWithSplitPreimage(data []byte, offset uint64, flags *big.Int) (*types.Transaction, error) {
+	return _IBeacon.Contract.ProveWithSplitPreimage(&_IBeacon.TransactOpts, data, offset, flags)
+}
+
+// ProveWithSplitPreimage is a paid mutator transaction binding the contract method 0x79754cba.
+//
+// Solidity: function proveWithSplitPreimage(bytes data, uint64 offset, uint256 flags) returns(bytes32 fullHash)
+func (_IBeacon *IBeaconTransactorSession) ProveWithSplitPreimage(data []byte, offset uint64, flags *big.Int) (*types.Transaction, error) {
+	return _IBeacon.Contract.ProveWithSplitPreimage(&_IBeacon.TransactOpts, data, offset, flags)
+}
+
+// IBeaconPreimagePartProvenIterator is returned from FilterPreimagePartProven and is used to iterate over the raw logs and unpacked data for PreimagePartProven events raised by the IBeacon contract.
+type IBeaconPreimagePartProvenIterator struct {
+	Event *IBeaconPreimagePartProven // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *IBeaconPreimagePartProvenIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(IBeaconPreimagePartProven)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(IBeaconPreimagePartProven)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *IBeaconPreimagePartProvenIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *IBeaconPreimagePartProvenIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// IBeaconPreimagePartProven represents a PreimagePartProven event raised by the IBeacon contract.
+type IBeaconPreimagePartProven struct {
+	FullHash [32]byte
+	Offset   uint64
+	Part     []byte
+	Raw      types.Log // Blockchain specific contextual infos
+}
+
+// FilterPreimagePartProven is a free log retrieval operation binding the contract event 0xf88493e8ac6179d3c1ba8712068367d7ecdd6f30d3b5de01198e7a449fe2802c.
+//
+// Solidity: event PreimagePartProven(bytes32 indexed fullHash, uint64 indexed offset, bytes part)
+func (_IBeacon *IBeaconFilterer) FilterPreimagePartProven(opts *bind.FilterOpts, fullHash [][32]byte, offset []uint64) (*IBeaconPreimagePartProvenIterator, error) {
+
+	var fullHashRule []interface{}
+	for _, fullHashItem := range fullHash {
+		fullHashRule = append(fullHashRule, fullHashItem)
+	}
+	var offsetRule []interface{}
+	for _, offsetItem := range offset {
+		offsetRule = append(offsetRule, offsetItem)
+	}
+
+	logs, sub, err := _IBeacon.contract.FilterLogs(opts, "PreimagePartProven", fullHashRule, offsetRule)
+	if err != nil {
+		return nil, err
+	}
+	return &IBeaconPreimagePartProvenIterator{contract: _IBeacon.contract, event: "PreimagePartProven", logs: logs, sub: sub}, nil
+}
+
+// WatchPreimagePartProven is a free log subscription operation binding the contract event 0xf88493e8ac6179d3c1ba8712068367d7ecdd6f30d3b5de01198e7a449fe2802c.
+//
+// Solidity: event PreimagePartProven(bytes32 indexed fullHash, uint64 indexed offset, bytes part)
+func (_IBeacon *IBeaconFilterer) WatchPreimagePartProven(opts *bind.WatchOpts, sink chan<- *IBeaconPreimagePartProven, fullHash [][32]byte, offset []uint64) (event.Subscription, error) {
+
+	var fullHashRule []interface{}
+	for _, fullHashItem := range fullHash {
+		fullHashRule = append(fullHashRule, fullHashItem)
+	}
+	var offsetRule []interface{}
+	for _, offsetItem := range offset {
+		offsetRule = append(offsetRule, offsetItem)
+	}
+
+	logs, sub, err := _IBeacon.contract.WatchLogs(opts, "PreimagePartProven", fullHashRule, offsetRule)
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(IBeaconPreimagePartProven)
+				if err := _IBeacon.contract.UnpackLog(event, "PreimagePartProven", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParsePreimagePartProven is a log parse operation binding the contract event 0xf88493e8ac6179d3c1ba8712068367d7ecdd6f30d3b5de01198e7a449fe2802c.
+//
+// Solidity: event PreimagePartProven(bytes32 indexed fullHash, uint64 indexed offset, bytes part)
+func (_IBeacon *IBeaconFilterer) ParsePreimagePartProven(log types.Log) (*IBeaconPreimagePartProven, error) {
+	event := new(IBeaconPreimagePartProven)
+	if err := _IBeacon.contract.UnpackLog(event, "PreimagePartProven", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
 }
 
 // IBridgeMetaData contains all meta data concerning the IBridge contract.
@@ -65769,8 +65250,8 @@ func (_OwnableUpgradeable *OwnableUpgradeableCallerSession) ExecuteOneStep(arg0 
 
 // PausableUpgradeableMetaData contains all meta data concerning the PausableUpgradeable contract.
 var PausableUpgradeableMetaData = &bind.MetaData{
-	ABI: "[{\"inputs\":[],\"name\":\"AlreadyInit\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"}],\"name\":\"AlreadySpent\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"BridgeCallFailed\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"actualLength\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxProofLength\",\"type\":\"uint256\"}],\"name\":\"MerkleProofTooLong\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxIndex\",\"type\":\"uint256\"}],\"name\":\"PathNotMinimal\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"proofLength\",\"type\":\"uint256\"}],\"name\":\"ProofTooLong\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"root\",\"type\":\"bytes32\"}],\"name\":\"UnknownRoot\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"l2Sender\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"zero\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"transactionIndex\",\"type\":\"uint256\"}],\"name\":\"OutBoxTransactionExecuted\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"outputRoot\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"l2BlockHash\",\"type\":\"bytes32\"}],\"name\":\"SendRootUpdated\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"OUTBOX_VERSION\",\"outputs\":[{\"internalType\":\"uint128\",\"name\":\"\",\"type\":\"uint128\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"bridge\",\"outputs\":[{\"internalType\":\"contractIBridge\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"l2Sender\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"l2Block\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"l1Block\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"l2Timestamp\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"},{\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"}],\"name\":\"calculateItemHash\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32[]\",\"name\":\"proof\",\"type\":\"bytes32[]\"},{\"internalType\":\"uint256\",\"name\":\"path\",\"type\":\"uint256\"},{\"internalType\":\"bytes32\",\"name\":\"item\",\"type\":\"bytes32\"}],\"name\":\"calculateMerkleRoot\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32[]\",\"name\":\"proof\",\"type\":\"bytes32[]\"},{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"l2Sender\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"l2Block\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"l1Block\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"l2Timestamp\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"},{\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"}],\"name\":\"executeTransaction\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"},{\"internalType\":\"bytes\",\"name\":\"\",\"type\":\"bytes\"}],\"name\":\"executeTransactionSimulation\",\"outputs\":[],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"contractIBridge\",\"name\":\"_bridge\",\"type\":\"address\"}],\"name\":\"initialize\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"isSpent\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1BatchNum\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1Block\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1EthBlock\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1OutputId\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1Sender\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1Timestamp\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"rollup\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"name\":\"roots\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"spent\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"root\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"l2BlockHash\",\"type\":\"bytes32\"}],\"name\":\"updateSendRoot\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}]",
-	Bin: "0x60a06040523060805234801561001457600080fd5b5060805161113d61002d6000396000505061113d6000f3fe608060405234801561001057600080fd5b50600436106101155760003560e01c80639f0c04bf116100a2578063c4d66de811610071578063c4d66de81461024f578063c75184df14610262578063cb23bcb514610282578063d5b5cc2314610295578063e78cea92146102a857600080fd5b80639f0c04bf146101f8578063a04cee601461020b578063ae6dead71461021e578063b0f305371461023e57600080fd5b806346547790116100e9578063465477901461016f5780635a129efe1461018057806372f2a8c7146101b357806380648b02146101bb5780638515bc6a146101e057600080fd5b80627436d31461011a57806308635a95146101405780631198527114610155578063288e5b101461015c575b600080fd5b61012d610128366004610ab1565b6102bb565b6040519081526020015b60405180910390f35b61015361014e366004610bd8565b6102f8565b005b600061012d565b61015361016a366004610ccd565b610643565b6004546001600160801b031661012d565b6101a361018e366004610d69565b60026020526000908152604090205460ff1681565b6040519015158152602001610137565b60065461012d565b6007546001600160a01b03165b6040516001600160a01b039091168152602001610137565b600454600160801b90046001600160801b031661012d565b61012d610206366004610d82565b610682565b610153610219366004610e11565b6106c7565b61012d61022c366004610d69565b60036020526000908152604090205481565b6005546001600160801b031661012d565b61015361025d366004610e33565b610706565b61026a600281565b6040516001600160801b039091168152602001610137565b6000546101c8906001600160a01b031681565b61012d6102a3366004610d69565b6107d0565b6001546101c8906001600160a01b031681565b60006102f08484846040516020016102d591815260200190565b6040516020818303038152906040528051906020012061080c565b949350505050565b60008061030b8a8a8a8a8a8a8a8a610682565b905061034d8d8d808060200260200160405190810160405280939291908181526020018383602002808284376000920191909152508f92508591506108ae9050565b915060008a6001600160a01b03168a6001600160a01b03167f20af7f3bbfe38132b8900ae295cd9c8d1914be7052d061a511f3f728dab189648e60405161039691815260200190565b60405180910390a450600060046040518060a00160405290816000820160009054906101000a90046001600160801b03166001600160801b03166001600160801b031681526020016000820160109054906101000a90046001600160801b03166001600160801b03166001600160801b031681526020016001820160009054906101000a90046001600160801b03166001600160801b03166001600160801b03168152602001600282015481526020016003820160009054906101000a90046001600160a01b03166001600160a01b03166001600160a01b03168152505090506040518060a00160405280896001600160801b03168152602001886001600160801b03168152602001876001600160801b031681526020018381526020018b6001600160a01b0316815250600460008201518160000160006101000a8154816001600160801b0302191690836001600160801b0316021790555060208201518160000160106101000a8154816001600160801b0302191690836001600160801b0316021790555060408201518160010160006101000a8154816001600160801b0302191690836001600160801b031602179055506060820151816002015560808201518160030160006101000a8154816001600160a01b0302191690836001600160a01b031602179055509050506105c5898686868080601f0160208091040260200160405190810160405280939291908181526020018383808284376000920191909152506109b192505050565b805160208201516001600160801b03918216600160801b91831691909102176004556040820151600580546fffffffffffffffffffffffffffffffff191691909216179055606081015160065560800151600780546001600160a01b0319166001600160a01b03909216919091179055505050505050505050505050565b60405162461bcd60e51b815260206004820152600f60248201526e139bdd081a5b5c1b195b595b9d1959608a1b60448201526064015b60405180910390fd5b600088888888888888886040516020016106a3989796959493929190610e57565b60405160208183030381529060405280519060200120905098975050505050505050565b60008281526003602052604080822083905551829184917fb4df3847300f076a369cd76d2314b470a1194d9e8a6bb97f1860aee88a5f67489190a35050565b6001546001600160a01b03161561073057604051633bcd329760e21b815260040160405180910390fd5b600180546001600160a01b0319166001600160a01b0383169081179091556040805163cb23bcb560e01b8152905163cb23bcb5916004808201926020929091908290030181865afa158015610789573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906107ad9190610eb0565b600080546001600160a01b0319166001600160a01b039290921691909117905550565b60405162461bcd60e51b815260206004820152600e60248201526d1393d517d253541311535155115160921b6044820152600090606401610679565b825160009061010081111561083f57604051637ed6198f60e11b8152600481018290526101006024820152604401610679565b8260005b828110156108a457600087828151811061085f5761085f610ecd565b60200260200101519050816001901b871660000361088b5782600052806020526040600020925061089b565b8060005282602052604060002092505b50600101610843565b5095945050505050565b60006101008451106108d857835160405163ab6a068360e01b815260040161067991815260200190565b83516108e5906002610fdf565b831061091c5782845160026108fa9190610fdf565b604051630b8a724b60e01b815260048101929092526024820152604401610679565b60006109298585856102bb565b60008181526003602052604090205490915061095b576040516310e61af960e31b815260048101829052602401610679565b60008481526002602052604090205460ff161561098e57604051639715b8d360e01b815260048101859052602401610679565b50506000828152600260205260409020805460ff19166001179055819392505050565b600154604051639e5d4c4960e01b815260009182916001600160a01b0390911690639e5d4c49906109ea9088908890889060040161100f565b6000604051808303816000875af1158015610a09573d6000803e3d6000fd5b505050506040513d6000823e601f3d908101601f19168201604052610a319190810190611058565b9150915081610a6357805115610a4a5780518082602001fd5b604051631bb7daad60e11b815260040160405180910390fd5b5050505050565b634e487b7160e01b600052604160045260246000fd5b604051601f8201601f1916810167ffffffffffffffff81118282101715610aa957610aa9610a6a565b604052919050565b600080600060608486031215610ac657600080fd5b833567ffffffffffffffff80821115610ade57600080fd5b818601915086601f830112610af257600080fd5b8135602082821115610b0657610b06610a6a565b8160051b9250610b17818401610a80565b828152928401810192818101908a851115610b3157600080fd5b948201945b84861015610b4f57853582529482019490820190610b36565b9a918901359950506040909701359695505050505050565b6001600160a01b0381168114610b7c57600080fd5b50565b8035610b8a81610b67565b919050565b60008083601f840112610ba157600080fd5b50813567ffffffffffffffff811115610bb957600080fd5b602083019150836020828501011115610bd157600080fd5b9250929050565b60008060008060008060008060008060006101208c8e031215610bfa57600080fd5b8b3567ffffffffffffffff80821115610c1257600080fd5b818e0191508e601f830112610c2657600080fd5b813581811115610c3557600080fd5b8f60208260051b8501011115610c4a57600080fd5b60208381019e50909c508e01359a50610c6560408f01610b7f565b9950610c7360608f01610b7f565b985060808e0135975060a08e0135965060c08e0135955060e08e013594506101008e0135915080821115610ca657600080fd5b50610cb38e828f01610b8f565b915080935050809150509295989b509295989b9093969950565b60008060008060008060008060006101008a8c031215610cec57600080fd5b8935985060208a0135610cfe81610b67565b975060408a0135610d0e81610b67565b965060608a0135955060808a0135945060a08a0135935060c08a0135925060e08a013567ffffffffffffffff811115610d4657600080fd5b610d528c828d01610b8f565b915080935050809150509295985092959850929598565b600060208284031215610d7b57600080fd5b5035919050565b60008060008060008060008060e0898b031215610d9e57600080fd5b8835610da981610b67565b97506020890135610db981610b67565b965060408901359550606089013594506080890135935060a0890135925060c089013567ffffffffffffffff811115610df157600080fd5b610dfd8b828c01610b8f565b999c989b5096995094979396929594505050565b60008060408385031215610e2457600080fd5b50508035926020909101359150565b600060208284031215610e4557600080fd5b8135610e5081610b67565b9392505050565b60006bffffffffffffffffffffffff19808b60601b168352808a60601b16601484015250876028830152866048830152856068830152846088830152828460a8840137506000910160a801908152979650505050505050565b600060208284031215610ec257600080fd5b8151610e5081610b67565b634e487b7160e01b600052603260045260246000fd5b634e487b7160e01b600052601160045260246000fd5b600181815b80851115610f34578160001904821115610f1a57610f1a610ee3565b80851615610f2757918102915b93841c9390800290610efe565b509250929050565b600082610f4b57506001610fd9565b81610f5857506000610fd9565b8160018114610f6e5760028114610f7857610f94565b6001915050610fd9565b60ff841115610f8957610f89610ee3565b50506001821b610fd9565b5060208310610133831016604e8410600b8410161715610fb7575081810a610fd9565b610fc18383610ef9565b8060001904821115610fd557610fd5610ee3565b0290505b92915050565b6000610e508383610f3c565b60005b83811015611006578181015183820152602001610fee565b50506000910152565b60018060a01b03841681528260208201526060604082015260008251806060840152611042816080850160208701610feb565b601f01601f191691909101608001949350505050565b6000806040838503121561106b57600080fd5b8251801515811461107b57600080fd5b602084015190925067ffffffffffffffff8082111561109957600080fd5b818501915085601f8301126110ad57600080fd5b8151818111156110bf576110bf610a6a565b6110d2601f8201601f1916602001610a80565b91508082528660208285010111156110e957600080fd5b6110fa816020840160208601610feb565b508092505050925092905056fea264697066735822122082a22d80e1012cef4cd20062dd249ddee7b9b6613d646076cef678862c4040db64736f6c63430008110033",
+	ABI: "[{\"inputs\":[],\"name\":\"AlreadyInit\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"}],\"name\":\"AlreadySpent\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"BridgeCallFailed\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"HadZeroInit\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"actualLength\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxProofLength\",\"type\":\"uint256\"}],\"name\":\"MerkleProofTooLong\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"sender\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"rollup\",\"type\":\"address\"}],\"name\":\"NotRollup\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxIndex\",\"type\":\"uint256\"}],\"name\":\"PathNotMinimal\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"proofLength\",\"type\":\"uint256\"}],\"name\":\"ProofTooLong\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"SimulationOnlyEntrypoint\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"root\",\"type\":\"bytes32\"}],\"name\":\"UnknownRoot\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"l2Sender\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"zero\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"transactionIndex\",\"type\":\"uint256\"}],\"name\":\"OutBoxTransactionExecuted\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"outputRoot\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"l2BlockHash\",\"type\":\"bytes32\"}],\"name\":\"SendRootUpdated\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"OUTBOX_VERSION\",\"outputs\":[{\"internalType\":\"uint128\",\"name\":\"\",\"type\":\"uint128\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"bridge\",\"outputs\":[{\"internalType\":\"contractIBridge\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"l2Sender\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"l2Block\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"l1Block\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"l2Timestamp\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"},{\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"}],\"name\":\"calculateItemHash\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32[]\",\"name\":\"proof\",\"type\":\"bytes32[]\"},{\"internalType\":\"uint256\",\"name\":\"path\",\"type\":\"uint256\"},{\"internalType\":\"bytes32\",\"name\":\"item\",\"type\":\"bytes32\"}],\"name\":\"calculateMerkleRoot\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32[]\",\"name\":\"proof\",\"type\":\"bytes32[]\"},{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"l2Sender\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"l2Block\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"l1Block\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"l2Timestamp\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"},{\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"}],\"name\":\"executeTransaction\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"l2Sender\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"l2Block\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"l1Block\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"l2Timestamp\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"},{\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"}],\"name\":\"executeTransactionSimulation\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"contractIBridge\",\"name\":\"_bridge\",\"type\":\"address\"}],\"name\":\"initialize\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"}],\"name\":\"isSpent\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1BatchNum\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1Block\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1EthBlock\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1OutputId\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1Sender\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1Timestamp\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"rollup\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"name\":\"roots\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"spent\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"root\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"l2BlockHash\",\"type\":\"bytes32\"}],\"name\":\"updateSendRoot\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}]",
+	Bin: "0x60a06040523060805234801561001457600080fd5b506080516113a5610030600039600061053401526113a56000f3fe608060405234801561001057600080fd5b50600436106101155760003560e01c80639f0c04bf116100a2578063c4d66de811610071578063c4d66de814610218578063c75184df1461022b578063cb23bcb51461024b578063d5b5cc231461025e578063e78cea921461027e57600080fd5b80639f0c04bf146101ca578063a04cee60146101dd578063ae6dead7146101f0578063b0f305371461021057600080fd5b806346547790116100e9578063465477901461016f5780635a129efe1461017757806372f2a8c71461019a57806380648b02146101a25780638515bc6a146101c257600080fd5b80627436d31461011a57806308635a95146101405780631198527114610155578063288e5b101461015c575b600080fd5b61012d610128366004610ce2565b610291565b6040519081526020015b60405180910390f35b61015361014e366004610e04565b6102ce565b005b600061012d565b61015361016a366004610ef9565b610341565b61012d61037c565b61018a610185366004610f95565b6103b0565b6040519015158152602001610137565b61012d6103cd565b6101aa6103e8565b6040516001600160a01b039091168152602001610137565b61012d61040e565b61012d6101d8366004610fae565b61043b565b6101536101eb36600461103d565b610480565b61012d6101fe366004610f95565b60036020526000908152604090205481565b61012d610504565b61015361022636600461105f565b61052a565b610233600281565b6040516001600160801b039091168152602001610137565b6000546101aa906001600160a01b031681565b61012d61026c366004610f95565b60026020526000908152604090205481565b6001546101aa906001600160a01b031681565b60006102c68484846040516020016102ab91815260200190565b60405160208183030381529060405280519060200120610701565b949350505050565b60006102e0898989898989898961043b565b90506103228c8c808060200260200160405190810160405280939291908181526020018383602002808284376000920191909152508e92508591506107a39050565b6103338a8a8a8a8a8a8a8a8a6108ac565b505050505050505050505050565b331561036057604051630e13b69d60e01b815260040160405180910390fd5b6103718989898989898989896108ac565b505050505050505050565b6004546000906001600160801b03166002600160801b031981016103a257600091505090565b6001600160801b0316919050565b60008060006103be84610b96565b92509250506102c68282610bd3565b600654600090600181016103e357506000919050565b919050565b6007546000906001600160a01b03166002600160a01b031981016103e357600091505090565b600454600090600160801b90046001600160801b03166002600160801b031981016103a257600091505090565b6000888888888888888860405160200161045c989796959493929190611083565b60405160208183030381529060405280519060200120905098975050505050505050565b6000546001600160a01b031633146104c557600054604051630e4cf1bf60e21b81523360048201526001600160a01b0390911660248201526044015b60405180910390fd5b60008281526003602052604080822083905551829184917fb4df3847300f076a369cd76d2314b470a1194d9e8a6bb97f1860aee88a5f67489190a35050565b6005546000906001600160801b03166002600160801b031981016103a257600091505090565b6001600160a01b037f00000000000000000000000000000000000000000000000000000000000000001630036105b75760405162461bcd60e51b815260206004820152602c60248201527f46756e6374696f6e206d7573742062652063616c6c6564207468726f7567682060448201526b19195b1959d85d1958d85b1b60a21b60648201526084016104bc565b6001600160a01b0381166105de57604051631ad0f74360e01b815260040160405180910390fd5b6001546001600160a01b03161561060857604051633bcd329760e21b815260040160405180910390fd5b6040805160a0810182526001600160801b038082526020808301829052828401829052600019606084018190526001600160a01b0360809094018490526004818155600580546001600160801b031916909417909355600655600780546001600160a01b03199081168517909155600180549487169490911684179055835163cb23bcb560e01b81529351929363cb23bcb5938184019390918290030181865afa1580156106ba573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906106de91906110dc565b600080546001600160a01b0319166001600160a01b039290921691909117905550565b825160009061010081111561073457604051637ed6198f60e11b81526004810182905261010060248201526044016104bc565b8260005b82811015610799576000878281518110610754576107546110f9565b60200260200101519050816001901b871660000361078057826000528060205260406000209250610790565b8060005282602052604060002092505b50600101610738565b5095945050505050565b6101008351106107cb57825160405163ab6a068360e01b81526004016104bc91815260200190565b82516107d8906002611209565b821061080f5781835160026107ed9190611209565b604051630b8a724b60e01b8152600481019290925260248201526044016104bc565b600061081c848484610291565b60008181526003602052604090205490915061084e576040516310e61af960e31b8152600481018290526024016104bc565b600080600061085c86610b96565b92509250925061086c8282610bd3565b1561088d57604051639715b8d360e01b8152600481018790526024016104bc565b600092835260026020526040909220600190911b909117905550505050565b6000886001600160a01b0316886001600160a01b03167f20af7f3bbfe38132b8900ae295cd9c8d1914be7052d061a511f3f728dab189648c6040516108f391815260200190565b60405180910390a4600060046040518060a00160405290816000820160009054906101000a90046001600160801b03166001600160801b03166001600160801b031681526020016000820160109054906101000a90046001600160801b03166001600160801b03166001600160801b031681526020016001820160009054906101000a90046001600160801b03166001600160801b03166001600160801b03168152602001600282015481526020016003820160009054906101000a90046001600160a01b03166001600160a01b03166001600160a01b03168152505090506040518060a00160405280886001600160801b03168152602001876001600160801b03168152602001866001600160801b031681526020018b60001b81526020018a6001600160a01b0316815250600460008201518160000160006101000a8154816001600160801b0302191690836001600160801b0316021790555060208201518160000160106101000a8154816001600160801b0302191690836001600160801b0316021790555060408201518160010160006101000a8154816001600160801b0302191690836001600160801b031602179055506060820151816002015560808201518160030160006101000a8154816001600160a01b0302191690836001600160a01b03160217905550905050610b24888585858080601f016020809104026020016040519081016040528093929190818152602001838380828437600092019190915250610be292505050565b805160208201516001600160801b03918216600160801b91831691909102176004556040820151600580546001600160801b03191691909216179055606081015160065560800151600780546001600160a01b0319166001600160a01b03909216919091179055505050505050505050565b6000808080610ba660ff8661122b565b90506000610bb560ff8761123f565b60008381526002602052604090205492979096509194509092505050565b80821c60011615155b92915050565b600154604051639e5d4c4960e01b815260009182916001600160a01b0390911690639e5d4c4990610c1b90889088908890600401611277565b6000604051808303816000875af1158015610c3a573d6000803e3d6000fd5b505050506040513d6000823e601f3d908101601f19168201604052610c6291908101906112c0565b9150915081610c9457805115610c7b5780518082602001fd5b604051631bb7daad60e11b815260040160405180910390fd5b5050505050565b634e487b7160e01b600052604160045260246000fd5b604051601f8201601f1916810167ffffffffffffffff81118282101715610cda57610cda610c9b565b604052919050565b600080600060608486031215610cf757600080fd5b833567ffffffffffffffff80821115610d0f57600080fd5b818601915086601f830112610d2357600080fd5b8135602082821115610d3757610d37610c9b565b8160051b9250610d48818401610cb1565b828152928401810192818101908a851115610d6257600080fd5b948201945b84861015610d8057853582529482019490820190610d67565b9a918901359950506040909701359695505050505050565b6001600160a01b0381168114610dad57600080fd5b50565b80356103e381610d98565b60008083601f840112610dcd57600080fd5b50813567ffffffffffffffff811115610de557600080fd5b602083019150836020828501011115610dfd57600080fd5b9250929050565b60008060008060008060008060008060006101208c8e031215610e2657600080fd5b8b3567ffffffffffffffff80821115610e3e57600080fd5b818e0191508e601f830112610e5257600080fd5b813581811115610e6157600080fd5b8f60208260051b8501011115610e7657600080fd5b60208381019e50909c508e01359a50610e9160408f01610db0565b9950610e9f60608f01610db0565b985060808e0135975060a08e0135965060c08e0135955060e08e013594506101008e0135915080821115610ed257600080fd5b50610edf8e828f01610dbb565b915080935050809150509295989b509295989b9093969950565b60008060008060008060008060006101008a8c031215610f1857600080fd5b8935985060208a0135610f2a81610d98565b975060408a0135610f3a81610d98565b965060608a0135955060808a0135945060a08a0135935060c08a0135925060e08a013567ffffffffffffffff811115610f7257600080fd5b610f7e8c828d01610dbb565b915080935050809150509295985092959850929598565b600060208284031215610fa757600080fd5b5035919050565b60008060008060008060008060e0898b031215610fca57600080fd5b8835610fd581610d98565b97506020890135610fe581610d98565b965060408901359550606089013594506080890135935060a0890135925060c089013567ffffffffffffffff81111561101d57600080fd5b6110298b828c01610dbb565b999c989b5096995094979396929594505050565b6000806040838503121561105057600080fd5b50508035926020909101359150565b60006020828403121561107157600080fd5b813561107c81610d98565b9392505050565b60006bffffffffffffffffffffffff19808b60601b168352808a60601b16601484015250876028830152866048830152856068830152846088830152828460a8840137506000910160a801908152979650505050505050565b6000602082840312156110ee57600080fd5b815161107c81610d98565b634e487b7160e01b600052603260045260246000fd5b634e487b7160e01b600052601160045260246000fd5b600181815b808511156111605781600019048211156111465761114661110f565b8085161561115357918102915b93841c939080029061112a565b509250929050565b60008261117757506001610bdc565b8161118457506000610bdc565b816001811461119a57600281146111a4576111c0565b6001915050610bdc565b60ff8411156111b5576111b561110f565b50506001821b610bdc565b5060208310610133831016604e8410600b84101617156111e3575081810a610bdc565b6111ed8383611125565b80600019048211156112015761120161110f565b029392505050565b600061107c8383611168565b634e487b7160e01b600052601260045260246000fd5b60008261123a5761123a611215565b500490565b60008261124e5761124e611215565b500690565b60005b8381101561126e578181015183820152602001611256565b50506000910152565b60018060a01b038416815282602082015260606040820152600082518060608401526112aa816080850160208701611253565b601f01601f191691909101608001949350505050565b600080604083850312156112d357600080fd5b825180151581146112e357600080fd5b602084015190925067ffffffffffffffff8082111561130157600080fd5b818501915085601f83011261131557600080fd5b81518181111561132757611327610c9b565b61133a601f8201601f1916602001610cb1565b915080825286602082850101111561135157600080fd5b611362816020840160208601611253565b508092505050925092905056fea2646970667358221220f527c0273eaffa7ef2254d9c5b57deb607e34773614c1c0ebca843734b14523564736f6c63430008110033",
 }
 
 // PausableUpgradeableABI is the input ABI used to generate the binding from.
@@ -66064,41 +65545,12 @@ func (_PausableUpgradeable *PausableUpgradeableCallerSession) CalculateMerkleRoo
 	return _PausableUpgradeable.Contract.CalculateMerkleRoot(&_PausableUpgradeable.CallOpts, proof, path, item)
 }
 
-// ExecuteTransactionSimulation is a free data retrieval call binding the contract method 0x288e5b10.
-//
-// Solidity: function executeTransactionSimulation(uint256 , address , address , uint256 , uint256 , uint256 , uint256 , bytes ) pure returns()
-func (_PausableUpgradeable *PausableUpgradeableCaller) ExecuteTransactionSimulation(opts *bind.CallOpts, arg0 *big.Int, arg1 common.Address, arg2 common.Address, arg3 *big.Int, arg4 *big.Int, arg5 *big.Int, arg6 *big.Int, arg7 []byte) error {
-	var out []interface{}
-	err := _PausableUpgradeable.contract.Call(opts, &out, "executeTransactionSimulation", arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7)
-
-	if err != nil {
-		return err
-	}
-
-	return err
-
-}
-
-// ExecuteTransactionSimulation is a free data retrieval call binding the contract method 0x288e5b10.
-//
-// Solidity: function executeTransactionSimulation(uint256 , address , address , uint256 , uint256 , uint256 , uint256 , bytes ) pure returns()
-func (_PausableUpgradeable *PausableUpgradeableSession) ExecuteTransactionSimulation(arg0 *big.Int, arg1 common.Address, arg2 common.Address, arg3 *big.Int, arg4 *big.Int, arg5 *big.Int, arg6 *big.Int, arg7 []byte) error {
-	return _PausableUpgradeable.Contract.ExecuteTransactionSimulation(&_PausableUpgradeable.CallOpts, arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7)
-}
-
-// ExecuteTransactionSimulation is a free data retrieval call binding the contract method 0x288e5b10.
-//
-// Solidity: function executeTransactionSimulation(uint256 , address , address , uint256 , uint256 , uint256 , uint256 , bytes ) pure returns()
-func (_PausableUpgradeable *PausableUpgradeableCallerSession) ExecuteTransactionSimulation(arg0 *big.Int, arg1 common.Address, arg2 common.Address, arg3 *big.Int, arg4 *big.Int, arg5 *big.Int, arg6 *big.Int, arg7 []byte) error {
-	return _PausableUpgradeable.Contract.ExecuteTransactionSimulation(&_PausableUpgradeable.CallOpts, arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7)
-}
-
 // IsSpent is a free data retrieval call binding the contract method 0x5a129efe.
 //
-// Solidity: function isSpent(uint256 ) view returns(bool)
-func (_PausableUpgradeable *PausableUpgradeableCaller) IsSpent(opts *bind.CallOpts, arg0 *big.Int) (bool, error) {
+// Solidity: function isSpent(uint256 index) view returns(bool)
+func (_PausableUpgradeable *PausableUpgradeableCaller) IsSpent(opts *bind.CallOpts, index *big.Int) (bool, error) {
 	var out []interface{}
-	err := _PausableUpgradeable.contract.Call(opts, &out, "isSpent", arg0)
+	err := _PausableUpgradeable.contract.Call(opts, &out, "isSpent", index)
 
 	if err != nil {
 		return *new(bool), err
@@ -66112,16 +65564,16 @@ func (_PausableUpgradeable *PausableUpgradeableCaller) IsSpent(opts *bind.CallOp
 
 // IsSpent is a free data retrieval call binding the contract method 0x5a129efe.
 //
-// Solidity: function isSpent(uint256 ) view returns(bool)
-func (_PausableUpgradeable *PausableUpgradeableSession) IsSpent(arg0 *big.Int) (bool, error) {
-	return _PausableUpgradeable.Contract.IsSpent(&_PausableUpgradeable.CallOpts, arg0)
+// Solidity: function isSpent(uint256 index) view returns(bool)
+func (_PausableUpgradeable *PausableUpgradeableSession) IsSpent(index *big.Int) (bool, error) {
+	return _PausableUpgradeable.Contract.IsSpent(&_PausableUpgradeable.CallOpts, index)
 }
 
 // IsSpent is a free data retrieval call binding the contract method 0x5a129efe.
 //
-// Solidity: function isSpent(uint256 ) view returns(bool)
-func (_PausableUpgradeable *PausableUpgradeableCallerSession) IsSpent(arg0 *big.Int) (bool, error) {
-	return _PausableUpgradeable.Contract.IsSpent(&_PausableUpgradeable.CallOpts, arg0)
+// Solidity: function isSpent(uint256 index) view returns(bool)
+func (_PausableUpgradeable *PausableUpgradeableCallerSession) IsSpent(index *big.Int) (bool, error) {
+	return _PausableUpgradeable.Contract.IsSpent(&_PausableUpgradeable.CallOpts, index)
 }
 
 // L2ToL1BatchNum is a free data retrieval call binding the contract method 0x11985271.
@@ -66374,7 +65826,7 @@ func (_PausableUpgradeable *PausableUpgradeableCallerSession) Roots(arg0 [32]byt
 
 // Spent is a free data retrieval call binding the contract method 0xd5b5cc23.
 //
-// Solidity: function spent(uint256 ) pure returns(bytes32)
+// Solidity: function spent(uint256 ) view returns(bytes32)
 func (_PausableUpgradeable *PausableUpgradeableCaller) Spent(opts *bind.CallOpts, arg0 *big.Int) ([32]byte, error) {
 	var out []interface{}
 	err := _PausableUpgradeable.contract.Call(opts, &out, "spent", arg0)
@@ -66391,14 +65843,14 @@ func (_PausableUpgradeable *PausableUpgradeableCaller) Spent(opts *bind.CallOpts
 
 // Spent is a free data retrieval call binding the contract method 0xd5b5cc23.
 //
-// Solidity: function spent(uint256 ) pure returns(bytes32)
+// Solidity: function spent(uint256 ) view returns(bytes32)
 func (_PausableUpgradeable *PausableUpgradeableSession) Spent(arg0 *big.Int) ([32]byte, error) {
 	return _PausableUpgradeable.Contract.Spent(&_PausableUpgradeable.CallOpts, arg0)
 }
 
 // Spent is a free data retrieval call binding the contract method 0xd5b5cc23.
 //
-// Solidity: function spent(uint256 ) pure returns(bytes32)
+// Solidity: function spent(uint256 ) view returns(bytes32)
 func (_PausableUpgradeable *PausableUpgradeableCallerSession) Spent(arg0 *big.Int) ([32]byte, error) {
 	return _PausableUpgradeable.Contract.Spent(&_PausableUpgradeable.CallOpts, arg0)
 }
@@ -66422,6 +65874,27 @@ func (_PausableUpgradeable *PausableUpgradeableSession) ExecuteTransaction(proof
 // Solidity: function executeTransaction(bytes32[] proof, uint256 index, address l2Sender, address to, uint256 l2Block, uint256 l1Block, uint256 l2Timestamp, uint256 value, bytes data) returns()
 func (_PausableUpgradeable *PausableUpgradeableTransactorSession) ExecuteTransaction(proof [][32]byte, index *big.Int, l2Sender common.Address, to common.Address, l2Block *big.Int, l1Block *big.Int, l2Timestamp *big.Int, value *big.Int, data []byte) (*types.Transaction, error) {
 	return _PausableUpgradeable.Contract.ExecuteTransaction(&_PausableUpgradeable.TransactOpts, proof, index, l2Sender, to, l2Block, l1Block, l2Timestamp, value, data)
+}
+
+// ExecuteTransactionSimulation is a paid mutator transaction binding the contract method 0x288e5b10.
+//
+// Solidity: function executeTransactionSimulation(uint256 index, address l2Sender, address to, uint256 l2Block, uint256 l1Block, uint256 l2Timestamp, uint256 value, bytes data) returns()
+func (_PausableUpgradeable *PausableUpgradeableTransactor) ExecuteTransactionSimulation(opts *bind.TransactOpts, index *big.Int, l2Sender common.Address, to common.Address, l2Block *big.Int, l1Block *big.Int, l2Timestamp *big.Int, value *big.Int, data []byte) (*types.Transaction, error) {
+	return _PausableUpgradeable.contract.Transact(opts, "executeTransactionSimulation", index, l2Sender, to, l2Block, l1Block, l2Timestamp, value, data)
+}
+
+// ExecuteTransactionSimulation is a paid mutator transaction binding the contract method 0x288e5b10.
+//
+// Solidity: function executeTransactionSimulation(uint256 index, address l2Sender, address to, uint256 l2Block, uint256 l1Block, uint256 l2Timestamp, uint256 value, bytes data) returns()
+func (_PausableUpgradeable *PausableUpgradeableSession) ExecuteTransactionSimulation(index *big.Int, l2Sender common.Address, to common.Address, l2Block *big.Int, l1Block *big.Int, l2Timestamp *big.Int, value *big.Int, data []byte) (*types.Transaction, error) {
+	return _PausableUpgradeable.Contract.ExecuteTransactionSimulation(&_PausableUpgradeable.TransactOpts, index, l2Sender, to, l2Block, l1Block, l2Timestamp, value, data)
+}
+
+// ExecuteTransactionSimulation is a paid mutator transaction binding the contract method 0x288e5b10.
+//
+// Solidity: function executeTransactionSimulation(uint256 index, address l2Sender, address to, uint256 l2Block, uint256 l1Block, uint256 l2Timestamp, uint256 value, bytes data) returns()
+func (_PausableUpgradeable *PausableUpgradeableTransactorSession) ExecuteTransactionSimulation(index *big.Int, l2Sender common.Address, to common.Address, l2Block *big.Int, l1Block *big.Int, l2Timestamp *big.Int, value *big.Int, data []byte) (*types.Transaction, error) {
+	return _PausableUpgradeable.Contract.ExecuteTransactionSimulation(&_PausableUpgradeable.TransactOpts, index, l2Sender, to, l2Block, l1Block, l2Timestamp, value, data)
 }
 
 // Initialize is a paid mutator transaction binding the contract method 0xc4d66de8.
@@ -66784,12 +66257,34 @@ func (_PausableUpgradeable *PausableUpgradeableFilterer) ParseSendRootUpdated(lo
 
 // PcArrayLibMetaData contains all meta data concerning the PcArrayLib contract.
 var PcArrayLibMetaData = &bind.MetaData{
-	ABI: "[{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}]",
+	ABI: "[{\"inputs\":[],\"name\":\"AlreadyInit\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"}],\"name\":\"AlreadySpent\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"BridgeCallFailed\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"actualLength\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxProofLength\",\"type\":\"uint256\"}],\"name\":\"MerkleProofTooLong\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxIndex\",\"type\":\"uint256\"}],\"name\":\"PathNotMinimal\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"proofLength\",\"type\":\"uint256\"}],\"name\":\"ProofTooLong\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"root\",\"type\":\"bytes32\"}],\"name\":\"UnknownRoot\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"l2Sender\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"zero\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"transactionIndex\",\"type\":\"uint256\"}],\"name\":\"OutBoxTransactionExecuted\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"outputRoot\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"l2BlockHash\",\"type\":\"bytes32\"}],\"name\":\"SendRootUpdated\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"OUTBOX_VERSION\",\"outputs\":[{\"internalType\":\"uint128\",\"name\":\"\",\"type\":\"uint128\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"bridge\",\"outputs\":[{\"internalType\":\"contractIBridge\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"l2Sender\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"l2Block\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"l1Block\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"l2Timestamp\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"},{\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"}],\"name\":\"calculateItemHash\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32[]\",\"name\":\"proof\",\"type\":\"bytes32[]\"},{\"internalType\":\"uint256\",\"name\":\"path\",\"type\":\"uint256\"},{\"internalType\":\"bytes32\",\"name\":\"item\",\"type\":\"bytes32\"}],\"name\":\"calculateMerkleRoot\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32[]\",\"name\":\"proof\",\"type\":\"bytes32[]\"},{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"l2Sender\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"l2Block\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"l1Block\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"l2Timestamp\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"},{\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"}],\"name\":\"executeTransaction\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"},{\"internalType\":\"bytes\",\"name\":\"\",\"type\":\"bytes\"}],\"name\":\"executeTransactionSimulation\",\"outputs\":[],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"contractIBridge\",\"name\":\"_bridge\",\"type\":\"address\"}],\"name\":\"initialize\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"isSpent\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1BatchNum\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1Block\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1EthBlock\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1OutputId\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1Sender\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1Timestamp\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"rollup\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"name\":\"roots\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"spent\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"root\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"l2BlockHash\",\"type\":\"bytes32\"}],\"name\":\"updateSendRoot\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}]",
+	Bin: "0x60a06040523060805234801561001457600080fd5b5060805161113d61002d6000396000505061113d6000f3fe608060405234801561001057600080fd5b50600436106101155760003560e01c80639f0c04bf116100a2578063c4d66de811610071578063c4d66de81461024f578063c75184df14610262578063cb23bcb514610282578063d5b5cc2314610295578063e78cea92146102a857600080fd5b80639f0c04bf146101f8578063a04cee601461020b578063ae6dead71461021e578063b0f305371461023e57600080fd5b806346547790116100e9578063465477901461016f5780635a129efe1461018057806372f2a8c7146101b357806380648b02146101bb5780638515bc6a146101e057600080fd5b80627436d31461011a57806308635a95146101405780631198527114610155578063288e5b101461015c575b600080fd5b61012d610128366004610ab1565b6102bb565b6040519081526020015b60405180910390f35b61015361014e366004610bd8565b6102f8565b005b600061012d565b61015361016a366004610ccd565b610643565b6004546001600160801b031661012d565b6101a361018e366004610d69565b60026020526000908152604090205460ff1681565b6040519015158152602001610137565b60065461012d565b6007546001600160a01b03165b6040516001600160a01b039091168152602001610137565b600454600160801b90046001600160801b031661012d565b61012d610206366004610d82565b610682565b610153610219366004610e11565b6106c7565b61012d61022c366004610d69565b60036020526000908152604090205481565b6005546001600160801b031661012d565b61015361025d366004610e33565b610706565b61026a600281565b6040516001600160801b039091168152602001610137565b6000546101c8906001600160a01b031681565b61012d6102a3366004610d69565b6107d0565b6001546101c8906001600160a01b031681565b60006102f08484846040516020016102d591815260200190565b6040516020818303038152906040528051906020012061080c565b949350505050565b60008061030b8a8a8a8a8a8a8a8a610682565b905061034d8d8d808060200260200160405190810160405280939291908181526020018383602002808284376000920191909152508f92508591506108ae9050565b915060008a6001600160a01b03168a6001600160a01b03167f20af7f3bbfe38132b8900ae295cd9c8d1914be7052d061a511f3f728dab189648e60405161039691815260200190565b60405180910390a450600060046040518060a00160405290816000820160009054906101000a90046001600160801b03166001600160801b03166001600160801b031681526020016000820160109054906101000a90046001600160801b03166001600160801b03166001600160801b031681526020016001820160009054906101000a90046001600160801b03166001600160801b03166001600160801b03168152602001600282015481526020016003820160009054906101000a90046001600160a01b03166001600160a01b03166001600160a01b03168152505090506040518060a00160405280896001600160801b03168152602001886001600160801b03168152602001876001600160801b031681526020018381526020018b6001600160a01b0316815250600460008201518160000160006101000a8154816001600160801b0302191690836001600160801b0316021790555060208201518160000160106101000a8154816001600160801b0302191690836001600160801b0316021790555060408201518160010160006101000a8154816001600160801b0302191690836001600160801b031602179055506060820151816002015560808201518160030160006101000a8154816001600160a01b0302191690836001600160a01b031602179055509050506105c5898686868080601f0160208091040260200160405190810160405280939291908181526020018383808284376000920191909152506109b192505050565b805160208201516001600160801b03918216600160801b91831691909102176004556040820151600580546fffffffffffffffffffffffffffffffff191691909216179055606081015160065560800151600780546001600160a01b0319166001600160a01b03909216919091179055505050505050505050505050565b60405162461bcd60e51b815260206004820152600f60248201526e139bdd081a5b5c1b195b595b9d1959608a1b60448201526064015b60405180910390fd5b600088888888888888886040516020016106a3989796959493929190610e57565b60405160208183030381529060405280519060200120905098975050505050505050565b60008281526003602052604080822083905551829184917fb4df3847300f076a369cd76d2314b470a1194d9e8a6bb97f1860aee88a5f67489190a35050565b6001546001600160a01b03161561073057604051633bcd329760e21b815260040160405180910390fd5b600180546001600160a01b0319166001600160a01b0383169081179091556040805163cb23bcb560e01b8152905163cb23bcb5916004808201926020929091908290030181865afa158015610789573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906107ad9190610eb0565b600080546001600160a01b0319166001600160a01b039290921691909117905550565b60405162461bcd60e51b815260206004820152600e60248201526d1393d517d253541311535155115160921b6044820152600090606401610679565b825160009061010081111561083f57604051637ed6198f60e11b8152600481018290526101006024820152604401610679565b8260005b828110156108a457600087828151811061085f5761085f610ecd565b60200260200101519050816001901b871660000361088b5782600052806020526040600020925061089b565b8060005282602052604060002092505b50600101610843565b5095945050505050565b60006101008451106108d857835160405163ab6a068360e01b815260040161067991815260200190565b83516108e5906002610fdf565b831061091c5782845160026108fa9190610fdf565b604051630b8a724b60e01b815260048101929092526024820152604401610679565b60006109298585856102bb565b60008181526003602052604090205490915061095b576040516310e61af960e31b815260048101829052602401610679565b60008481526002602052604090205460ff161561098e57604051639715b8d360e01b815260048101859052602401610679565b50506000828152600260205260409020805460ff19166001179055819392505050565b600154604051639e5d4c4960e01b815260009182916001600160a01b0390911690639e5d4c49906109ea9088908890889060040161100f565b6000604051808303816000875af1158015610a09573d6000803e3d6000fd5b505050506040513d6000823e601f3d908101601f19168201604052610a319190810190611058565b9150915081610a6357805115610a4a5780518082602001fd5b604051631bb7daad60e11b815260040160405180910390fd5b5050505050565b634e487b7160e01b600052604160045260246000fd5b604051601f8201601f1916810167ffffffffffffffff81118282101715610aa957610aa9610a6a565b604052919050565b600080600060608486031215610ac657600080fd5b833567ffffffffffffffff80821115610ade57600080fd5b818601915086601f830112610af257600080fd5b8135602082821115610b0657610b06610a6a565b8160051b9250610b17818401610a80565b828152928401810192818101908a851115610b3157600080fd5b948201945b84861015610b4f57853582529482019490820190610b36565b9a918901359950506040909701359695505050505050565b6001600160a01b0381168114610b7c57600080fd5b50565b8035610b8a81610b67565b919050565b60008083601f840112610ba157600080fd5b50813567ffffffffffffffff811115610bb957600080fd5b602083019150836020828501011115610bd157600080fd5b9250929050565b60008060008060008060008060008060006101208c8e031215610bfa57600080fd5b8b3567ffffffffffffffff80821115610c1257600080fd5b818e0191508e601f830112610c2657600080fd5b813581811115610c3557600080fd5b8f60208260051b8501011115610c4a57600080fd5b60208381019e50909c508e01359a50610c6560408f01610b7f565b9950610c7360608f01610b7f565b985060808e0135975060a08e0135965060c08e0135955060e08e013594506101008e0135915080821115610ca657600080fd5b50610cb38e828f01610b8f565b915080935050809150509295989b509295989b9093969950565b60008060008060008060008060006101008a8c031215610cec57600080fd5b8935985060208a0135610cfe81610b67565b975060408a0135610d0e81610b67565b965060608a0135955060808a0135945060a08a0135935060c08a0135925060e08a013567ffffffffffffffff811115610d4657600080fd5b610d528c828d01610b8f565b915080935050809150509295985092959850929598565b600060208284031215610d7b57600080fd5b5035919050565b60008060008060008060008060e0898b031215610d9e57600080fd5b8835610da981610b67565b97506020890135610db981610b67565b965060408901359550606089013594506080890135935060a0890135925060c089013567ffffffffffffffff811115610df157600080fd5b610dfd8b828c01610b8f565b999c989b5096995094979396929594505050565b60008060408385031215610e2457600080fd5b50508035926020909101359150565b600060208284031215610e4557600080fd5b8135610e5081610b67565b9392505050565b60006bffffffffffffffffffffffff19808b60601b168352808a60601b16601484015250876028830152866048830152856068830152846088830152828460a8840137506000910160a801908152979650505050505050565b600060208284031215610ec257600080fd5b8151610e5081610b67565b634e487b7160e01b600052603260045260246000fd5b634e487b7160e01b600052601160045260246000fd5b600181815b80851115610f34578160001904821115610f1a57610f1a610ee3565b80851615610f2757918102915b93841c9390800290610efe565b509250929050565b600082610f4b57506001610fd9565b81610f5857506000610fd9565b8160018114610f6e5760028114610f7857610f94565b6001915050610fd9565b60ff841115610f8957610f89610ee3565b50506001821b610fd9565b5060208310610133831016604e8410600b8410161715610fb7575081810a610fd9565b610fc18383610ef9565b8060001904821115610fd557610fd5610ee3565b0290505b92915050565b6000610e508383610f3c565b60005b83811015611006578181015183820152602001610fee565b50506000910152565b60018060a01b03841681528260208201526060604082015260008251806060840152611042816080850160208701610feb565b601f01601f191691909101608001949350505050565b6000806040838503121561106b57600080fd5b8251801515811461107b57600080fd5b602084015190925067ffffffffffffffff8082111561109957600080fd5b818501915085601f8301126110ad57600080fd5b8151818111156110bf576110bf610a6a565b6110d2601f8201601f1916602001610a80565b91508082528660208285010111156110e957600080fd5b6110fa816020840160208601610feb565b508092505050925092905056fea264697066735822122082a22d80e1012cef4cd20062dd249ddee7b9b6613d646076cef678862c4040db64736f6c63430008110033",
 }
 
 // PcArrayLibABI is the input ABI used to generate the binding from.
 // Deprecated: Use PcArrayLibMetaData.ABI instead.
 var PcArrayLibABI = PcArrayLibMetaData.ABI
+
+// PcArrayLibBin is the compiled bytecode used for deploying new contracts.
+// Deprecated: Use PcArrayLibMetaData.Bin instead.
+var PcArrayLibBin = PcArrayLibMetaData.Bin
+
+// DeployPcArrayLib deploys a new Ethereum contract, binding an instance of PcArrayLib to it.
+func DeployPcArrayLib(auth *bind.TransactOpts, backend bind.ContractBackend) (common.Address, *types.Transaction, *PcArrayLib, error) {
+	parsed, err := PcArrayLibMetaData.GetAbi()
+	if err != nil {
+		return common.Address{}, nil, nil, err
+	}
+	if parsed == nil {
+		return common.Address{}, nil, nil, errors.New("GetABI returned nil")
+	}
+
+	address, tx, contract, err := bind.DeployContract(auth, *parsed, common.FromHex(PcArrayLibBin), backend)
+	if err != nil {
+		return common.Address{}, nil, nil, err
+	}
+	return address, tx, &PcArrayLib{PcArrayLibCaller: PcArrayLibCaller{contract: contract}, PcArrayLibTransactor: PcArrayLibTransactor{contract: contract}, PcArrayLibFilterer: PcArrayLibFilterer{contract: contract}}, nil
+}
 
 // PcArrayLib is an auto generated Go binding around an Ethereum contract.
 type PcArrayLib struct {
@@ -66933,12 +66428,43 @@ func (_PcArrayLib *PcArrayLibTransactorRaw) Transact(opts *bind.TransactOpts, me
 	return _PcArrayLib.Contract.contract.Transact(opts, method, params...)
 }
 
-// Owner is a free data retrieval call binding the contract method 0x8da5cb5b.
+// OUTBOXVERSION is a free data retrieval call binding the contract method 0xc75184df.
 //
-// Solidity: function owner() view returns(address)
-func (_PcArrayLib *PcArrayLibCaller) Owner(opts *bind.CallOpts) (common.Address, error) {
+// Solidity: function OUTBOX_VERSION() view returns(uint128)
+func (_PcArrayLib *PcArrayLibCaller) OUTBOXVERSION(opts *bind.CallOpts) (*big.Int, error) {
 	var out []interface{}
-	err := _PcArrayLib.contract.Call(opts, &out, "owner")
+	err := _PcArrayLib.contract.Call(opts, &out, "OUTBOX_VERSION")
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// OUTBOXVERSION is a free data retrieval call binding the contract method 0xc75184df.
+//
+// Solidity: function OUTBOX_VERSION() view returns(uint128)
+func (_PcArrayLib *PcArrayLibSession) OUTBOXVERSION() (*big.Int, error) {
+	return _PcArrayLib.Contract.OUTBOXVERSION(&_PcArrayLib.CallOpts)
+}
+
+// OUTBOXVERSION is a free data retrieval call binding the contract method 0xc75184df.
+//
+// Solidity: function OUTBOX_VERSION() view returns(uint128)
+func (_PcArrayLib *PcArrayLibCallerSession) OUTBOXVERSION() (*big.Int, error) {
+	return _PcArrayLib.Contract.OUTBOXVERSION(&_PcArrayLib.CallOpts)
+}
+
+// Bridge is a free data retrieval call binding the contract method 0xe78cea92.
+//
+// Solidity: function bridge() view returns(address)
+func (_PcArrayLib *PcArrayLibCaller) Bridge(opts *bind.CallOpts) (common.Address, error) {
+	var out []interface{}
+	err := _PcArrayLib.contract.Call(opts, &out, "bridge")
 
 	if err != nil {
 		return *new(common.Address), err
@@ -66950,65 +66476,487 @@ func (_PcArrayLib *PcArrayLibCaller) Owner(opts *bind.CallOpts) (common.Address,
 
 }
 
-// Owner is a free data retrieval call binding the contract method 0x8da5cb5b.
+// Bridge is a free data retrieval call binding the contract method 0xe78cea92.
 //
-// Solidity: function owner() view returns(address)
-func (_PcArrayLib *PcArrayLibSession) Owner() (common.Address, error) {
-	return _PcArrayLib.Contract.Owner(&_PcArrayLib.CallOpts)
+// Solidity: function bridge() view returns(address)
+func (_PcArrayLib *PcArrayLibSession) Bridge() (common.Address, error) {
+	return _PcArrayLib.Contract.Bridge(&_PcArrayLib.CallOpts)
 }
 
-// Owner is a free data retrieval call binding the contract method 0x8da5cb5b.
+// Bridge is a free data retrieval call binding the contract method 0xe78cea92.
 //
-// Solidity: function owner() view returns(address)
-func (_PcArrayLib *PcArrayLibCallerSession) Owner() (common.Address, error) {
-	return _PcArrayLib.Contract.Owner(&_PcArrayLib.CallOpts)
+// Solidity: function bridge() view returns(address)
+func (_PcArrayLib *PcArrayLibCallerSession) Bridge() (common.Address, error) {
+	return _PcArrayLib.Contract.Bridge(&_PcArrayLib.CallOpts)
 }
 
-// RenounceOwnership is a paid mutator transaction binding the contract method 0x715018a6.
+// CalculateItemHash is a free data retrieval call binding the contract method 0x9f0c04bf.
 //
-// Solidity: function renounceOwnership() returns()
-func (_PcArrayLib *PcArrayLibTransactor) RenounceOwnership(opts *bind.TransactOpts) (*types.Transaction, error) {
-	return _PcArrayLib.contract.Transact(opts, "renounceOwnership")
+// Solidity: function calculateItemHash(address l2Sender, address to, uint256 l2Block, uint256 l1Block, uint256 l2Timestamp, uint256 value, bytes data) pure returns(bytes32)
+func (_PcArrayLib *PcArrayLibCaller) CalculateItemHash(opts *bind.CallOpts, l2Sender common.Address, to common.Address, l2Block *big.Int, l1Block *big.Int, l2Timestamp *big.Int, value *big.Int, data []byte) ([32]byte, error) {
+	var out []interface{}
+	err := _PcArrayLib.contract.Call(opts, &out, "calculateItemHash", l2Sender, to, l2Block, l1Block, l2Timestamp, value, data)
+
+	if err != nil {
+		return *new([32]byte), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
+
+	return out0, err
+
 }
 
-// RenounceOwnership is a paid mutator transaction binding the contract method 0x715018a6.
+// CalculateItemHash is a free data retrieval call binding the contract method 0x9f0c04bf.
 //
-// Solidity: function renounceOwnership() returns()
-func (_PcArrayLib *PcArrayLibSession) RenounceOwnership() (*types.Transaction, error) {
-	return _PcArrayLib.Contract.RenounceOwnership(&_PcArrayLib.TransactOpts)
+// Solidity: function calculateItemHash(address l2Sender, address to, uint256 l2Block, uint256 l1Block, uint256 l2Timestamp, uint256 value, bytes data) pure returns(bytes32)
+func (_PcArrayLib *PcArrayLibSession) CalculateItemHash(l2Sender common.Address, to common.Address, l2Block *big.Int, l1Block *big.Int, l2Timestamp *big.Int, value *big.Int, data []byte) ([32]byte, error) {
+	return _PcArrayLib.Contract.CalculateItemHash(&_PcArrayLib.CallOpts, l2Sender, to, l2Block, l1Block, l2Timestamp, value, data)
 }
 
-// RenounceOwnership is a paid mutator transaction binding the contract method 0x715018a6.
+// CalculateItemHash is a free data retrieval call binding the contract method 0x9f0c04bf.
 //
-// Solidity: function renounceOwnership() returns()
-func (_PcArrayLib *PcArrayLibTransactorSession) RenounceOwnership() (*types.Transaction, error) {
-	return _PcArrayLib.Contract.RenounceOwnership(&_PcArrayLib.TransactOpts)
+// Solidity: function calculateItemHash(address l2Sender, address to, uint256 l2Block, uint256 l1Block, uint256 l2Timestamp, uint256 value, bytes data) pure returns(bytes32)
+func (_PcArrayLib *PcArrayLibCallerSession) CalculateItemHash(l2Sender common.Address, to common.Address, l2Block *big.Int, l1Block *big.Int, l2Timestamp *big.Int, value *big.Int, data []byte) ([32]byte, error) {
+	return _PcArrayLib.Contract.CalculateItemHash(&_PcArrayLib.CallOpts, l2Sender, to, l2Block, l1Block, l2Timestamp, value, data)
 }
 
-// TransferOwnership is a paid mutator transaction binding the contract method 0xf2fde38b.
+// CalculateMerkleRoot is a free data retrieval call binding the contract method 0x007436d3.
 //
-// Solidity: function transferOwnership(address newOwner) returns()
-func (_PcArrayLib *PcArrayLibTransactor) TransferOwnership(opts *bind.TransactOpts, newOwner common.Address) (*types.Transaction, error) {
-	return _PcArrayLib.contract.Transact(opts, "transferOwnership", newOwner)
+// Solidity: function calculateMerkleRoot(bytes32[] proof, uint256 path, bytes32 item) pure returns(bytes32)
+func (_PcArrayLib *PcArrayLibCaller) CalculateMerkleRoot(opts *bind.CallOpts, proof [][32]byte, path *big.Int, item [32]byte) ([32]byte, error) {
+	var out []interface{}
+	err := _PcArrayLib.contract.Call(opts, &out, "calculateMerkleRoot", proof, path, item)
+
+	if err != nil {
+		return *new([32]byte), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
+
+	return out0, err
+
 }
 
-// TransferOwnership is a paid mutator transaction binding the contract method 0xf2fde38b.
+// CalculateMerkleRoot is a free data retrieval call binding the contract method 0x007436d3.
 //
-// Solidity: function transferOwnership(address newOwner) returns()
-func (_PcArrayLib *PcArrayLibSession) TransferOwnership(newOwner common.Address) (*types.Transaction, error) {
-	return _PcArrayLib.Contract.TransferOwnership(&_PcArrayLib.TransactOpts, newOwner)
+// Solidity: function calculateMerkleRoot(bytes32[] proof, uint256 path, bytes32 item) pure returns(bytes32)
+func (_PcArrayLib *PcArrayLibSession) CalculateMerkleRoot(proof [][32]byte, path *big.Int, item [32]byte) ([32]byte, error) {
+	return _PcArrayLib.Contract.CalculateMerkleRoot(&_PcArrayLib.CallOpts, proof, path, item)
 }
 
-// TransferOwnership is a paid mutator transaction binding the contract method 0xf2fde38b.
+// CalculateMerkleRoot is a free data retrieval call binding the contract method 0x007436d3.
 //
-// Solidity: function transferOwnership(address newOwner) returns()
-func (_PcArrayLib *PcArrayLibTransactorSession) TransferOwnership(newOwner common.Address) (*types.Transaction, error) {
-	return _PcArrayLib.Contract.TransferOwnership(&_PcArrayLib.TransactOpts, newOwner)
+// Solidity: function calculateMerkleRoot(bytes32[] proof, uint256 path, bytes32 item) pure returns(bytes32)
+func (_PcArrayLib *PcArrayLibCallerSession) CalculateMerkleRoot(proof [][32]byte, path *big.Int, item [32]byte) ([32]byte, error) {
+	return _PcArrayLib.Contract.CalculateMerkleRoot(&_PcArrayLib.CallOpts, proof, path, item)
 }
 
-// PcArrayLibOwnershipTransferredIterator is returned from FilterOwnershipTransferred and is used to iterate over the raw logs and unpacked data for OwnershipTransferred events raised by the PcArrayLib contract.
-type PcArrayLibOwnershipTransferredIterator struct {
-	Event *PcArrayLibOwnershipTransferred // Event containing the contract specifics and raw log
+// ExecuteTransactionSimulation is a free data retrieval call binding the contract method 0x288e5b10.
+//
+// Solidity: function executeTransactionSimulation(uint256 , address , address , uint256 , uint256 , uint256 , uint256 , bytes ) pure returns()
+func (_PcArrayLib *PcArrayLibCaller) ExecuteTransactionSimulation(opts *bind.CallOpts, arg0 *big.Int, arg1 common.Address, arg2 common.Address, arg3 *big.Int, arg4 *big.Int, arg5 *big.Int, arg6 *big.Int, arg7 []byte) error {
+	var out []interface{}
+	err := _PcArrayLib.contract.Call(opts, &out, "executeTransactionSimulation", arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7)
+
+	if err != nil {
+		return err
+	}
+
+	return err
+
+}
+
+// ExecuteTransactionSimulation is a free data retrieval call binding the contract method 0x288e5b10.
+//
+// Solidity: function executeTransactionSimulation(uint256 , address , address , uint256 , uint256 , uint256 , uint256 , bytes ) pure returns()
+func (_PcArrayLib *PcArrayLibSession) ExecuteTransactionSimulation(arg0 *big.Int, arg1 common.Address, arg2 common.Address, arg3 *big.Int, arg4 *big.Int, arg5 *big.Int, arg6 *big.Int, arg7 []byte) error {
+	return _PcArrayLib.Contract.ExecuteTransactionSimulation(&_PcArrayLib.CallOpts, arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7)
+}
+
+// ExecuteTransactionSimulation is a free data retrieval call binding the contract method 0x288e5b10.
+//
+// Solidity: function executeTransactionSimulation(uint256 , address , address , uint256 , uint256 , uint256 , uint256 , bytes ) pure returns()
+func (_PcArrayLib *PcArrayLibCallerSession) ExecuteTransactionSimulation(arg0 *big.Int, arg1 common.Address, arg2 common.Address, arg3 *big.Int, arg4 *big.Int, arg5 *big.Int, arg6 *big.Int, arg7 []byte) error {
+	return _PcArrayLib.Contract.ExecuteTransactionSimulation(&_PcArrayLib.CallOpts, arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7)
+}
+
+// IsSpent is a free data retrieval call binding the contract method 0x5a129efe.
+//
+// Solidity: function isSpent(uint256 ) view returns(bool)
+func (_PcArrayLib *PcArrayLibCaller) IsSpent(opts *bind.CallOpts, arg0 *big.Int) (bool, error) {
+	var out []interface{}
+	err := _PcArrayLib.contract.Call(opts, &out, "isSpent", arg0)
+
+	if err != nil {
+		return *new(bool), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(bool)).(*bool)
+
+	return out0, err
+
+}
+
+// IsSpent is a free data retrieval call binding the contract method 0x5a129efe.
+//
+// Solidity: function isSpent(uint256 ) view returns(bool)
+func (_PcArrayLib *PcArrayLibSession) IsSpent(arg0 *big.Int) (bool, error) {
+	return _PcArrayLib.Contract.IsSpent(&_PcArrayLib.CallOpts, arg0)
+}
+
+// IsSpent is a free data retrieval call binding the contract method 0x5a129efe.
+//
+// Solidity: function isSpent(uint256 ) view returns(bool)
+func (_PcArrayLib *PcArrayLibCallerSession) IsSpent(arg0 *big.Int) (bool, error) {
+	return _PcArrayLib.Contract.IsSpent(&_PcArrayLib.CallOpts, arg0)
+}
+
+// L2ToL1BatchNum is a free data retrieval call binding the contract method 0x11985271.
+//
+// Solidity: function l2ToL1BatchNum() pure returns(uint256)
+func (_PcArrayLib *PcArrayLibCaller) L2ToL1BatchNum(opts *bind.CallOpts) (*big.Int, error) {
+	var out []interface{}
+	err := _PcArrayLib.contract.Call(opts, &out, "l2ToL1BatchNum")
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// L2ToL1BatchNum is a free data retrieval call binding the contract method 0x11985271.
+//
+// Solidity: function l2ToL1BatchNum() pure returns(uint256)
+func (_PcArrayLib *PcArrayLibSession) L2ToL1BatchNum() (*big.Int, error) {
+	return _PcArrayLib.Contract.L2ToL1BatchNum(&_PcArrayLib.CallOpts)
+}
+
+// L2ToL1BatchNum is a free data retrieval call binding the contract method 0x11985271.
+//
+// Solidity: function l2ToL1BatchNum() pure returns(uint256)
+func (_PcArrayLib *PcArrayLibCallerSession) L2ToL1BatchNum() (*big.Int, error) {
+	return _PcArrayLib.Contract.L2ToL1BatchNum(&_PcArrayLib.CallOpts)
+}
+
+// L2ToL1Block is a free data retrieval call binding the contract method 0x46547790.
+//
+// Solidity: function l2ToL1Block() view returns(uint256)
+func (_PcArrayLib *PcArrayLibCaller) L2ToL1Block(opts *bind.CallOpts) (*big.Int, error) {
+	var out []interface{}
+	err := _PcArrayLib.contract.Call(opts, &out, "l2ToL1Block")
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// L2ToL1Block is a free data retrieval call binding the contract method 0x46547790.
+//
+// Solidity: function l2ToL1Block() view returns(uint256)
+func (_PcArrayLib *PcArrayLibSession) L2ToL1Block() (*big.Int, error) {
+	return _PcArrayLib.Contract.L2ToL1Block(&_PcArrayLib.CallOpts)
+}
+
+// L2ToL1Block is a free data retrieval call binding the contract method 0x46547790.
+//
+// Solidity: function l2ToL1Block() view returns(uint256)
+func (_PcArrayLib *PcArrayLibCallerSession) L2ToL1Block() (*big.Int, error) {
+	return _PcArrayLib.Contract.L2ToL1Block(&_PcArrayLib.CallOpts)
+}
+
+// L2ToL1EthBlock is a free data retrieval call binding the contract method 0x8515bc6a.
+//
+// Solidity: function l2ToL1EthBlock() view returns(uint256)
+func (_PcArrayLib *PcArrayLibCaller) L2ToL1EthBlock(opts *bind.CallOpts) (*big.Int, error) {
+	var out []interface{}
+	err := _PcArrayLib.contract.Call(opts, &out, "l2ToL1EthBlock")
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// L2ToL1EthBlock is a free data retrieval call binding the contract method 0x8515bc6a.
+//
+// Solidity: function l2ToL1EthBlock() view returns(uint256)
+func (_PcArrayLib *PcArrayLibSession) L2ToL1EthBlock() (*big.Int, error) {
+	return _PcArrayLib.Contract.L2ToL1EthBlock(&_PcArrayLib.CallOpts)
+}
+
+// L2ToL1EthBlock is a free data retrieval call binding the contract method 0x8515bc6a.
+//
+// Solidity: function l2ToL1EthBlock() view returns(uint256)
+func (_PcArrayLib *PcArrayLibCallerSession) L2ToL1EthBlock() (*big.Int, error) {
+	return _PcArrayLib.Contract.L2ToL1EthBlock(&_PcArrayLib.CallOpts)
+}
+
+// L2ToL1OutputId is a free data retrieval call binding the contract method 0x72f2a8c7.
+//
+// Solidity: function l2ToL1OutputId() view returns(bytes32)
+func (_PcArrayLib *PcArrayLibCaller) L2ToL1OutputId(opts *bind.CallOpts) ([32]byte, error) {
+	var out []interface{}
+	err := _PcArrayLib.contract.Call(opts, &out, "l2ToL1OutputId")
+
+	if err != nil {
+		return *new([32]byte), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
+
+	return out0, err
+
+}
+
+// L2ToL1OutputId is a free data retrieval call binding the contract method 0x72f2a8c7.
+//
+// Solidity: function l2ToL1OutputId() view returns(bytes32)
+func (_PcArrayLib *PcArrayLibSession) L2ToL1OutputId() ([32]byte, error) {
+	return _PcArrayLib.Contract.L2ToL1OutputId(&_PcArrayLib.CallOpts)
+}
+
+// L2ToL1OutputId is a free data retrieval call binding the contract method 0x72f2a8c7.
+//
+// Solidity: function l2ToL1OutputId() view returns(bytes32)
+func (_PcArrayLib *PcArrayLibCallerSession) L2ToL1OutputId() ([32]byte, error) {
+	return _PcArrayLib.Contract.L2ToL1OutputId(&_PcArrayLib.CallOpts)
+}
+
+// L2ToL1Sender is a free data retrieval call binding the contract method 0x80648b02.
+//
+// Solidity: function l2ToL1Sender() view returns(address)
+func (_PcArrayLib *PcArrayLibCaller) L2ToL1Sender(opts *bind.CallOpts) (common.Address, error) {
+	var out []interface{}
+	err := _PcArrayLib.contract.Call(opts, &out, "l2ToL1Sender")
+
+	if err != nil {
+		return *new(common.Address), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+
+	return out0, err
+
+}
+
+// L2ToL1Sender is a free data retrieval call binding the contract method 0x80648b02.
+//
+// Solidity: function l2ToL1Sender() view returns(address)
+func (_PcArrayLib *PcArrayLibSession) L2ToL1Sender() (common.Address, error) {
+	return _PcArrayLib.Contract.L2ToL1Sender(&_PcArrayLib.CallOpts)
+}
+
+// L2ToL1Sender is a free data retrieval call binding the contract method 0x80648b02.
+//
+// Solidity: function l2ToL1Sender() view returns(address)
+func (_PcArrayLib *PcArrayLibCallerSession) L2ToL1Sender() (common.Address, error) {
+	return _PcArrayLib.Contract.L2ToL1Sender(&_PcArrayLib.CallOpts)
+}
+
+// L2ToL1Timestamp is a free data retrieval call binding the contract method 0xb0f30537.
+//
+// Solidity: function l2ToL1Timestamp() view returns(uint256)
+func (_PcArrayLib *PcArrayLibCaller) L2ToL1Timestamp(opts *bind.CallOpts) (*big.Int, error) {
+	var out []interface{}
+	err := _PcArrayLib.contract.Call(opts, &out, "l2ToL1Timestamp")
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// L2ToL1Timestamp is a free data retrieval call binding the contract method 0xb0f30537.
+//
+// Solidity: function l2ToL1Timestamp() view returns(uint256)
+func (_PcArrayLib *PcArrayLibSession) L2ToL1Timestamp() (*big.Int, error) {
+	return _PcArrayLib.Contract.L2ToL1Timestamp(&_PcArrayLib.CallOpts)
+}
+
+// L2ToL1Timestamp is a free data retrieval call binding the contract method 0xb0f30537.
+//
+// Solidity: function l2ToL1Timestamp() view returns(uint256)
+func (_PcArrayLib *PcArrayLibCallerSession) L2ToL1Timestamp() (*big.Int, error) {
+	return _PcArrayLib.Contract.L2ToL1Timestamp(&_PcArrayLib.CallOpts)
+}
+
+// Rollup is a free data retrieval call binding the contract method 0xcb23bcb5.
+//
+// Solidity: function rollup() view returns(address)
+func (_PcArrayLib *PcArrayLibCaller) Rollup(opts *bind.CallOpts) (common.Address, error) {
+	var out []interface{}
+	err := _PcArrayLib.contract.Call(opts, &out, "rollup")
+
+	if err != nil {
+		return *new(common.Address), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+
+	return out0, err
+
+}
+
+// Rollup is a free data retrieval call binding the contract method 0xcb23bcb5.
+//
+// Solidity: function rollup() view returns(address)
+func (_PcArrayLib *PcArrayLibSession) Rollup() (common.Address, error) {
+	return _PcArrayLib.Contract.Rollup(&_PcArrayLib.CallOpts)
+}
+
+// Rollup is a free data retrieval call binding the contract method 0xcb23bcb5.
+//
+// Solidity: function rollup() view returns(address)
+func (_PcArrayLib *PcArrayLibCallerSession) Rollup() (common.Address, error) {
+	return _PcArrayLib.Contract.Rollup(&_PcArrayLib.CallOpts)
+}
+
+// Roots is a free data retrieval call binding the contract method 0xae6dead7.
+//
+// Solidity: function roots(bytes32 ) view returns(bytes32)
+func (_PcArrayLib *PcArrayLibCaller) Roots(opts *bind.CallOpts, arg0 [32]byte) ([32]byte, error) {
+	var out []interface{}
+	err := _PcArrayLib.contract.Call(opts, &out, "roots", arg0)
+
+	if err != nil {
+		return *new([32]byte), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
+
+	return out0, err
+
+}
+
+// Roots is a free data retrieval call binding the contract method 0xae6dead7.
+//
+// Solidity: function roots(bytes32 ) view returns(bytes32)
+func (_PcArrayLib *PcArrayLibSession) Roots(arg0 [32]byte) ([32]byte, error) {
+	return _PcArrayLib.Contract.Roots(&_PcArrayLib.CallOpts, arg0)
+}
+
+// Roots is a free data retrieval call binding the contract method 0xae6dead7.
+//
+// Solidity: function roots(bytes32 ) view returns(bytes32)
+func (_PcArrayLib *PcArrayLibCallerSession) Roots(arg0 [32]byte) ([32]byte, error) {
+	return _PcArrayLib.Contract.Roots(&_PcArrayLib.CallOpts, arg0)
+}
+
+// Spent is a free data retrieval call binding the contract method 0xd5b5cc23.
+//
+// Solidity: function spent(uint256 ) pure returns(bytes32)
+func (_PcArrayLib *PcArrayLibCaller) Spent(opts *bind.CallOpts, arg0 *big.Int) ([32]byte, error) {
+	var out []interface{}
+	err := _PcArrayLib.contract.Call(opts, &out, "spent", arg0)
+
+	if err != nil {
+		return *new([32]byte), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
+
+	return out0, err
+
+}
+
+// Spent is a free data retrieval call binding the contract method 0xd5b5cc23.
+//
+// Solidity: function spent(uint256 ) pure returns(bytes32)
+func (_PcArrayLib *PcArrayLibSession) Spent(arg0 *big.Int) ([32]byte, error) {
+	return _PcArrayLib.Contract.Spent(&_PcArrayLib.CallOpts, arg0)
+}
+
+// Spent is a free data retrieval call binding the contract method 0xd5b5cc23.
+//
+// Solidity: function spent(uint256 ) pure returns(bytes32)
+func (_PcArrayLib *PcArrayLibCallerSession) Spent(arg0 *big.Int) ([32]byte, error) {
+	return _PcArrayLib.Contract.Spent(&_PcArrayLib.CallOpts, arg0)
+}
+
+// ExecuteTransaction is a paid mutator transaction binding the contract method 0x08635a95.
+//
+// Solidity: function executeTransaction(bytes32[] proof, uint256 index, address l2Sender, address to, uint256 l2Block, uint256 l1Block, uint256 l2Timestamp, uint256 value, bytes data) returns()
+func (_PcArrayLib *PcArrayLibTransactor) ExecuteTransaction(opts *bind.TransactOpts, proof [][32]byte, index *big.Int, l2Sender common.Address, to common.Address, l2Block *big.Int, l1Block *big.Int, l2Timestamp *big.Int, value *big.Int, data []byte) (*types.Transaction, error) {
+	return _PcArrayLib.contract.Transact(opts, "executeTransaction", proof, index, l2Sender, to, l2Block, l1Block, l2Timestamp, value, data)
+}
+
+// ExecuteTransaction is a paid mutator transaction binding the contract method 0x08635a95.
+//
+// Solidity: function executeTransaction(bytes32[] proof, uint256 index, address l2Sender, address to, uint256 l2Block, uint256 l1Block, uint256 l2Timestamp, uint256 value, bytes data) returns()
+func (_PcArrayLib *PcArrayLibSession) ExecuteTransaction(proof [][32]byte, index *big.Int, l2Sender common.Address, to common.Address, l2Block *big.Int, l1Block *big.Int, l2Timestamp *big.Int, value *big.Int, data []byte) (*types.Transaction, error) {
+	return _PcArrayLib.Contract.ExecuteTransaction(&_PcArrayLib.TransactOpts, proof, index, l2Sender, to, l2Block, l1Block, l2Timestamp, value, data)
+}
+
+// ExecuteTransaction is a paid mutator transaction binding the contract method 0x08635a95.
+//
+// Solidity: function executeTransaction(bytes32[] proof, uint256 index, address l2Sender, address to, uint256 l2Block, uint256 l1Block, uint256 l2Timestamp, uint256 value, bytes data) returns()
+func (_PcArrayLib *PcArrayLibTransactorSession) ExecuteTransaction(proof [][32]byte, index *big.Int, l2Sender common.Address, to common.Address, l2Block *big.Int, l1Block *big.Int, l2Timestamp *big.Int, value *big.Int, data []byte) (*types.Transaction, error) {
+	return _PcArrayLib.Contract.ExecuteTransaction(&_PcArrayLib.TransactOpts, proof, index, l2Sender, to, l2Block, l1Block, l2Timestamp, value, data)
+}
+
+// Initialize is a paid mutator transaction binding the contract method 0xc4d66de8.
+//
+// Solidity: function initialize(address _bridge) returns()
+func (_PcArrayLib *PcArrayLibTransactor) Initialize(opts *bind.TransactOpts, _bridge common.Address) (*types.Transaction, error) {
+	return _PcArrayLib.contract.Transact(opts, "initialize", _bridge)
+}
+
+// Initialize is a paid mutator transaction binding the contract method 0xc4d66de8.
+//
+// Solidity: function initialize(address _bridge) returns()
+func (_PcArrayLib *PcArrayLibSession) Initialize(_bridge common.Address) (*types.Transaction, error) {
+	return _PcArrayLib.Contract.Initialize(&_PcArrayLib.TransactOpts, _bridge)
+}
+
+// Initialize is a paid mutator transaction binding the contract method 0xc4d66de8.
+//
+// Solidity: function initialize(address _bridge) returns()
+func (_PcArrayLib *PcArrayLibTransactorSession) Initialize(_bridge common.Address) (*types.Transaction, error) {
+	return _PcArrayLib.Contract.Initialize(&_PcArrayLib.TransactOpts, _bridge)
+}
+
+// UpdateSendRoot is a paid mutator transaction binding the contract method 0xa04cee60.
+//
+// Solidity: function updateSendRoot(bytes32 root, bytes32 l2BlockHash) returns()
+func (_PcArrayLib *PcArrayLibTransactor) UpdateSendRoot(opts *bind.TransactOpts, root [32]byte, l2BlockHash [32]byte) (*types.Transaction, error) {
+	return _PcArrayLib.contract.Transact(opts, "updateSendRoot", root, l2BlockHash)
+}
+
+// UpdateSendRoot is a paid mutator transaction binding the contract method 0xa04cee60.
+//
+// Solidity: function updateSendRoot(bytes32 root, bytes32 l2BlockHash) returns()
+func (_PcArrayLib *PcArrayLibSession) UpdateSendRoot(root [32]byte, l2BlockHash [32]byte) (*types.Transaction, error) {
+	return _PcArrayLib.Contract.UpdateSendRoot(&_PcArrayLib.TransactOpts, root, l2BlockHash)
+}
+
+// UpdateSendRoot is a paid mutator transaction binding the contract method 0xa04cee60.
+//
+// Solidity: function updateSendRoot(bytes32 root, bytes32 l2BlockHash) returns()
+func (_PcArrayLib *PcArrayLibTransactorSession) UpdateSendRoot(root [32]byte, l2BlockHash [32]byte) (*types.Transaction, error) {
+	return _PcArrayLib.Contract.UpdateSendRoot(&_PcArrayLib.TransactOpts, root, l2BlockHash)
+}
+
+// PcArrayLibOutBoxTransactionExecutedIterator is returned from FilterOutBoxTransactionExecuted and is used to iterate over the raw logs and unpacked data for OutBoxTransactionExecuted events raised by the PcArrayLib contract.
+type PcArrayLibOutBoxTransactionExecutedIterator struct {
+	Event *PcArrayLibOutBoxTransactionExecuted // Event containing the contract specifics and raw log
 
 	contract *bind.BoundContract // Generic contract to use for unpacking event data
 	event    string              // Event name to use for unpacking event data
@@ -67022,7 +66970,7 @@ type PcArrayLibOwnershipTransferredIterator struct {
 // Next advances the iterator to the subsequent event, returning whether there
 // are any more events found. In case of a retrieval or parsing error, false is
 // returned and Error() can be queried for the exact failure.
-func (it *PcArrayLibOwnershipTransferredIterator) Next() bool {
+func (it *PcArrayLibOutBoxTransactionExecutedIterator) Next() bool {
 	// If the iterator failed, stop iterating
 	if it.fail != nil {
 		return false
@@ -67031,7 +66979,7 @@ func (it *PcArrayLibOwnershipTransferredIterator) Next() bool {
 	if it.done {
 		select {
 		case log := <-it.logs:
-			it.Event = new(PcArrayLibOwnershipTransferred)
+			it.Event = new(PcArrayLibOutBoxTransactionExecuted)
 			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
 				it.fail = err
 				return false
@@ -67046,7 +66994,7 @@ func (it *PcArrayLibOwnershipTransferredIterator) Next() bool {
 	// Iterator still in progress, wait for either a data or an error event
 	select {
 	case log := <-it.logs:
-		it.Event = new(PcArrayLibOwnershipTransferred)
+		it.Event = new(PcArrayLibOutBoxTransactionExecuted)
 		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
 			it.fail = err
 			return false
@@ -67062,60 +67010,70 @@ func (it *PcArrayLibOwnershipTransferredIterator) Next() bool {
 }
 
 // Error returns any retrieval or parsing error occurred during filtering.
-func (it *PcArrayLibOwnershipTransferredIterator) Error() error {
+func (it *PcArrayLibOutBoxTransactionExecutedIterator) Error() error {
 	return it.fail
 }
 
 // Close terminates the iteration process, releasing any pending underlying
 // resources.
-func (it *PcArrayLibOwnershipTransferredIterator) Close() error {
+func (it *PcArrayLibOutBoxTransactionExecutedIterator) Close() error {
 	it.sub.Unsubscribe()
 	return nil
 }
 
-// PcArrayLibOwnershipTransferred represents a OwnershipTransferred event raised by the PcArrayLib contract.
-type PcArrayLibOwnershipTransferred struct {
-	PreviousOwner common.Address
-	NewOwner      common.Address
-	Raw           types.Log // Blockchain specific contextual infos
+// PcArrayLibOutBoxTransactionExecuted represents a OutBoxTransactionExecuted event raised by the PcArrayLib contract.
+type PcArrayLibOutBoxTransactionExecuted struct {
+	To               common.Address
+	L2Sender         common.Address
+	Zero             *big.Int
+	TransactionIndex *big.Int
+	Raw              types.Log // Blockchain specific contextual infos
 }
 
-// FilterOwnershipTransferred is a free log retrieval operation binding the contract event 0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0.
+// FilterOutBoxTransactionExecuted is a free log retrieval operation binding the contract event 0x20af7f3bbfe38132b8900ae295cd9c8d1914be7052d061a511f3f728dab18964.
 //
-// Solidity: event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)
-func (_PcArrayLib *PcArrayLibFilterer) FilterOwnershipTransferred(opts *bind.FilterOpts, previousOwner []common.Address, newOwner []common.Address) (*PcArrayLibOwnershipTransferredIterator, error) {
+// Solidity: event OutBoxTransactionExecuted(address indexed to, address indexed l2Sender, uint256 indexed zero, uint256 transactionIndex)
+func (_PcArrayLib *PcArrayLibFilterer) FilterOutBoxTransactionExecuted(opts *bind.FilterOpts, to []common.Address, l2Sender []common.Address, zero []*big.Int) (*PcArrayLibOutBoxTransactionExecutedIterator, error) {
 
-	var previousOwnerRule []interface{}
-	for _, previousOwnerItem := range previousOwner {
-		previousOwnerRule = append(previousOwnerRule, previousOwnerItem)
+	var toRule []interface{}
+	for _, toItem := range to {
+		toRule = append(toRule, toItem)
 	}
-	var newOwnerRule []interface{}
-	for _, newOwnerItem := range newOwner {
-		newOwnerRule = append(newOwnerRule, newOwnerItem)
+	var l2SenderRule []interface{}
+	for _, l2SenderItem := range l2Sender {
+		l2SenderRule = append(l2SenderRule, l2SenderItem)
+	}
+	var zeroRule []interface{}
+	for _, zeroItem := range zero {
+		zeroRule = append(zeroRule, zeroItem)
 	}
 
-	logs, sub, err := _PcArrayLib.contract.FilterLogs(opts, "OwnershipTransferred", previousOwnerRule, newOwnerRule)
+	logs, sub, err := _PcArrayLib.contract.FilterLogs(opts, "OutBoxTransactionExecuted", toRule, l2SenderRule, zeroRule)
 	if err != nil {
 		return nil, err
 	}
-	return &PcArrayLibOwnershipTransferredIterator{contract: _PcArrayLib.contract, event: "OwnershipTransferred", logs: logs, sub: sub}, nil
+	return &PcArrayLibOutBoxTransactionExecutedIterator{contract: _PcArrayLib.contract, event: "OutBoxTransactionExecuted", logs: logs, sub: sub}, nil
 }
 
-// WatchOwnershipTransferred is a free log subscription operation binding the contract event 0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0.
+// WatchOutBoxTransactionExecuted is a free log subscription operation binding the contract event 0x20af7f3bbfe38132b8900ae295cd9c8d1914be7052d061a511f3f728dab18964.
 //
-// Solidity: event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)
-func (_PcArrayLib *PcArrayLibFilterer) WatchOwnershipTransferred(opts *bind.WatchOpts, sink chan<- *PcArrayLibOwnershipTransferred, previousOwner []common.Address, newOwner []common.Address) (event.Subscription, error) {
+// Solidity: event OutBoxTransactionExecuted(address indexed to, address indexed l2Sender, uint256 indexed zero, uint256 transactionIndex)
+func (_PcArrayLib *PcArrayLibFilterer) WatchOutBoxTransactionExecuted(opts *bind.WatchOpts, sink chan<- *PcArrayLibOutBoxTransactionExecuted, to []common.Address, l2Sender []common.Address, zero []*big.Int) (event.Subscription, error) {
 
-	var previousOwnerRule []interface{}
-	for _, previousOwnerItem := range previousOwner {
-		previousOwnerRule = append(previousOwnerRule, previousOwnerItem)
+	var toRule []interface{}
+	for _, toItem := range to {
+		toRule = append(toRule, toItem)
 	}
-	var newOwnerRule []interface{}
-	for _, newOwnerItem := range newOwner {
-		newOwnerRule = append(newOwnerRule, newOwnerItem)
+	var l2SenderRule []interface{}
+	for _, l2SenderItem := range l2Sender {
+		l2SenderRule = append(l2SenderRule, l2SenderItem)
+	}
+	var zeroRule []interface{}
+	for _, zeroItem := range zero {
+		zeroRule = append(zeroRule, zeroItem)
 	}
 
-	logs, sub, err := _PcArrayLib.contract.WatchLogs(opts, "OwnershipTransferred", previousOwnerRule, newOwnerRule)
+	logs, sub, err := _PcArrayLib.contract.WatchLogs(opts, "OutBoxTransactionExecuted", toRule, l2SenderRule, zeroRule)
 	if err != nil {
 		return nil, err
 	}
@@ -67125,8 +67083,8 @@ func (_PcArrayLib *PcArrayLibFilterer) WatchOwnershipTransferred(opts *bind.Watc
 			select {
 			case log := <-logs:
 				// New log arrived, parse the event and forward to the user
-				event := new(PcArrayLibOwnershipTransferred)
-				if err := _PcArrayLib.contract.UnpackLog(event, "OwnershipTransferred", log); err != nil {
+				event := new(PcArrayLibOutBoxTransactionExecuted)
+				if err := _PcArrayLib.contract.UnpackLog(event, "OutBoxTransactionExecuted", log); err != nil {
 					return err
 				}
 				event.Raw = log
@@ -67147,12 +67105,165 @@ func (_PcArrayLib *PcArrayLibFilterer) WatchOwnershipTransferred(opts *bind.Watc
 	}), nil
 }
 
-// ParseOwnershipTransferred is a log parse operation binding the contract event 0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0.
+// ParseOutBoxTransactionExecuted is a log parse operation binding the contract event 0x20af7f3bbfe38132b8900ae295cd9c8d1914be7052d061a511f3f728dab18964.
 //
-// Solidity: event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)
-func (_PcArrayLib *PcArrayLibFilterer) ParseOwnershipTransferred(log types.Log) (*PcArrayLibOwnershipTransferred, error) {
-	event := new(PcArrayLibOwnershipTransferred)
-	if err := _PcArrayLib.contract.UnpackLog(event, "OwnershipTransferred", log); err != nil {
+// Solidity: event OutBoxTransactionExecuted(address indexed to, address indexed l2Sender, uint256 indexed zero, uint256 transactionIndex)
+func (_PcArrayLib *PcArrayLibFilterer) ParseOutBoxTransactionExecuted(log types.Log) (*PcArrayLibOutBoxTransactionExecuted, error) {
+	event := new(PcArrayLibOutBoxTransactionExecuted)
+	if err := _PcArrayLib.contract.UnpackLog(event, "OutBoxTransactionExecuted", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// PcArrayLibSendRootUpdatedIterator is returned from FilterSendRootUpdated and is used to iterate over the raw logs and unpacked data for SendRootUpdated events raised by the PcArrayLib contract.
+type PcArrayLibSendRootUpdatedIterator struct {
+	Event *PcArrayLibSendRootUpdated // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *PcArrayLibSendRootUpdatedIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(PcArrayLibSendRootUpdated)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(PcArrayLibSendRootUpdated)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *PcArrayLibSendRootUpdatedIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *PcArrayLibSendRootUpdatedIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// PcArrayLibSendRootUpdated represents a SendRootUpdated event raised by the PcArrayLib contract.
+type PcArrayLibSendRootUpdated struct {
+	OutputRoot  [32]byte
+	L2BlockHash [32]byte
+	Raw         types.Log // Blockchain specific contextual infos
+}
+
+// FilterSendRootUpdated is a free log retrieval operation binding the contract event 0xb4df3847300f076a369cd76d2314b470a1194d9e8a6bb97f1860aee88a5f6748.
+//
+// Solidity: event SendRootUpdated(bytes32 indexed outputRoot, bytes32 indexed l2BlockHash)
+func (_PcArrayLib *PcArrayLibFilterer) FilterSendRootUpdated(opts *bind.FilterOpts, outputRoot [][32]byte, l2BlockHash [][32]byte) (*PcArrayLibSendRootUpdatedIterator, error) {
+
+	var outputRootRule []interface{}
+	for _, outputRootItem := range outputRoot {
+		outputRootRule = append(outputRootRule, outputRootItem)
+	}
+	var l2BlockHashRule []interface{}
+	for _, l2BlockHashItem := range l2BlockHash {
+		l2BlockHashRule = append(l2BlockHashRule, l2BlockHashItem)
+	}
+
+	logs, sub, err := _PcArrayLib.contract.FilterLogs(opts, "SendRootUpdated", outputRootRule, l2BlockHashRule)
+	if err != nil {
+		return nil, err
+	}
+	return &PcArrayLibSendRootUpdatedIterator{contract: _PcArrayLib.contract, event: "SendRootUpdated", logs: logs, sub: sub}, nil
+}
+
+// WatchSendRootUpdated is a free log subscription operation binding the contract event 0xb4df3847300f076a369cd76d2314b470a1194d9e8a6bb97f1860aee88a5f6748.
+//
+// Solidity: event SendRootUpdated(bytes32 indexed outputRoot, bytes32 indexed l2BlockHash)
+func (_PcArrayLib *PcArrayLibFilterer) WatchSendRootUpdated(opts *bind.WatchOpts, sink chan<- *PcArrayLibSendRootUpdated, outputRoot [][32]byte, l2BlockHash [][32]byte) (event.Subscription, error) {
+
+	var outputRootRule []interface{}
+	for _, outputRootItem := range outputRoot {
+		outputRootRule = append(outputRootRule, outputRootItem)
+	}
+	var l2BlockHashRule []interface{}
+	for _, l2BlockHashItem := range l2BlockHash {
+		l2BlockHashRule = append(l2BlockHashRule, l2BlockHashItem)
+	}
+
+	logs, sub, err := _PcArrayLib.contract.WatchLogs(opts, "SendRootUpdated", outputRootRule, l2BlockHashRule)
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(PcArrayLibSendRootUpdated)
+				if err := _PcArrayLib.contract.UnpackLog(event, "SendRootUpdated", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseSendRootUpdated is a log parse operation binding the contract event 0xb4df3847300f076a369cd76d2314b470a1194d9e8a6bb97f1860aee88a5f6748.
+//
+// Solidity: event SendRootUpdated(bytes32 indexed outputRoot, bytes32 indexed l2BlockHash)
+func (_PcArrayLib *PcArrayLibFilterer) ParseSendRootUpdated(log types.Log) (*PcArrayLibSendRootUpdated, error) {
+	event := new(PcArrayLibSendRootUpdated)
+	if err := _PcArrayLib.contract.UnpackLog(event, "SendRootUpdated", log); err != nil {
 		return nil, err
 	}
 	event.Raw = log
@@ -67538,34 +67649,12 @@ func (_Proxy *ProxyFilterer) ParseOwnershipTransferred(log types.Log) (*ProxyOwn
 
 // ProxyAdminMetaData contains all meta data concerning the ProxyAdmin contract.
 var ProxyAdminMetaData = &bind.MetaData{
-	ABI: "[]",
-	Bin: "0x60566037600b82828239805160001a607314602a57634e487b7160e01b600052600060045260246000fd5b30600052607381538281f3fe73000000000000000000000000000000000000000030146080604052600080fdfea2646970667358221220bd208c86b632eba788781d00764387eb0117f4834988cb15764ea9a365cb4d7064736f6c63430008110033",
+	ABI: "[{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}]",
 }
 
 // ProxyAdminABI is the input ABI used to generate the binding from.
 // Deprecated: Use ProxyAdminMetaData.ABI instead.
 var ProxyAdminABI = ProxyAdminMetaData.ABI
-
-// ProxyAdminBin is the compiled bytecode used for deploying new contracts.
-// Deprecated: Use ProxyAdminMetaData.Bin instead.
-var ProxyAdminBin = ProxyAdminMetaData.Bin
-
-// DeployProxyAdmin deploys a new Ethereum contract, binding an instance of ProxyAdmin to it.
-func DeployProxyAdmin(auth *bind.TransactOpts, backend bind.ContractBackend) (common.Address, *types.Transaction, *ProxyAdmin, error) {
-	parsed, err := ProxyAdminMetaData.GetAbi()
-	if err != nil {
-		return common.Address{}, nil, nil, err
-	}
-	if parsed == nil {
-		return common.Address{}, nil, nil, errors.New("GetABI returned nil")
-	}
-
-	address, tx, contract, err := bind.DeployContract(auth, *parsed, common.FromHex(ProxyAdminBin), backend)
-	if err != nil {
-		return common.Address{}, nil, nil, err
-	}
-	return address, tx, &ProxyAdmin{ProxyAdminCaller: ProxyAdminCaller{contract: contract}, ProxyAdminTransactor: ProxyAdminTransactor{contract: contract}, ProxyAdminFilterer: ProxyAdminFilterer{contract: contract}}, nil
-}
 
 // ProxyAdmin is an auto generated Go binding around an Ethereum contract.
 type ProxyAdmin struct {
@@ -67709,36 +67798,240 @@ func (_ProxyAdmin *ProxyAdminTransactorRaw) Transact(opts *bind.TransactOpts, me
 	return _ProxyAdmin.Contract.contract.Transact(opts, method, params...)
 }
 
+// Owner is a free data retrieval call binding the contract method 0x8da5cb5b.
+//
+// Solidity: function owner() view returns(address)
+func (_ProxyAdmin *ProxyAdminCaller) Owner(opts *bind.CallOpts) (common.Address, error) {
+	var out []interface{}
+	err := _ProxyAdmin.contract.Call(opts, &out, "owner")
+
+	if err != nil {
+		return *new(common.Address), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+
+	return out0, err
+
+}
+
+// Owner is a free data retrieval call binding the contract method 0x8da5cb5b.
+//
+// Solidity: function owner() view returns(address)
+func (_ProxyAdmin *ProxyAdminSession) Owner() (common.Address, error) {
+	return _ProxyAdmin.Contract.Owner(&_ProxyAdmin.CallOpts)
+}
+
+// Owner is a free data retrieval call binding the contract method 0x8da5cb5b.
+//
+// Solidity: function owner() view returns(address)
+func (_ProxyAdmin *ProxyAdminCallerSession) Owner() (common.Address, error) {
+	return _ProxyAdmin.Contract.Owner(&_ProxyAdmin.CallOpts)
+}
+
+// RenounceOwnership is a paid mutator transaction binding the contract method 0x715018a6.
+//
+// Solidity: function renounceOwnership() returns()
+func (_ProxyAdmin *ProxyAdminTransactor) RenounceOwnership(opts *bind.TransactOpts) (*types.Transaction, error) {
+	return _ProxyAdmin.contract.Transact(opts, "renounceOwnership")
+}
+
+// RenounceOwnership is a paid mutator transaction binding the contract method 0x715018a6.
+//
+// Solidity: function renounceOwnership() returns()
+func (_ProxyAdmin *ProxyAdminSession) RenounceOwnership() (*types.Transaction, error) {
+	return _ProxyAdmin.Contract.RenounceOwnership(&_ProxyAdmin.TransactOpts)
+}
+
+// RenounceOwnership is a paid mutator transaction binding the contract method 0x715018a6.
+//
+// Solidity: function renounceOwnership() returns()
+func (_ProxyAdmin *ProxyAdminTransactorSession) RenounceOwnership() (*types.Transaction, error) {
+	return _ProxyAdmin.Contract.RenounceOwnership(&_ProxyAdmin.TransactOpts)
+}
+
+// TransferOwnership is a paid mutator transaction binding the contract method 0xf2fde38b.
+//
+// Solidity: function transferOwnership(address newOwner) returns()
+func (_ProxyAdmin *ProxyAdminTransactor) TransferOwnership(opts *bind.TransactOpts, newOwner common.Address) (*types.Transaction, error) {
+	return _ProxyAdmin.contract.Transact(opts, "transferOwnership", newOwner)
+}
+
+// TransferOwnership is a paid mutator transaction binding the contract method 0xf2fde38b.
+//
+// Solidity: function transferOwnership(address newOwner) returns()
+func (_ProxyAdmin *ProxyAdminSession) TransferOwnership(newOwner common.Address) (*types.Transaction, error) {
+	return _ProxyAdmin.Contract.TransferOwnership(&_ProxyAdmin.TransactOpts, newOwner)
+}
+
+// TransferOwnership is a paid mutator transaction binding the contract method 0xf2fde38b.
+//
+// Solidity: function transferOwnership(address newOwner) returns()
+func (_ProxyAdmin *ProxyAdminTransactorSession) TransferOwnership(newOwner common.Address) (*types.Transaction, error) {
+	return _ProxyAdmin.Contract.TransferOwnership(&_ProxyAdmin.TransactOpts, newOwner)
+}
+
+// ProxyAdminOwnershipTransferredIterator is returned from FilterOwnershipTransferred and is used to iterate over the raw logs and unpacked data for OwnershipTransferred events raised by the ProxyAdmin contract.
+type ProxyAdminOwnershipTransferredIterator struct {
+	Event *ProxyAdminOwnershipTransferred // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *ProxyAdminOwnershipTransferredIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(ProxyAdminOwnershipTransferred)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(ProxyAdminOwnershipTransferred)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *ProxyAdminOwnershipTransferredIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *ProxyAdminOwnershipTransferredIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// ProxyAdminOwnershipTransferred represents a OwnershipTransferred event raised by the ProxyAdmin contract.
+type ProxyAdminOwnershipTransferred struct {
+	PreviousOwner common.Address
+	NewOwner      common.Address
+	Raw           types.Log // Blockchain specific contextual infos
+}
+
+// FilterOwnershipTransferred is a free log retrieval operation binding the contract event 0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0.
+//
+// Solidity: event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)
+func (_ProxyAdmin *ProxyAdminFilterer) FilterOwnershipTransferred(opts *bind.FilterOpts, previousOwner []common.Address, newOwner []common.Address) (*ProxyAdminOwnershipTransferredIterator, error) {
+
+	var previousOwnerRule []interface{}
+	for _, previousOwnerItem := range previousOwner {
+		previousOwnerRule = append(previousOwnerRule, previousOwnerItem)
+	}
+	var newOwnerRule []interface{}
+	for _, newOwnerItem := range newOwner {
+		newOwnerRule = append(newOwnerRule, newOwnerItem)
+	}
+
+	logs, sub, err := _ProxyAdmin.contract.FilterLogs(opts, "OwnershipTransferred", previousOwnerRule, newOwnerRule)
+	if err != nil {
+		return nil, err
+	}
+	return &ProxyAdminOwnershipTransferredIterator{contract: _ProxyAdmin.contract, event: "OwnershipTransferred", logs: logs, sub: sub}, nil
+}
+
+// WatchOwnershipTransferred is a free log subscription operation binding the contract event 0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0.
+//
+// Solidity: event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)
+func (_ProxyAdmin *ProxyAdminFilterer) WatchOwnershipTransferred(opts *bind.WatchOpts, sink chan<- *ProxyAdminOwnershipTransferred, previousOwner []common.Address, newOwner []common.Address) (event.Subscription, error) {
+
+	var previousOwnerRule []interface{}
+	for _, previousOwnerItem := range previousOwner {
+		previousOwnerRule = append(previousOwnerRule, previousOwnerItem)
+	}
+	var newOwnerRule []interface{}
+	for _, newOwnerItem := range newOwner {
+		newOwnerRule = append(newOwnerRule, newOwnerItem)
+	}
+
+	logs, sub, err := _ProxyAdmin.contract.WatchLogs(opts, "OwnershipTransferred", previousOwnerRule, newOwnerRule)
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(ProxyAdminOwnershipTransferred)
+				if err := _ProxyAdmin.contract.UnpackLog(event, "OwnershipTransferred", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseOwnershipTransferred is a log parse operation binding the contract event 0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0.
+//
+// Solidity: event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)
+func (_ProxyAdmin *ProxyAdminFilterer) ParseOwnershipTransferred(log types.Log) (*ProxyAdminOwnershipTransferred, error) {
+	event := new(ProxyAdminOwnershipTransferred)
+	if err := _ProxyAdmin.contract.UnpackLog(event, "OwnershipTransferred", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
 // PsVerticesLibMetaData contains all meta data concerning the PsVerticesLib contract.
 var PsVerticesLibMetaData = &bind.MetaData{
-	ABI: "[{\"inputs\":[],\"name\":\"AlreadyInit\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"}],\"name\":\"AlreadySpent\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"BridgeCallFailed\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"HadZeroInit\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"actualLength\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxProofLength\",\"type\":\"uint256\"}],\"name\":\"MerkleProofTooLong\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"sender\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"rollup\",\"type\":\"address\"}],\"name\":\"NotRollup\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxIndex\",\"type\":\"uint256\"}],\"name\":\"PathNotMinimal\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"proofLength\",\"type\":\"uint256\"}],\"name\":\"ProofTooLong\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"SimulationOnlyEntrypoint\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"root\",\"type\":\"bytes32\"}],\"name\":\"UnknownRoot\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"l2Sender\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"zero\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"transactionIndex\",\"type\":\"uint256\"}],\"name\":\"OutBoxTransactionExecuted\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"outputRoot\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"l2BlockHash\",\"type\":\"bytes32\"}],\"name\":\"SendRootUpdated\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"OUTBOX_VERSION\",\"outputs\":[{\"internalType\":\"uint128\",\"name\":\"\",\"type\":\"uint128\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"bridge\",\"outputs\":[{\"internalType\":\"contractIBridge\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"l2Sender\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"l2Block\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"l1Block\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"l2Timestamp\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"},{\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"}],\"name\":\"calculateItemHash\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32[]\",\"name\":\"proof\",\"type\":\"bytes32[]\"},{\"internalType\":\"uint256\",\"name\":\"path\",\"type\":\"uint256\"},{\"internalType\":\"bytes32\",\"name\":\"item\",\"type\":\"bytes32\"}],\"name\":\"calculateMerkleRoot\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32[]\",\"name\":\"proof\",\"type\":\"bytes32[]\"},{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"l2Sender\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"l2Block\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"l1Block\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"l2Timestamp\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"},{\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"}],\"name\":\"executeTransaction\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"l2Sender\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"l2Block\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"l1Block\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"l2Timestamp\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"},{\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"}],\"name\":\"executeTransactionSimulation\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"contractIBridge\",\"name\":\"_bridge\",\"type\":\"address\"}],\"name\":\"initialize\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"}],\"name\":\"isSpent\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1BatchNum\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1Block\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1EthBlock\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1OutputId\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1Sender\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"l2ToL1Timestamp\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"rollup\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"name\":\"roots\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"spent\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"root\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"l2BlockHash\",\"type\":\"bytes32\"}],\"name\":\"updateSendRoot\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}]",
-	Bin: "0x60a06040523060805234801561001457600080fd5b506080516113a5610030600039600061053401526113a56000f3fe608060405234801561001057600080fd5b50600436106101155760003560e01c80639f0c04bf116100a2578063c4d66de811610071578063c4d66de814610218578063c75184df1461022b578063cb23bcb51461024b578063d5b5cc231461025e578063e78cea921461027e57600080fd5b80639f0c04bf146101ca578063a04cee60146101dd578063ae6dead7146101f0578063b0f305371461021057600080fd5b806346547790116100e9578063465477901461016f5780635a129efe1461017757806372f2a8c71461019a57806380648b02146101a25780638515bc6a146101c257600080fd5b80627436d31461011a57806308635a95146101405780631198527114610155578063288e5b101461015c575b600080fd5b61012d610128366004610ce2565b610291565b6040519081526020015b60405180910390f35b61015361014e366004610e04565b6102ce565b005b600061012d565b61015361016a366004610ef9565b610341565b61012d61037c565b61018a610185366004610f95565b6103b0565b6040519015158152602001610137565b61012d6103cd565b6101aa6103e8565b6040516001600160a01b039091168152602001610137565b61012d61040e565b61012d6101d8366004610fae565b61043b565b6101536101eb36600461103d565b610480565b61012d6101fe366004610f95565b60036020526000908152604090205481565b61012d610504565b61015361022636600461105f565b61052a565b610233600281565b6040516001600160801b039091168152602001610137565b6000546101aa906001600160a01b031681565b61012d61026c366004610f95565b60026020526000908152604090205481565b6001546101aa906001600160a01b031681565b60006102c68484846040516020016102ab91815260200190565b60405160208183030381529060405280519060200120610701565b949350505050565b60006102e0898989898989898961043b565b90506103228c8c808060200260200160405190810160405280939291908181526020018383602002808284376000920191909152508e92508591506107a39050565b6103338a8a8a8a8a8a8a8a8a6108ac565b505050505050505050505050565b331561036057604051630e13b69d60e01b815260040160405180910390fd5b6103718989898989898989896108ac565b505050505050505050565b6004546000906001600160801b03166002600160801b031981016103a257600091505090565b6001600160801b0316919050565b60008060006103be84610b96565b92509250506102c68282610bd3565b600654600090600181016103e357506000919050565b919050565b6007546000906001600160a01b03166002600160a01b031981016103e357600091505090565b600454600090600160801b90046001600160801b03166002600160801b031981016103a257600091505090565b6000888888888888888860405160200161045c989796959493929190611083565b60405160208183030381529060405280519060200120905098975050505050505050565b6000546001600160a01b031633146104c557600054604051630e4cf1bf60e21b81523360048201526001600160a01b0390911660248201526044015b60405180910390fd5b60008281526003602052604080822083905551829184917fb4df3847300f076a369cd76d2314b470a1194d9e8a6bb97f1860aee88a5f67489190a35050565b6005546000906001600160801b03166002600160801b031981016103a257600091505090565b6001600160a01b037f00000000000000000000000000000000000000000000000000000000000000001630036105b75760405162461bcd60e51b815260206004820152602c60248201527f46756e6374696f6e206d7573742062652063616c6c6564207468726f7567682060448201526b19195b1959d85d1958d85b1b60a21b60648201526084016104bc565b6001600160a01b0381166105de57604051631ad0f74360e01b815260040160405180910390fd5b6001546001600160a01b03161561060857604051633bcd329760e21b815260040160405180910390fd5b6040805160a0810182526001600160801b038082526020808301829052828401829052600019606084018190526001600160a01b0360809094018490526004818155600580546001600160801b031916909417909355600655600780546001600160a01b03199081168517909155600180549487169490911684179055835163cb23bcb560e01b81529351929363cb23bcb5938184019390918290030181865afa1580156106ba573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906106de91906110dc565b600080546001600160a01b0319166001600160a01b039290921691909117905550565b825160009061010081111561073457604051637ed6198f60e11b81526004810182905261010060248201526044016104bc565b8260005b82811015610799576000878281518110610754576107546110f9565b60200260200101519050816001901b871660000361078057826000528060205260406000209250610790565b8060005282602052604060002092505b50600101610738565b5095945050505050565b6101008351106107cb57825160405163ab6a068360e01b81526004016104bc91815260200190565b82516107d8906002611209565b821061080f5781835160026107ed9190611209565b604051630b8a724b60e01b8152600481019290925260248201526044016104bc565b600061081c848484610291565b60008181526003602052604090205490915061084e576040516310e61af960e31b8152600481018290526024016104bc565b600080600061085c86610b96565b92509250925061086c8282610bd3565b1561088d57604051639715b8d360e01b8152600481018790526024016104bc565b600092835260026020526040909220600190911b909117905550505050565b6000886001600160a01b0316886001600160a01b03167f20af7f3bbfe38132b8900ae295cd9c8d1914be7052d061a511f3f728dab189648c6040516108f391815260200190565b60405180910390a4600060046040518060a00160405290816000820160009054906101000a90046001600160801b03166001600160801b03166001600160801b031681526020016000820160109054906101000a90046001600160801b03166001600160801b03166001600160801b031681526020016001820160009054906101000a90046001600160801b03166001600160801b03166001600160801b03168152602001600282015481526020016003820160009054906101000a90046001600160a01b03166001600160a01b03166001600160a01b03168152505090506040518060a00160405280886001600160801b03168152602001876001600160801b03168152602001866001600160801b031681526020018b60001b81526020018a6001600160a01b0316815250600460008201518160000160006101000a8154816001600160801b0302191690836001600160801b0316021790555060208201518160000160106101000a8154816001600160801b0302191690836001600160801b0316021790555060408201518160010160006101000a8154816001600160801b0302191690836001600160801b031602179055506060820151816002015560808201518160030160006101000a8154816001600160a01b0302191690836001600160a01b03160217905550905050610b24888585858080601f016020809104026020016040519081016040528093929190818152602001838380828437600092019190915250610be292505050565b805160208201516001600160801b03918216600160801b91831691909102176004556040820151600580546001600160801b03191691909216179055606081015160065560800151600780546001600160a01b0319166001600160a01b03909216919091179055505050505050505050565b6000808080610ba660ff8661122b565b90506000610bb560ff8761123f565b60008381526002602052604090205492979096509194509092505050565b80821c60011615155b92915050565b600154604051639e5d4c4960e01b815260009182916001600160a01b0390911690639e5d4c4990610c1b90889088908890600401611277565b6000604051808303816000875af1158015610c3a573d6000803e3d6000fd5b505050506040513d6000823e601f3d908101601f19168201604052610c6291908101906112c0565b9150915081610c9457805115610c7b5780518082602001fd5b604051631bb7daad60e11b815260040160405180910390fd5b5050505050565b634e487b7160e01b600052604160045260246000fd5b604051601f8201601f1916810167ffffffffffffffff81118282101715610cda57610cda610c9b565b604052919050565b600080600060608486031215610cf757600080fd5b833567ffffffffffffffff80821115610d0f57600080fd5b818601915086601f830112610d2357600080fd5b8135602082821115610d3757610d37610c9b565b8160051b9250610d48818401610cb1565b828152928401810192818101908a851115610d6257600080fd5b948201945b84861015610d8057853582529482019490820190610d67565b9a918901359950506040909701359695505050505050565b6001600160a01b0381168114610dad57600080fd5b50565b80356103e381610d98565b60008083601f840112610dcd57600080fd5b50813567ffffffffffffffff811115610de557600080fd5b602083019150836020828501011115610dfd57600080fd5b9250929050565b60008060008060008060008060008060006101208c8e031215610e2657600080fd5b8b3567ffffffffffffffff80821115610e3e57600080fd5b818e0191508e601f830112610e5257600080fd5b813581811115610e6157600080fd5b8f60208260051b8501011115610e7657600080fd5b60208381019e50909c508e01359a50610e9160408f01610db0565b9950610e9f60608f01610db0565b985060808e0135975060a08e0135965060c08e0135955060e08e013594506101008e0135915080821115610ed257600080fd5b50610edf8e828f01610dbb565b915080935050809150509295989b509295989b9093969950565b60008060008060008060008060006101008a8c031215610f1857600080fd5b8935985060208a0135610f2a81610d98565b975060408a0135610f3a81610d98565b965060608a0135955060808a0135945060a08a0135935060c08a0135925060e08a013567ffffffffffffffff811115610f7257600080fd5b610f7e8c828d01610dbb565b915080935050809150509295985092959850929598565b600060208284031215610fa757600080fd5b5035919050565b60008060008060008060008060e0898b031215610fca57600080fd5b8835610fd581610d98565b97506020890135610fe581610d98565b965060408901359550606089013594506080890135935060a0890135925060c089013567ffffffffffffffff81111561101d57600080fd5b6110298b828c01610dbb565b999c989b5096995094979396929594505050565b6000806040838503121561105057600080fd5b50508035926020909101359150565b60006020828403121561107157600080fd5b813561107c81610d98565b9392505050565b60006bffffffffffffffffffffffff19808b60601b168352808a60601b16601484015250876028830152866048830152856068830152846088830152828460a8840137506000910160a801908152979650505050505050565b6000602082840312156110ee57600080fd5b815161107c81610d98565b634e487b7160e01b600052603260045260246000fd5b634e487b7160e01b600052601160045260246000fd5b600181815b808511156111605781600019048211156111465761114661110f565b8085161561115357918102915b93841c939080029061112a565b509250929050565b60008261117757506001610bdc565b8161118457506000610bdc565b816001811461119a57600281146111a4576111c0565b6001915050610bdc565b60ff8411156111b5576111b561110f565b50506001821b610bdc565b5060208310610133831016604e8410600b84101617156111e3575081810a610bdc565b6111ed8383611125565b80600019048211156112015761120161110f565b029392505050565b600061107c8383611168565b634e487b7160e01b600052601260045260246000fd5b60008261123a5761123a611215565b500490565b60008261124e5761124e611215565b500690565b60005b8381101561126e578181015183820152602001611256565b50506000910152565b60018060a01b038416815282602082015260606040820152600082518060608401526112aa816080850160208701611253565b601f01601f191691909101608001949350505050565b600080604083850312156112d357600080fd5b825180151581146112e357600080fd5b602084015190925067ffffffffffffffff8082111561130157600080fd5b818501915085601f83011261131557600080fd5b81518181111561132757611327610c9b565b61133a601f8201601f1916602001610cb1565b915080825286602082850101111561135157600080fd5b611362816020840160208601611253565b508092505050925092905056fea2646970667358221220f527c0273eaffa7ef2254d9c5b57deb607e34773614c1c0ebca843734b14523564736f6c63430008110033",
+	ABI: "[{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"Paused\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"Unpaused\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"paused\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"}]",
 }
 
 // PsVerticesLibABI is the input ABI used to generate the binding from.
 // Deprecated: Use PsVerticesLibMetaData.ABI instead.
 var PsVerticesLibABI = PsVerticesLibMetaData.ABI
-
-// PsVerticesLibBin is the compiled bytecode used for deploying new contracts.
-// Deprecated: Use PsVerticesLibMetaData.Bin instead.
-var PsVerticesLibBin = PsVerticesLibMetaData.Bin
-
-// DeployPsVerticesLib deploys a new Ethereum contract, binding an instance of PsVerticesLib to it.
-func DeployPsVerticesLib(auth *bind.TransactOpts, backend bind.ContractBackend) (common.Address, *types.Transaction, *PsVerticesLib, error) {
-	parsed, err := PsVerticesLibMetaData.GetAbi()
-	if err != nil {
-		return common.Address{}, nil, nil, err
-	}
-	if parsed == nil {
-		return common.Address{}, nil, nil, errors.New("GetABI returned nil")
-	}
-
-	address, tx, contract, err := bind.DeployContract(auth, *parsed, common.FromHex(PsVerticesLibBin), backend)
-	if err != nil {
-		return common.Address{}, nil, nil, err
-	}
-	return address, tx, &PsVerticesLib{PsVerticesLibCaller: PsVerticesLibCaller{contract: contract}, PsVerticesLibTransactor: PsVerticesLibTransactor{contract: contract}, PsVerticesLibFilterer: PsVerticesLibFilterer{contract: contract}}, nil
-}
 
 // PsVerticesLib is an auto generated Go binding around an Ethereum contract.
 type PsVerticesLib struct {
@@ -67882,136 +68175,12 @@ func (_PsVerticesLib *PsVerticesLibTransactorRaw) Transact(opts *bind.TransactOp
 	return _PsVerticesLib.Contract.contract.Transact(opts, method, params...)
 }
 
-// OUTBOXVERSION is a free data retrieval call binding the contract method 0xc75184df.
+// Paused is a free data retrieval call binding the contract method 0x5c975abb.
 //
-// Solidity: function OUTBOX_VERSION() view returns(uint128)
-func (_PsVerticesLib *PsVerticesLibCaller) OUTBOXVERSION(opts *bind.CallOpts) (*big.Int, error) {
+// Solidity: function paused() view returns(bool)
+func (_PsVerticesLib *PsVerticesLibCaller) Paused(opts *bind.CallOpts) (bool, error) {
 	var out []interface{}
-	err := _PsVerticesLib.contract.Call(opts, &out, "OUTBOX_VERSION")
-
-	if err != nil {
-		return *new(*big.Int), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
-
-	return out0, err
-
-}
-
-// OUTBOXVERSION is a free data retrieval call binding the contract method 0xc75184df.
-//
-// Solidity: function OUTBOX_VERSION() view returns(uint128)
-func (_PsVerticesLib *PsVerticesLibSession) OUTBOXVERSION() (*big.Int, error) {
-	return _PsVerticesLib.Contract.OUTBOXVERSION(&_PsVerticesLib.CallOpts)
-}
-
-// OUTBOXVERSION is a free data retrieval call binding the contract method 0xc75184df.
-//
-// Solidity: function OUTBOX_VERSION() view returns(uint128)
-func (_PsVerticesLib *PsVerticesLibCallerSession) OUTBOXVERSION() (*big.Int, error) {
-	return _PsVerticesLib.Contract.OUTBOXVERSION(&_PsVerticesLib.CallOpts)
-}
-
-// Bridge is a free data retrieval call binding the contract method 0xe78cea92.
-//
-// Solidity: function bridge() view returns(address)
-func (_PsVerticesLib *PsVerticesLibCaller) Bridge(opts *bind.CallOpts) (common.Address, error) {
-	var out []interface{}
-	err := _PsVerticesLib.contract.Call(opts, &out, "bridge")
-
-	if err != nil {
-		return *new(common.Address), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
-
-	return out0, err
-
-}
-
-// Bridge is a free data retrieval call binding the contract method 0xe78cea92.
-//
-// Solidity: function bridge() view returns(address)
-func (_PsVerticesLib *PsVerticesLibSession) Bridge() (common.Address, error) {
-	return _PsVerticesLib.Contract.Bridge(&_PsVerticesLib.CallOpts)
-}
-
-// Bridge is a free data retrieval call binding the contract method 0xe78cea92.
-//
-// Solidity: function bridge() view returns(address)
-func (_PsVerticesLib *PsVerticesLibCallerSession) Bridge() (common.Address, error) {
-	return _PsVerticesLib.Contract.Bridge(&_PsVerticesLib.CallOpts)
-}
-
-// CalculateItemHash is a free data retrieval call binding the contract method 0x9f0c04bf.
-//
-// Solidity: function calculateItemHash(address l2Sender, address to, uint256 l2Block, uint256 l1Block, uint256 l2Timestamp, uint256 value, bytes data) pure returns(bytes32)
-func (_PsVerticesLib *PsVerticesLibCaller) CalculateItemHash(opts *bind.CallOpts, l2Sender common.Address, to common.Address, l2Block *big.Int, l1Block *big.Int, l2Timestamp *big.Int, value *big.Int, data []byte) ([32]byte, error) {
-	var out []interface{}
-	err := _PsVerticesLib.contract.Call(opts, &out, "calculateItemHash", l2Sender, to, l2Block, l1Block, l2Timestamp, value, data)
-
-	if err != nil {
-		return *new([32]byte), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
-
-	return out0, err
-
-}
-
-// CalculateItemHash is a free data retrieval call binding the contract method 0x9f0c04bf.
-//
-// Solidity: function calculateItemHash(address l2Sender, address to, uint256 l2Block, uint256 l1Block, uint256 l2Timestamp, uint256 value, bytes data) pure returns(bytes32)
-func (_PsVerticesLib *PsVerticesLibSession) CalculateItemHash(l2Sender common.Address, to common.Address, l2Block *big.Int, l1Block *big.Int, l2Timestamp *big.Int, value *big.Int, data []byte) ([32]byte, error) {
-	return _PsVerticesLib.Contract.CalculateItemHash(&_PsVerticesLib.CallOpts, l2Sender, to, l2Block, l1Block, l2Timestamp, value, data)
-}
-
-// CalculateItemHash is a free data retrieval call binding the contract method 0x9f0c04bf.
-//
-// Solidity: function calculateItemHash(address l2Sender, address to, uint256 l2Block, uint256 l1Block, uint256 l2Timestamp, uint256 value, bytes data) pure returns(bytes32)
-func (_PsVerticesLib *PsVerticesLibCallerSession) CalculateItemHash(l2Sender common.Address, to common.Address, l2Block *big.Int, l1Block *big.Int, l2Timestamp *big.Int, value *big.Int, data []byte) ([32]byte, error) {
-	return _PsVerticesLib.Contract.CalculateItemHash(&_PsVerticesLib.CallOpts, l2Sender, to, l2Block, l1Block, l2Timestamp, value, data)
-}
-
-// CalculateMerkleRoot is a free data retrieval call binding the contract method 0x007436d3.
-//
-// Solidity: function calculateMerkleRoot(bytes32[] proof, uint256 path, bytes32 item) pure returns(bytes32)
-func (_PsVerticesLib *PsVerticesLibCaller) CalculateMerkleRoot(opts *bind.CallOpts, proof [][32]byte, path *big.Int, item [32]byte) ([32]byte, error) {
-	var out []interface{}
-	err := _PsVerticesLib.contract.Call(opts, &out, "calculateMerkleRoot", proof, path, item)
-
-	if err != nil {
-		return *new([32]byte), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
-
-	return out0, err
-
-}
-
-// CalculateMerkleRoot is a free data retrieval call binding the contract method 0x007436d3.
-//
-// Solidity: function calculateMerkleRoot(bytes32[] proof, uint256 path, bytes32 item) pure returns(bytes32)
-func (_PsVerticesLib *PsVerticesLibSession) CalculateMerkleRoot(proof [][32]byte, path *big.Int, item [32]byte) ([32]byte, error) {
-	return _PsVerticesLib.Contract.CalculateMerkleRoot(&_PsVerticesLib.CallOpts, proof, path, item)
-}
-
-// CalculateMerkleRoot is a free data retrieval call binding the contract method 0x007436d3.
-//
-// Solidity: function calculateMerkleRoot(bytes32[] proof, uint256 path, bytes32 item) pure returns(bytes32)
-func (_PsVerticesLib *PsVerticesLibCallerSession) CalculateMerkleRoot(proof [][32]byte, path *big.Int, item [32]byte) ([32]byte, error) {
-	return _PsVerticesLib.Contract.CalculateMerkleRoot(&_PsVerticesLib.CallOpts, proof, path, item)
-}
-
-// IsSpent is a free data retrieval call binding the contract method 0x5a129efe.
-//
-// Solidity: function isSpent(uint256 index) view returns(bool)
-func (_PsVerticesLib *PsVerticesLibCaller) IsSpent(opts *bind.CallOpts, index *big.Int) (bool, error) {
-	var out []interface{}
-	err := _PsVerticesLib.contract.Call(opts, &out, "isSpent", index)
+	err := _PsVerticesLib.contract.Call(opts, &out, "paused")
 
 	if err != nil {
 		return *new(bool), err
@@ -68023,386 +68192,23 @@ func (_PsVerticesLib *PsVerticesLibCaller) IsSpent(opts *bind.CallOpts, index *b
 
 }
 
-// IsSpent is a free data retrieval call binding the contract method 0x5a129efe.
+// Paused is a free data retrieval call binding the contract method 0x5c975abb.
 //
-// Solidity: function isSpent(uint256 index) view returns(bool)
-func (_PsVerticesLib *PsVerticesLibSession) IsSpent(index *big.Int) (bool, error) {
-	return _PsVerticesLib.Contract.IsSpent(&_PsVerticesLib.CallOpts, index)
+// Solidity: function paused() view returns(bool)
+func (_PsVerticesLib *PsVerticesLibSession) Paused() (bool, error) {
+	return _PsVerticesLib.Contract.Paused(&_PsVerticesLib.CallOpts)
 }
 
-// IsSpent is a free data retrieval call binding the contract method 0x5a129efe.
+// Paused is a free data retrieval call binding the contract method 0x5c975abb.
 //
-// Solidity: function isSpent(uint256 index) view returns(bool)
-func (_PsVerticesLib *PsVerticesLibCallerSession) IsSpent(index *big.Int) (bool, error) {
-	return _PsVerticesLib.Contract.IsSpent(&_PsVerticesLib.CallOpts, index)
+// Solidity: function paused() view returns(bool)
+func (_PsVerticesLib *PsVerticesLibCallerSession) Paused() (bool, error) {
+	return _PsVerticesLib.Contract.Paused(&_PsVerticesLib.CallOpts)
 }
 
-// L2ToL1BatchNum is a free data retrieval call binding the contract method 0x11985271.
-//
-// Solidity: function l2ToL1BatchNum() pure returns(uint256)
-func (_PsVerticesLib *PsVerticesLibCaller) L2ToL1BatchNum(opts *bind.CallOpts) (*big.Int, error) {
-	var out []interface{}
-	err := _PsVerticesLib.contract.Call(opts, &out, "l2ToL1BatchNum")
-
-	if err != nil {
-		return *new(*big.Int), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
-
-	return out0, err
-
-}
-
-// L2ToL1BatchNum is a free data retrieval call binding the contract method 0x11985271.
-//
-// Solidity: function l2ToL1BatchNum() pure returns(uint256)
-func (_PsVerticesLib *PsVerticesLibSession) L2ToL1BatchNum() (*big.Int, error) {
-	return _PsVerticesLib.Contract.L2ToL1BatchNum(&_PsVerticesLib.CallOpts)
-}
-
-// L2ToL1BatchNum is a free data retrieval call binding the contract method 0x11985271.
-//
-// Solidity: function l2ToL1BatchNum() pure returns(uint256)
-func (_PsVerticesLib *PsVerticesLibCallerSession) L2ToL1BatchNum() (*big.Int, error) {
-	return _PsVerticesLib.Contract.L2ToL1BatchNum(&_PsVerticesLib.CallOpts)
-}
-
-// L2ToL1Block is a free data retrieval call binding the contract method 0x46547790.
-//
-// Solidity: function l2ToL1Block() view returns(uint256)
-func (_PsVerticesLib *PsVerticesLibCaller) L2ToL1Block(opts *bind.CallOpts) (*big.Int, error) {
-	var out []interface{}
-	err := _PsVerticesLib.contract.Call(opts, &out, "l2ToL1Block")
-
-	if err != nil {
-		return *new(*big.Int), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
-
-	return out0, err
-
-}
-
-// L2ToL1Block is a free data retrieval call binding the contract method 0x46547790.
-//
-// Solidity: function l2ToL1Block() view returns(uint256)
-func (_PsVerticesLib *PsVerticesLibSession) L2ToL1Block() (*big.Int, error) {
-	return _PsVerticesLib.Contract.L2ToL1Block(&_PsVerticesLib.CallOpts)
-}
-
-// L2ToL1Block is a free data retrieval call binding the contract method 0x46547790.
-//
-// Solidity: function l2ToL1Block() view returns(uint256)
-func (_PsVerticesLib *PsVerticesLibCallerSession) L2ToL1Block() (*big.Int, error) {
-	return _PsVerticesLib.Contract.L2ToL1Block(&_PsVerticesLib.CallOpts)
-}
-
-// L2ToL1EthBlock is a free data retrieval call binding the contract method 0x8515bc6a.
-//
-// Solidity: function l2ToL1EthBlock() view returns(uint256)
-func (_PsVerticesLib *PsVerticesLibCaller) L2ToL1EthBlock(opts *bind.CallOpts) (*big.Int, error) {
-	var out []interface{}
-	err := _PsVerticesLib.contract.Call(opts, &out, "l2ToL1EthBlock")
-
-	if err != nil {
-		return *new(*big.Int), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
-
-	return out0, err
-
-}
-
-// L2ToL1EthBlock is a free data retrieval call binding the contract method 0x8515bc6a.
-//
-// Solidity: function l2ToL1EthBlock() view returns(uint256)
-func (_PsVerticesLib *PsVerticesLibSession) L2ToL1EthBlock() (*big.Int, error) {
-	return _PsVerticesLib.Contract.L2ToL1EthBlock(&_PsVerticesLib.CallOpts)
-}
-
-// L2ToL1EthBlock is a free data retrieval call binding the contract method 0x8515bc6a.
-//
-// Solidity: function l2ToL1EthBlock() view returns(uint256)
-func (_PsVerticesLib *PsVerticesLibCallerSession) L2ToL1EthBlock() (*big.Int, error) {
-	return _PsVerticesLib.Contract.L2ToL1EthBlock(&_PsVerticesLib.CallOpts)
-}
-
-// L2ToL1OutputId is a free data retrieval call binding the contract method 0x72f2a8c7.
-//
-// Solidity: function l2ToL1OutputId() view returns(bytes32)
-func (_PsVerticesLib *PsVerticesLibCaller) L2ToL1OutputId(opts *bind.CallOpts) ([32]byte, error) {
-	var out []interface{}
-	err := _PsVerticesLib.contract.Call(opts, &out, "l2ToL1OutputId")
-
-	if err != nil {
-		return *new([32]byte), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
-
-	return out0, err
-
-}
-
-// L2ToL1OutputId is a free data retrieval call binding the contract method 0x72f2a8c7.
-//
-// Solidity: function l2ToL1OutputId() view returns(bytes32)
-func (_PsVerticesLib *PsVerticesLibSession) L2ToL1OutputId() ([32]byte, error) {
-	return _PsVerticesLib.Contract.L2ToL1OutputId(&_PsVerticesLib.CallOpts)
-}
-
-// L2ToL1OutputId is a free data retrieval call binding the contract method 0x72f2a8c7.
-//
-// Solidity: function l2ToL1OutputId() view returns(bytes32)
-func (_PsVerticesLib *PsVerticesLibCallerSession) L2ToL1OutputId() ([32]byte, error) {
-	return _PsVerticesLib.Contract.L2ToL1OutputId(&_PsVerticesLib.CallOpts)
-}
-
-// L2ToL1Sender is a free data retrieval call binding the contract method 0x80648b02.
-//
-// Solidity: function l2ToL1Sender() view returns(address)
-func (_PsVerticesLib *PsVerticesLibCaller) L2ToL1Sender(opts *bind.CallOpts) (common.Address, error) {
-	var out []interface{}
-	err := _PsVerticesLib.contract.Call(opts, &out, "l2ToL1Sender")
-
-	if err != nil {
-		return *new(common.Address), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
-
-	return out0, err
-
-}
-
-// L2ToL1Sender is a free data retrieval call binding the contract method 0x80648b02.
-//
-// Solidity: function l2ToL1Sender() view returns(address)
-func (_PsVerticesLib *PsVerticesLibSession) L2ToL1Sender() (common.Address, error) {
-	return _PsVerticesLib.Contract.L2ToL1Sender(&_PsVerticesLib.CallOpts)
-}
-
-// L2ToL1Sender is a free data retrieval call binding the contract method 0x80648b02.
-//
-// Solidity: function l2ToL1Sender() view returns(address)
-func (_PsVerticesLib *PsVerticesLibCallerSession) L2ToL1Sender() (common.Address, error) {
-	return _PsVerticesLib.Contract.L2ToL1Sender(&_PsVerticesLib.CallOpts)
-}
-
-// L2ToL1Timestamp is a free data retrieval call binding the contract method 0xb0f30537.
-//
-// Solidity: function l2ToL1Timestamp() view returns(uint256)
-func (_PsVerticesLib *PsVerticesLibCaller) L2ToL1Timestamp(opts *bind.CallOpts) (*big.Int, error) {
-	var out []interface{}
-	err := _PsVerticesLib.contract.Call(opts, &out, "l2ToL1Timestamp")
-
-	if err != nil {
-		return *new(*big.Int), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
-
-	return out0, err
-
-}
-
-// L2ToL1Timestamp is a free data retrieval call binding the contract method 0xb0f30537.
-//
-// Solidity: function l2ToL1Timestamp() view returns(uint256)
-func (_PsVerticesLib *PsVerticesLibSession) L2ToL1Timestamp() (*big.Int, error) {
-	return _PsVerticesLib.Contract.L2ToL1Timestamp(&_PsVerticesLib.CallOpts)
-}
-
-// L2ToL1Timestamp is a free data retrieval call binding the contract method 0xb0f30537.
-//
-// Solidity: function l2ToL1Timestamp() view returns(uint256)
-func (_PsVerticesLib *PsVerticesLibCallerSession) L2ToL1Timestamp() (*big.Int, error) {
-	return _PsVerticesLib.Contract.L2ToL1Timestamp(&_PsVerticesLib.CallOpts)
-}
-
-// Rollup is a free data retrieval call binding the contract method 0xcb23bcb5.
-//
-// Solidity: function rollup() view returns(address)
-func (_PsVerticesLib *PsVerticesLibCaller) Rollup(opts *bind.CallOpts) (common.Address, error) {
-	var out []interface{}
-	err := _PsVerticesLib.contract.Call(opts, &out, "rollup")
-
-	if err != nil {
-		return *new(common.Address), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
-
-	return out0, err
-
-}
-
-// Rollup is a free data retrieval call binding the contract method 0xcb23bcb5.
-//
-// Solidity: function rollup() view returns(address)
-func (_PsVerticesLib *PsVerticesLibSession) Rollup() (common.Address, error) {
-	return _PsVerticesLib.Contract.Rollup(&_PsVerticesLib.CallOpts)
-}
-
-// Rollup is a free data retrieval call binding the contract method 0xcb23bcb5.
-//
-// Solidity: function rollup() view returns(address)
-func (_PsVerticesLib *PsVerticesLibCallerSession) Rollup() (common.Address, error) {
-	return _PsVerticesLib.Contract.Rollup(&_PsVerticesLib.CallOpts)
-}
-
-// Roots is a free data retrieval call binding the contract method 0xae6dead7.
-//
-// Solidity: function roots(bytes32 ) view returns(bytes32)
-func (_PsVerticesLib *PsVerticesLibCaller) Roots(opts *bind.CallOpts, arg0 [32]byte) ([32]byte, error) {
-	var out []interface{}
-	err := _PsVerticesLib.contract.Call(opts, &out, "roots", arg0)
-
-	if err != nil {
-		return *new([32]byte), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
-
-	return out0, err
-
-}
-
-// Roots is a free data retrieval call binding the contract method 0xae6dead7.
-//
-// Solidity: function roots(bytes32 ) view returns(bytes32)
-func (_PsVerticesLib *PsVerticesLibSession) Roots(arg0 [32]byte) ([32]byte, error) {
-	return _PsVerticesLib.Contract.Roots(&_PsVerticesLib.CallOpts, arg0)
-}
-
-// Roots is a free data retrieval call binding the contract method 0xae6dead7.
-//
-// Solidity: function roots(bytes32 ) view returns(bytes32)
-func (_PsVerticesLib *PsVerticesLibCallerSession) Roots(arg0 [32]byte) ([32]byte, error) {
-	return _PsVerticesLib.Contract.Roots(&_PsVerticesLib.CallOpts, arg0)
-}
-
-// Spent is a free data retrieval call binding the contract method 0xd5b5cc23.
-//
-// Solidity: function spent(uint256 ) view returns(bytes32)
-func (_PsVerticesLib *PsVerticesLibCaller) Spent(opts *bind.CallOpts, arg0 *big.Int) ([32]byte, error) {
-	var out []interface{}
-	err := _PsVerticesLib.contract.Call(opts, &out, "spent", arg0)
-
-	if err != nil {
-		return *new([32]byte), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
-
-	return out0, err
-
-}
-
-// Spent is a free data retrieval call binding the contract method 0xd5b5cc23.
-//
-// Solidity: function spent(uint256 ) view returns(bytes32)
-func (_PsVerticesLib *PsVerticesLibSession) Spent(arg0 *big.Int) ([32]byte, error) {
-	return _PsVerticesLib.Contract.Spent(&_PsVerticesLib.CallOpts, arg0)
-}
-
-// Spent is a free data retrieval call binding the contract method 0xd5b5cc23.
-//
-// Solidity: function spent(uint256 ) view returns(bytes32)
-func (_PsVerticesLib *PsVerticesLibCallerSession) Spent(arg0 *big.Int) ([32]byte, error) {
-	return _PsVerticesLib.Contract.Spent(&_PsVerticesLib.CallOpts, arg0)
-}
-
-// ExecuteTransaction is a paid mutator transaction binding the contract method 0x08635a95.
-//
-// Solidity: function executeTransaction(bytes32[] proof, uint256 index, address l2Sender, address to, uint256 l2Block, uint256 l1Block, uint256 l2Timestamp, uint256 value, bytes data) returns()
-func (_PsVerticesLib *PsVerticesLibTransactor) ExecuteTransaction(opts *bind.TransactOpts, proof [][32]byte, index *big.Int, l2Sender common.Address, to common.Address, l2Block *big.Int, l1Block *big.Int, l2Timestamp *big.Int, value *big.Int, data []byte) (*types.Transaction, error) {
-	return _PsVerticesLib.contract.Transact(opts, "executeTransaction", proof, index, l2Sender, to, l2Block, l1Block, l2Timestamp, value, data)
-}
-
-// ExecuteTransaction is a paid mutator transaction binding the contract method 0x08635a95.
-//
-// Solidity: function executeTransaction(bytes32[] proof, uint256 index, address l2Sender, address to, uint256 l2Block, uint256 l1Block, uint256 l2Timestamp, uint256 value, bytes data) returns()
-func (_PsVerticesLib *PsVerticesLibSession) ExecuteTransaction(proof [][32]byte, index *big.Int, l2Sender common.Address, to common.Address, l2Block *big.Int, l1Block *big.Int, l2Timestamp *big.Int, value *big.Int, data []byte) (*types.Transaction, error) {
-	return _PsVerticesLib.Contract.ExecuteTransaction(&_PsVerticesLib.TransactOpts, proof, index, l2Sender, to, l2Block, l1Block, l2Timestamp, value, data)
-}
-
-// ExecuteTransaction is a paid mutator transaction binding the contract method 0x08635a95.
-//
-// Solidity: function executeTransaction(bytes32[] proof, uint256 index, address l2Sender, address to, uint256 l2Block, uint256 l1Block, uint256 l2Timestamp, uint256 value, bytes data) returns()
-func (_PsVerticesLib *PsVerticesLibTransactorSession) ExecuteTransaction(proof [][32]byte, index *big.Int, l2Sender common.Address, to common.Address, l2Block *big.Int, l1Block *big.Int, l2Timestamp *big.Int, value *big.Int, data []byte) (*types.Transaction, error) {
-	return _PsVerticesLib.Contract.ExecuteTransaction(&_PsVerticesLib.TransactOpts, proof, index, l2Sender, to, l2Block, l1Block, l2Timestamp, value, data)
-}
-
-// ExecuteTransactionSimulation is a paid mutator transaction binding the contract method 0x288e5b10.
-//
-// Solidity: function executeTransactionSimulation(uint256 index, address l2Sender, address to, uint256 l2Block, uint256 l1Block, uint256 l2Timestamp, uint256 value, bytes data) returns()
-func (_PsVerticesLib *PsVerticesLibTransactor) ExecuteTransactionSimulation(opts *bind.TransactOpts, index *big.Int, l2Sender common.Address, to common.Address, l2Block *big.Int, l1Block *big.Int, l2Timestamp *big.Int, value *big.Int, data []byte) (*types.Transaction, error) {
-	return _PsVerticesLib.contract.Transact(opts, "executeTransactionSimulation", index, l2Sender, to, l2Block, l1Block, l2Timestamp, value, data)
-}
-
-// ExecuteTransactionSimulation is a paid mutator transaction binding the contract method 0x288e5b10.
-//
-// Solidity: function executeTransactionSimulation(uint256 index, address l2Sender, address to, uint256 l2Block, uint256 l1Block, uint256 l2Timestamp, uint256 value, bytes data) returns()
-func (_PsVerticesLib *PsVerticesLibSession) ExecuteTransactionSimulation(index *big.Int, l2Sender common.Address, to common.Address, l2Block *big.Int, l1Block *big.Int, l2Timestamp *big.Int, value *big.Int, data []byte) (*types.Transaction, error) {
-	return _PsVerticesLib.Contract.ExecuteTransactionSimulation(&_PsVerticesLib.TransactOpts, index, l2Sender, to, l2Block, l1Block, l2Timestamp, value, data)
-}
-
-// ExecuteTransactionSimulation is a paid mutator transaction binding the contract method 0x288e5b10.
-//
-// Solidity: function executeTransactionSimulation(uint256 index, address l2Sender, address to, uint256 l2Block, uint256 l1Block, uint256 l2Timestamp, uint256 value, bytes data) returns()
-func (_PsVerticesLib *PsVerticesLibTransactorSession) ExecuteTransactionSimulation(index *big.Int, l2Sender common.Address, to common.Address, l2Block *big.Int, l1Block *big.Int, l2Timestamp *big.Int, value *big.Int, data []byte) (*types.Transaction, error) {
-	return _PsVerticesLib.Contract.ExecuteTransactionSimulation(&_PsVerticesLib.TransactOpts, index, l2Sender, to, l2Block, l1Block, l2Timestamp, value, data)
-}
-
-// Initialize is a paid mutator transaction binding the contract method 0xc4d66de8.
-//
-// Solidity: function initialize(address _bridge) returns()
-func (_PsVerticesLib *PsVerticesLibTransactor) Initialize(opts *bind.TransactOpts, _bridge common.Address) (*types.Transaction, error) {
-	return _PsVerticesLib.contract.Transact(opts, "initialize", _bridge)
-}
-
-// Initialize is a paid mutator transaction binding the contract method 0xc4d66de8.
-//
-// Solidity: function initialize(address _bridge) returns()
-func (_PsVerticesLib *PsVerticesLibSession) Initialize(_bridge common.Address) (*types.Transaction, error) {
-	return _PsVerticesLib.Contract.Initialize(&_PsVerticesLib.TransactOpts, _bridge)
-}
-
-// Initialize is a paid mutator transaction binding the contract method 0xc4d66de8.
-//
-// Solidity: function initialize(address _bridge) returns()
-func (_PsVerticesLib *PsVerticesLibTransactorSession) Initialize(_bridge common.Address) (*types.Transaction, error) {
-	return _PsVerticesLib.Contract.Initialize(&_PsVerticesLib.TransactOpts, _bridge)
-}
-
-// UpdateSendRoot is a paid mutator transaction binding the contract method 0xa04cee60.
-//
-// Solidity: function updateSendRoot(bytes32 root, bytes32 l2BlockHash) returns()
-func (_PsVerticesLib *PsVerticesLibTransactor) UpdateSendRoot(opts *bind.TransactOpts, root [32]byte, l2BlockHash [32]byte) (*types.Transaction, error) {
-	return _PsVerticesLib.contract.Transact(opts, "updateSendRoot", root, l2BlockHash)
-}
-
-// UpdateSendRoot is a paid mutator transaction binding the contract method 0xa04cee60.
-//
-// Solidity: function updateSendRoot(bytes32 root, bytes32 l2BlockHash) returns()
-func (_PsVerticesLib *PsVerticesLibSession) UpdateSendRoot(root [32]byte, l2BlockHash [32]byte) (*types.Transaction, error) {
-	return _PsVerticesLib.Contract.UpdateSendRoot(&_PsVerticesLib.TransactOpts, root, l2BlockHash)
-}
-
-// UpdateSendRoot is a paid mutator transaction binding the contract method 0xa04cee60.
-//
-// Solidity: function updateSendRoot(bytes32 root, bytes32 l2BlockHash) returns()
-func (_PsVerticesLib *PsVerticesLibTransactorSession) UpdateSendRoot(root [32]byte, l2BlockHash [32]byte) (*types.Transaction, error) {
-	return _PsVerticesLib.Contract.UpdateSendRoot(&_PsVerticesLib.TransactOpts, root, l2BlockHash)
-}
-
-// PsVerticesLibOutBoxTransactionExecutedIterator is returned from FilterOutBoxTransactionExecuted and is used to iterate over the raw logs and unpacked data for OutBoxTransactionExecuted events raised by the PsVerticesLib contract.
-type PsVerticesLibOutBoxTransactionExecutedIterator struct {
-	Event *PsVerticesLibOutBoxTransactionExecuted // Event containing the contract specifics and raw log
+// PsVerticesLibPausedIterator is returned from FilterPaused and is used to iterate over the raw logs and unpacked data for Paused events raised by the PsVerticesLib contract.
+type PsVerticesLibPausedIterator struct {
+	Event *PsVerticesLibPaused // Event containing the contract specifics and raw log
 
 	contract *bind.BoundContract // Generic contract to use for unpacking event data
 	event    string              // Event name to use for unpacking event data
@@ -68416,7 +68222,7 @@ type PsVerticesLibOutBoxTransactionExecutedIterator struct {
 // Next advances the iterator to the subsequent event, returning whether there
 // are any more events found. In case of a retrieval or parsing error, false is
 // returned and Error() can be queried for the exact failure.
-func (it *PsVerticesLibOutBoxTransactionExecutedIterator) Next() bool {
+func (it *PsVerticesLibPausedIterator) Next() bool {
 	// If the iterator failed, stop iterating
 	if it.fail != nil {
 		return false
@@ -68425,7 +68231,7 @@ func (it *PsVerticesLibOutBoxTransactionExecutedIterator) Next() bool {
 	if it.done {
 		select {
 		case log := <-it.logs:
-			it.Event = new(PsVerticesLibOutBoxTransactionExecuted)
+			it.Event = new(PsVerticesLibPaused)
 			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
 				it.fail = err
 				return false
@@ -68440,7 +68246,7 @@ func (it *PsVerticesLibOutBoxTransactionExecutedIterator) Next() bool {
 	// Iterator still in progress, wait for either a data or an error event
 	select {
 	case log := <-it.logs:
-		it.Event = new(PsVerticesLibOutBoxTransactionExecuted)
+		it.Event = new(PsVerticesLibPaused)
 		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
 			it.fail = err
 			return false
@@ -68456,70 +68262,41 @@ func (it *PsVerticesLibOutBoxTransactionExecutedIterator) Next() bool {
 }
 
 // Error returns any retrieval or parsing error occurred during filtering.
-func (it *PsVerticesLibOutBoxTransactionExecutedIterator) Error() error {
+func (it *PsVerticesLibPausedIterator) Error() error {
 	return it.fail
 }
 
 // Close terminates the iteration process, releasing any pending underlying
 // resources.
-func (it *PsVerticesLibOutBoxTransactionExecutedIterator) Close() error {
+func (it *PsVerticesLibPausedIterator) Close() error {
 	it.sub.Unsubscribe()
 	return nil
 }
 
-// PsVerticesLibOutBoxTransactionExecuted represents a OutBoxTransactionExecuted event raised by the PsVerticesLib contract.
-type PsVerticesLibOutBoxTransactionExecuted struct {
-	To               common.Address
-	L2Sender         common.Address
-	Zero             *big.Int
-	TransactionIndex *big.Int
-	Raw              types.Log // Blockchain specific contextual infos
+// PsVerticesLibPaused represents a Paused event raised by the PsVerticesLib contract.
+type PsVerticesLibPaused struct {
+	Account common.Address
+	Raw     types.Log // Blockchain specific contextual infos
 }
 
-// FilterOutBoxTransactionExecuted is a free log retrieval operation binding the contract event 0x20af7f3bbfe38132b8900ae295cd9c8d1914be7052d061a511f3f728dab18964.
+// FilterPaused is a free log retrieval operation binding the contract event 0x62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258.
 //
-// Solidity: event OutBoxTransactionExecuted(address indexed to, address indexed l2Sender, uint256 indexed zero, uint256 transactionIndex)
-func (_PsVerticesLib *PsVerticesLibFilterer) FilterOutBoxTransactionExecuted(opts *bind.FilterOpts, to []common.Address, l2Sender []common.Address, zero []*big.Int) (*PsVerticesLibOutBoxTransactionExecutedIterator, error) {
+// Solidity: event Paused(address account)
+func (_PsVerticesLib *PsVerticesLibFilterer) FilterPaused(opts *bind.FilterOpts) (*PsVerticesLibPausedIterator, error) {
 
-	var toRule []interface{}
-	for _, toItem := range to {
-		toRule = append(toRule, toItem)
-	}
-	var l2SenderRule []interface{}
-	for _, l2SenderItem := range l2Sender {
-		l2SenderRule = append(l2SenderRule, l2SenderItem)
-	}
-	var zeroRule []interface{}
-	for _, zeroItem := range zero {
-		zeroRule = append(zeroRule, zeroItem)
-	}
-
-	logs, sub, err := _PsVerticesLib.contract.FilterLogs(opts, "OutBoxTransactionExecuted", toRule, l2SenderRule, zeroRule)
+	logs, sub, err := _PsVerticesLib.contract.FilterLogs(opts, "Paused")
 	if err != nil {
 		return nil, err
 	}
-	return &PsVerticesLibOutBoxTransactionExecutedIterator{contract: _PsVerticesLib.contract, event: "OutBoxTransactionExecuted", logs: logs, sub: sub}, nil
+	return &PsVerticesLibPausedIterator{contract: _PsVerticesLib.contract, event: "Paused", logs: logs, sub: sub}, nil
 }
 
-// WatchOutBoxTransactionExecuted is a free log subscription operation binding the contract event 0x20af7f3bbfe38132b8900ae295cd9c8d1914be7052d061a511f3f728dab18964.
+// WatchPaused is a free log subscription operation binding the contract event 0x62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258.
 //
-// Solidity: event OutBoxTransactionExecuted(address indexed to, address indexed l2Sender, uint256 indexed zero, uint256 transactionIndex)
-func (_PsVerticesLib *PsVerticesLibFilterer) WatchOutBoxTransactionExecuted(opts *bind.WatchOpts, sink chan<- *PsVerticesLibOutBoxTransactionExecuted, to []common.Address, l2Sender []common.Address, zero []*big.Int) (event.Subscription, error) {
+// Solidity: event Paused(address account)
+func (_PsVerticesLib *PsVerticesLibFilterer) WatchPaused(opts *bind.WatchOpts, sink chan<- *PsVerticesLibPaused) (event.Subscription, error) {
 
-	var toRule []interface{}
-	for _, toItem := range to {
-		toRule = append(toRule, toItem)
-	}
-	var l2SenderRule []interface{}
-	for _, l2SenderItem := range l2Sender {
-		l2SenderRule = append(l2SenderRule, l2SenderItem)
-	}
-	var zeroRule []interface{}
-	for _, zeroItem := range zero {
-		zeroRule = append(zeroRule, zeroItem)
-	}
-
-	logs, sub, err := _PsVerticesLib.contract.WatchLogs(opts, "OutBoxTransactionExecuted", toRule, l2SenderRule, zeroRule)
+	logs, sub, err := _PsVerticesLib.contract.WatchLogs(opts, "Paused")
 	if err != nil {
 		return nil, err
 	}
@@ -68529,8 +68306,8 @@ func (_PsVerticesLib *PsVerticesLibFilterer) WatchOutBoxTransactionExecuted(opts
 			select {
 			case log := <-logs:
 				// New log arrived, parse the event and forward to the user
-				event := new(PsVerticesLibOutBoxTransactionExecuted)
-				if err := _PsVerticesLib.contract.UnpackLog(event, "OutBoxTransactionExecuted", log); err != nil {
+				event := new(PsVerticesLibPaused)
+				if err := _PsVerticesLib.contract.UnpackLog(event, "Paused", log); err != nil {
 					return err
 				}
 				event.Raw = log
@@ -68551,21 +68328,21 @@ func (_PsVerticesLib *PsVerticesLibFilterer) WatchOutBoxTransactionExecuted(opts
 	}), nil
 }
 
-// ParseOutBoxTransactionExecuted is a log parse operation binding the contract event 0x20af7f3bbfe38132b8900ae295cd9c8d1914be7052d061a511f3f728dab18964.
+// ParsePaused is a log parse operation binding the contract event 0x62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258.
 //
-// Solidity: event OutBoxTransactionExecuted(address indexed to, address indexed l2Sender, uint256 indexed zero, uint256 transactionIndex)
-func (_PsVerticesLib *PsVerticesLibFilterer) ParseOutBoxTransactionExecuted(log types.Log) (*PsVerticesLibOutBoxTransactionExecuted, error) {
-	event := new(PsVerticesLibOutBoxTransactionExecuted)
-	if err := _PsVerticesLib.contract.UnpackLog(event, "OutBoxTransactionExecuted", log); err != nil {
+// Solidity: event Paused(address account)
+func (_PsVerticesLib *PsVerticesLibFilterer) ParsePaused(log types.Log) (*PsVerticesLibPaused, error) {
+	event := new(PsVerticesLibPaused)
+	if err := _PsVerticesLib.contract.UnpackLog(event, "Paused", log); err != nil {
 		return nil, err
 	}
 	event.Raw = log
 	return event, nil
 }
 
-// PsVerticesLibSendRootUpdatedIterator is returned from FilterSendRootUpdated and is used to iterate over the raw logs and unpacked data for SendRootUpdated events raised by the PsVerticesLib contract.
-type PsVerticesLibSendRootUpdatedIterator struct {
-	Event *PsVerticesLibSendRootUpdated // Event containing the contract specifics and raw log
+// PsVerticesLibUnpausedIterator is returned from FilterUnpaused and is used to iterate over the raw logs and unpacked data for Unpaused events raised by the PsVerticesLib contract.
+type PsVerticesLibUnpausedIterator struct {
+	Event *PsVerticesLibUnpaused // Event containing the contract specifics and raw log
 
 	contract *bind.BoundContract // Generic contract to use for unpacking event data
 	event    string              // Event name to use for unpacking event data
@@ -68579,7 +68356,7 @@ type PsVerticesLibSendRootUpdatedIterator struct {
 // Next advances the iterator to the subsequent event, returning whether there
 // are any more events found. In case of a retrieval or parsing error, false is
 // returned and Error() can be queried for the exact failure.
-func (it *PsVerticesLibSendRootUpdatedIterator) Next() bool {
+func (it *PsVerticesLibUnpausedIterator) Next() bool {
 	// If the iterator failed, stop iterating
 	if it.fail != nil {
 		return false
@@ -68588,7 +68365,7 @@ func (it *PsVerticesLibSendRootUpdatedIterator) Next() bool {
 	if it.done {
 		select {
 		case log := <-it.logs:
-			it.Event = new(PsVerticesLibSendRootUpdated)
+			it.Event = new(PsVerticesLibUnpaused)
 			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
 				it.fail = err
 				return false
@@ -68603,7 +68380,7 @@ func (it *PsVerticesLibSendRootUpdatedIterator) Next() bool {
 	// Iterator still in progress, wait for either a data or an error event
 	select {
 	case log := <-it.logs:
-		it.Event = new(PsVerticesLibSendRootUpdated)
+		it.Event = new(PsVerticesLibUnpaused)
 		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
 			it.fail = err
 			return false
@@ -68619,60 +68396,41 @@ func (it *PsVerticesLibSendRootUpdatedIterator) Next() bool {
 }
 
 // Error returns any retrieval or parsing error occurred during filtering.
-func (it *PsVerticesLibSendRootUpdatedIterator) Error() error {
+func (it *PsVerticesLibUnpausedIterator) Error() error {
 	return it.fail
 }
 
 // Close terminates the iteration process, releasing any pending underlying
 // resources.
-func (it *PsVerticesLibSendRootUpdatedIterator) Close() error {
+func (it *PsVerticesLibUnpausedIterator) Close() error {
 	it.sub.Unsubscribe()
 	return nil
 }
 
-// PsVerticesLibSendRootUpdated represents a SendRootUpdated event raised by the PsVerticesLib contract.
-type PsVerticesLibSendRootUpdated struct {
-	OutputRoot  [32]byte
-	L2BlockHash [32]byte
-	Raw         types.Log // Blockchain specific contextual infos
+// PsVerticesLibUnpaused represents a Unpaused event raised by the PsVerticesLib contract.
+type PsVerticesLibUnpaused struct {
+	Account common.Address
+	Raw     types.Log // Blockchain specific contextual infos
 }
 
-// FilterSendRootUpdated is a free log retrieval operation binding the contract event 0xb4df3847300f076a369cd76d2314b470a1194d9e8a6bb97f1860aee88a5f6748.
+// FilterUnpaused is a free log retrieval operation binding the contract event 0x5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa.
 //
-// Solidity: event SendRootUpdated(bytes32 indexed outputRoot, bytes32 indexed l2BlockHash)
-func (_PsVerticesLib *PsVerticesLibFilterer) FilterSendRootUpdated(opts *bind.FilterOpts, outputRoot [][32]byte, l2BlockHash [][32]byte) (*PsVerticesLibSendRootUpdatedIterator, error) {
+// Solidity: event Unpaused(address account)
+func (_PsVerticesLib *PsVerticesLibFilterer) FilterUnpaused(opts *bind.FilterOpts) (*PsVerticesLibUnpausedIterator, error) {
 
-	var outputRootRule []interface{}
-	for _, outputRootItem := range outputRoot {
-		outputRootRule = append(outputRootRule, outputRootItem)
-	}
-	var l2BlockHashRule []interface{}
-	for _, l2BlockHashItem := range l2BlockHash {
-		l2BlockHashRule = append(l2BlockHashRule, l2BlockHashItem)
-	}
-
-	logs, sub, err := _PsVerticesLib.contract.FilterLogs(opts, "SendRootUpdated", outputRootRule, l2BlockHashRule)
+	logs, sub, err := _PsVerticesLib.contract.FilterLogs(opts, "Unpaused")
 	if err != nil {
 		return nil, err
 	}
-	return &PsVerticesLibSendRootUpdatedIterator{contract: _PsVerticesLib.contract, event: "SendRootUpdated", logs: logs, sub: sub}, nil
+	return &PsVerticesLibUnpausedIterator{contract: _PsVerticesLib.contract, event: "Unpaused", logs: logs, sub: sub}, nil
 }
 
-// WatchSendRootUpdated is a free log subscription operation binding the contract event 0xb4df3847300f076a369cd76d2314b470a1194d9e8a6bb97f1860aee88a5f6748.
+// WatchUnpaused is a free log subscription operation binding the contract event 0x5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa.
 //
-// Solidity: event SendRootUpdated(bytes32 indexed outputRoot, bytes32 indexed l2BlockHash)
-func (_PsVerticesLib *PsVerticesLibFilterer) WatchSendRootUpdated(opts *bind.WatchOpts, sink chan<- *PsVerticesLibSendRootUpdated, outputRoot [][32]byte, l2BlockHash [][32]byte) (event.Subscription, error) {
+// Solidity: event Unpaused(address account)
+func (_PsVerticesLib *PsVerticesLibFilterer) WatchUnpaused(opts *bind.WatchOpts, sink chan<- *PsVerticesLibUnpaused) (event.Subscription, error) {
 
-	var outputRootRule []interface{}
-	for _, outputRootItem := range outputRoot {
-		outputRootRule = append(outputRootRule, outputRootItem)
-	}
-	var l2BlockHashRule []interface{}
-	for _, l2BlockHashItem := range l2BlockHash {
-		l2BlockHashRule = append(l2BlockHashRule, l2BlockHashItem)
-	}
-
-	logs, sub, err := _PsVerticesLib.contract.WatchLogs(opts, "SendRootUpdated", outputRootRule, l2BlockHashRule)
+	logs, sub, err := _PsVerticesLib.contract.WatchLogs(opts, "Unpaused")
 	if err != nil {
 		return nil, err
 	}
@@ -68682,8 +68440,8 @@ func (_PsVerticesLib *PsVerticesLibFilterer) WatchSendRootUpdated(opts *bind.Wat
 			select {
 			case log := <-logs:
 				// New log arrived, parse the event and forward to the user
-				event := new(PsVerticesLibSendRootUpdated)
-				if err := _PsVerticesLib.contract.UnpackLog(event, "SendRootUpdated", log); err != nil {
+				event := new(PsVerticesLibUnpaused)
+				if err := _PsVerticesLib.contract.UnpackLog(event, "Unpaused", log); err != nil {
 					return err
 				}
 				event.Raw = log
@@ -68704,12 +68462,12 @@ func (_PsVerticesLib *PsVerticesLibFilterer) WatchSendRootUpdated(opts *bind.Wat
 	}), nil
 }
 
-// ParseSendRootUpdated is a log parse operation binding the contract event 0xb4df3847300f076a369cd76d2314b470a1194d9e8a6bb97f1860aee88a5f6748.
+// ParseUnpaused is a log parse operation binding the contract event 0x5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa.
 //
-// Solidity: event SendRootUpdated(bytes32 indexed outputRoot, bytes32 indexed l2BlockHash)
-func (_PsVerticesLib *PsVerticesLibFilterer) ParseSendRootUpdated(log types.Log) (*PsVerticesLibSendRootUpdated, error) {
-	event := new(PsVerticesLibSendRootUpdated)
-	if err := _PsVerticesLib.contract.UnpackLog(event, "SendRootUpdated", log); err != nil {
+// Solidity: event Unpaused(address account)
+func (_PsVerticesLib *PsVerticesLibFilterer) ParseUnpaused(log types.Log) (*PsVerticesLibUnpaused, error) {
+	event := new(PsVerticesLibUnpaused)
+	if err := _PsVerticesLib.contract.UnpackLog(event, "Unpaused", log); err != nil {
 		return nil, err
 	}
 	event.Raw = log
@@ -68718,12 +68476,34 @@ func (_PsVerticesLib *PsVerticesLibFilterer) ParseSendRootUpdated(log types.Log)
 
 // PsVerticesLibTestMetaData contains all meta data concerning the PsVerticesLibTest contract.
 var PsVerticesLibTestMetaData = &bind.MetaData{
-	ABI: "[{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"Paused\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"Unpaused\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"paused\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"}]",
+	ABI: "[]",
+	Bin: "0x60566037600b82828239805160001a607314602a57634e487b7160e01b600052600060045260246000fd5b30600052607381538281f3fe73000000000000000000000000000000000000000030146080604052600080fdfea2646970667358221220f105f91eb1054bc1ea58edf7c3ae8fa5cc58edd7e9612f496400e61a4e08fb8364736f6c63430008110033",
 }
 
 // PsVerticesLibTestABI is the input ABI used to generate the binding from.
 // Deprecated: Use PsVerticesLibTestMetaData.ABI instead.
 var PsVerticesLibTestABI = PsVerticesLibTestMetaData.ABI
+
+// PsVerticesLibTestBin is the compiled bytecode used for deploying new contracts.
+// Deprecated: Use PsVerticesLibTestMetaData.Bin instead.
+var PsVerticesLibTestBin = PsVerticesLibTestMetaData.Bin
+
+// DeployPsVerticesLibTest deploys a new Ethereum contract, binding an instance of PsVerticesLibTest to it.
+func DeployPsVerticesLibTest(auth *bind.TransactOpts, backend bind.ContractBackend) (common.Address, *types.Transaction, *PsVerticesLibTest, error) {
+	parsed, err := PsVerticesLibTestMetaData.GetAbi()
+	if err != nil {
+		return common.Address{}, nil, nil, err
+	}
+	if parsed == nil {
+		return common.Address{}, nil, nil, errors.New("GetABI returned nil")
+	}
+
+	address, tx, contract, err := bind.DeployContract(auth, *parsed, common.FromHex(PsVerticesLibTestBin), backend)
+	if err != nil {
+		return common.Address{}, nil, nil, err
+	}
+	return address, tx, &PsVerticesLibTest{PsVerticesLibTestCaller: PsVerticesLibTestCaller{contract: contract}, PsVerticesLibTestTransactor: PsVerticesLibTestTransactor{contract: contract}, PsVerticesLibTestFilterer: PsVerticesLibTestFilterer{contract: contract}}, nil
+}
 
 // PsVerticesLibTest is an auto generated Go binding around an Ethereum contract.
 type PsVerticesLibTest struct {
@@ -68865,305 +68645,6 @@ func (_PsVerticesLibTest *PsVerticesLibTestTransactorRaw) Transfer(opts *bind.Tr
 // Transact invokes the (paid) contract method with params as input values.
 func (_PsVerticesLibTest *PsVerticesLibTestTransactorRaw) Transact(opts *bind.TransactOpts, method string, params ...interface{}) (*types.Transaction, error) {
 	return _PsVerticesLibTest.Contract.contract.Transact(opts, method, params...)
-}
-
-// Paused is a free data retrieval call binding the contract method 0x5c975abb.
-//
-// Solidity: function paused() view returns(bool)
-func (_PsVerticesLibTest *PsVerticesLibTestCaller) Paused(opts *bind.CallOpts) (bool, error) {
-	var out []interface{}
-	err := _PsVerticesLibTest.contract.Call(opts, &out, "paused")
-
-	if err != nil {
-		return *new(bool), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new(bool)).(*bool)
-
-	return out0, err
-
-}
-
-// Paused is a free data retrieval call binding the contract method 0x5c975abb.
-//
-// Solidity: function paused() view returns(bool)
-func (_PsVerticesLibTest *PsVerticesLibTestSession) Paused() (bool, error) {
-	return _PsVerticesLibTest.Contract.Paused(&_PsVerticesLibTest.CallOpts)
-}
-
-// Paused is a free data retrieval call binding the contract method 0x5c975abb.
-//
-// Solidity: function paused() view returns(bool)
-func (_PsVerticesLibTest *PsVerticesLibTestCallerSession) Paused() (bool, error) {
-	return _PsVerticesLibTest.Contract.Paused(&_PsVerticesLibTest.CallOpts)
-}
-
-// PsVerticesLibTestPausedIterator is returned from FilterPaused and is used to iterate over the raw logs and unpacked data for Paused events raised by the PsVerticesLibTest contract.
-type PsVerticesLibTestPausedIterator struct {
-	Event *PsVerticesLibTestPaused // Event containing the contract specifics and raw log
-
-	contract *bind.BoundContract // Generic contract to use for unpacking event data
-	event    string              // Event name to use for unpacking event data
-
-	logs chan types.Log        // Log channel receiving the found contract events
-	sub  ethereum.Subscription // Subscription for errors, completion and termination
-	done bool                  // Whether the subscription completed delivering logs
-	fail error                 // Occurred error to stop iteration
-}
-
-// Next advances the iterator to the subsequent event, returning whether there
-// are any more events found. In case of a retrieval or parsing error, false is
-// returned and Error() can be queried for the exact failure.
-func (it *PsVerticesLibTestPausedIterator) Next() bool {
-	// If the iterator failed, stop iterating
-	if it.fail != nil {
-		return false
-	}
-	// If the iterator completed, deliver directly whatever's available
-	if it.done {
-		select {
-		case log := <-it.logs:
-			it.Event = new(PsVerticesLibTestPaused)
-			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-				it.fail = err
-				return false
-			}
-			it.Event.Raw = log
-			return true
-
-		default:
-			return false
-		}
-	}
-	// Iterator still in progress, wait for either a data or an error event
-	select {
-	case log := <-it.logs:
-		it.Event = new(PsVerticesLibTestPaused)
-		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-			it.fail = err
-			return false
-		}
-		it.Event.Raw = log
-		return true
-
-	case err := <-it.sub.Err():
-		it.done = true
-		it.fail = err
-		return it.Next()
-	}
-}
-
-// Error returns any retrieval or parsing error occurred during filtering.
-func (it *PsVerticesLibTestPausedIterator) Error() error {
-	return it.fail
-}
-
-// Close terminates the iteration process, releasing any pending underlying
-// resources.
-func (it *PsVerticesLibTestPausedIterator) Close() error {
-	it.sub.Unsubscribe()
-	return nil
-}
-
-// PsVerticesLibTestPaused represents a Paused event raised by the PsVerticesLibTest contract.
-type PsVerticesLibTestPaused struct {
-	Account common.Address
-	Raw     types.Log // Blockchain specific contextual infos
-}
-
-// FilterPaused is a free log retrieval operation binding the contract event 0x62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258.
-//
-// Solidity: event Paused(address account)
-func (_PsVerticesLibTest *PsVerticesLibTestFilterer) FilterPaused(opts *bind.FilterOpts) (*PsVerticesLibTestPausedIterator, error) {
-
-	logs, sub, err := _PsVerticesLibTest.contract.FilterLogs(opts, "Paused")
-	if err != nil {
-		return nil, err
-	}
-	return &PsVerticesLibTestPausedIterator{contract: _PsVerticesLibTest.contract, event: "Paused", logs: logs, sub: sub}, nil
-}
-
-// WatchPaused is a free log subscription operation binding the contract event 0x62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258.
-//
-// Solidity: event Paused(address account)
-func (_PsVerticesLibTest *PsVerticesLibTestFilterer) WatchPaused(opts *bind.WatchOpts, sink chan<- *PsVerticesLibTestPaused) (event.Subscription, error) {
-
-	logs, sub, err := _PsVerticesLibTest.contract.WatchLogs(opts, "Paused")
-	if err != nil {
-		return nil, err
-	}
-	return event.NewSubscription(func(quit <-chan struct{}) error {
-		defer sub.Unsubscribe()
-		for {
-			select {
-			case log := <-logs:
-				// New log arrived, parse the event and forward to the user
-				event := new(PsVerticesLibTestPaused)
-				if err := _PsVerticesLibTest.contract.UnpackLog(event, "Paused", log); err != nil {
-					return err
-				}
-				event.Raw = log
-
-				select {
-				case sink <- event:
-				case err := <-sub.Err():
-					return err
-				case <-quit:
-					return nil
-				}
-			case err := <-sub.Err():
-				return err
-			case <-quit:
-				return nil
-			}
-		}
-	}), nil
-}
-
-// ParsePaused is a log parse operation binding the contract event 0x62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258.
-//
-// Solidity: event Paused(address account)
-func (_PsVerticesLibTest *PsVerticesLibTestFilterer) ParsePaused(log types.Log) (*PsVerticesLibTestPaused, error) {
-	event := new(PsVerticesLibTestPaused)
-	if err := _PsVerticesLibTest.contract.UnpackLog(event, "Paused", log); err != nil {
-		return nil, err
-	}
-	event.Raw = log
-	return event, nil
-}
-
-// PsVerticesLibTestUnpausedIterator is returned from FilterUnpaused and is used to iterate over the raw logs and unpacked data for Unpaused events raised by the PsVerticesLibTest contract.
-type PsVerticesLibTestUnpausedIterator struct {
-	Event *PsVerticesLibTestUnpaused // Event containing the contract specifics and raw log
-
-	contract *bind.BoundContract // Generic contract to use for unpacking event data
-	event    string              // Event name to use for unpacking event data
-
-	logs chan types.Log        // Log channel receiving the found contract events
-	sub  ethereum.Subscription // Subscription for errors, completion and termination
-	done bool                  // Whether the subscription completed delivering logs
-	fail error                 // Occurred error to stop iteration
-}
-
-// Next advances the iterator to the subsequent event, returning whether there
-// are any more events found. In case of a retrieval or parsing error, false is
-// returned and Error() can be queried for the exact failure.
-func (it *PsVerticesLibTestUnpausedIterator) Next() bool {
-	// If the iterator failed, stop iterating
-	if it.fail != nil {
-		return false
-	}
-	// If the iterator completed, deliver directly whatever's available
-	if it.done {
-		select {
-		case log := <-it.logs:
-			it.Event = new(PsVerticesLibTestUnpaused)
-			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-				it.fail = err
-				return false
-			}
-			it.Event.Raw = log
-			return true
-
-		default:
-			return false
-		}
-	}
-	// Iterator still in progress, wait for either a data or an error event
-	select {
-	case log := <-it.logs:
-		it.Event = new(PsVerticesLibTestUnpaused)
-		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-			it.fail = err
-			return false
-		}
-		it.Event.Raw = log
-		return true
-
-	case err := <-it.sub.Err():
-		it.done = true
-		it.fail = err
-		return it.Next()
-	}
-}
-
-// Error returns any retrieval or parsing error occurred during filtering.
-func (it *PsVerticesLibTestUnpausedIterator) Error() error {
-	return it.fail
-}
-
-// Close terminates the iteration process, releasing any pending underlying
-// resources.
-func (it *PsVerticesLibTestUnpausedIterator) Close() error {
-	it.sub.Unsubscribe()
-	return nil
-}
-
-// PsVerticesLibTestUnpaused represents a Unpaused event raised by the PsVerticesLibTest contract.
-type PsVerticesLibTestUnpaused struct {
-	Account common.Address
-	Raw     types.Log // Blockchain specific contextual infos
-}
-
-// FilterUnpaused is a free log retrieval operation binding the contract event 0x5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa.
-//
-// Solidity: event Unpaused(address account)
-func (_PsVerticesLibTest *PsVerticesLibTestFilterer) FilterUnpaused(opts *bind.FilterOpts) (*PsVerticesLibTestUnpausedIterator, error) {
-
-	logs, sub, err := _PsVerticesLibTest.contract.FilterLogs(opts, "Unpaused")
-	if err != nil {
-		return nil, err
-	}
-	return &PsVerticesLibTestUnpausedIterator{contract: _PsVerticesLibTest.contract, event: "Unpaused", logs: logs, sub: sub}, nil
-}
-
-// WatchUnpaused is a free log subscription operation binding the contract event 0x5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa.
-//
-// Solidity: event Unpaused(address account)
-func (_PsVerticesLibTest *PsVerticesLibTestFilterer) WatchUnpaused(opts *bind.WatchOpts, sink chan<- *PsVerticesLibTestUnpaused) (event.Subscription, error) {
-
-	logs, sub, err := _PsVerticesLibTest.contract.WatchLogs(opts, "Unpaused")
-	if err != nil {
-		return nil, err
-	}
-	return event.NewSubscription(func(quit <-chan struct{}) error {
-		defer sub.Unsubscribe()
-		for {
-			select {
-			case log := <-logs:
-				// New log arrived, parse the event and forward to the user
-				event := new(PsVerticesLibTestUnpaused)
-				if err := _PsVerticesLibTest.contract.UnpackLog(event, "Unpaused", log); err != nil {
-					return err
-				}
-				event.Raw = log
-
-				select {
-				case sink <- event:
-				case err := <-sub.Err():
-					return err
-				case <-quit:
-					return nil
-				}
-			case err := <-sub.Err():
-				return err
-			case <-quit:
-				return nil
-			}
-		}
-	}), nil
-}
-
-// ParseUnpaused is a log parse operation binding the contract event 0x5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa.
-//
-// Solidity: event Unpaused(address account)
-func (_PsVerticesLibTest *PsVerticesLibTestFilterer) ParseUnpaused(log types.Log) (*PsVerticesLibTestUnpaused, error) {
-	event := new(PsVerticesLibTestUnpaused)
-	if err := _PsVerticesLibTest.contract.UnpackLog(event, "Unpaused", log); err != nil {
-		return nil, err
-	}
-	event.Raw = log
-	return event, nil
 }
 
 // RandomMetaData contains all meta data concerning the Random contract.
@@ -69911,12 +69392,34 @@ func (_Random *RandomFilterer) ParseUpgraded(log types.Log) (*RandomUpgraded, er
 
 // RollupAdminLogicMetaData contains all meta data concerning the RollupAdminLogic contract.
 var RollupAdminLogicMetaData = &bind.MetaData{
-	ABI: "[{\"stateMutability\":\"payable\",\"type\":\"fallback\"},{\"stateMutability\":\"payable\",\"type\":\"receive\"}]",
+	ABI: "[{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"inputs\":[{\"internalType\":\"contractTransparentUpgradeableProxy\",\"name\":\"proxy\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"newAdmin\",\"type\":\"address\"}],\"name\":\"changeProxyAdmin\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"contractTransparentUpgradeableProxy\",\"name\":\"proxy\",\"type\":\"address\"}],\"name\":\"getProxyAdmin\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"contractTransparentUpgradeableProxy\",\"name\":\"proxy\",\"type\":\"address\"}],\"name\":\"getProxyImplementation\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"contractTransparentUpgradeableProxy\",\"name\":\"proxy\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"implementation\",\"type\":\"address\"}],\"name\":\"upgrade\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"contractTransparentUpgradeableProxy\",\"name\":\"proxy\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"implementation\",\"type\":\"address\"},{\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"}],\"name\":\"upgradeAndCall\",\"outputs\":[],\"stateMutability\":\"payable\",\"type\":\"function\"}]",
+	Bin: "0x608060405234801561001057600080fd5b5061001a3361001f565b61006f565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b61071c8061007e6000396000f3fe60806040526004361061007b5760003560e01c80639623609d1161004e5780639623609d1461011157806399a88ec414610124578063f2fde38b14610144578063f3b7dead1461016457600080fd5b8063204e1c7a14610080578063715018a6146100bc5780637eff275e146100d35780638da5cb5b146100f3575b600080fd5b34801561008c57600080fd5b506100a061009b3660046104ed565b610184565b6040516001600160a01b03909116815260200160405180910390f35b3480156100c857600080fd5b506100d1610215565b005b3480156100df57600080fd5b506100d16100ee366004610511565b610254565b3480156100ff57600080fd5b506000546001600160a01b03166100a0565b6100d161011f366004610560565b6102de565b34801561013057600080fd5b506100d161013f366004610511565b61036f565b34801561015057600080fd5b506100d161015f3660046104ed565b6103c7565b34801561017057600080fd5b506100a061017f3660046104ed565b610462565b6000806000836001600160a01b03166040516101aa90635c60da1b60e01b815260040190565b600060405180830381855afa9150503d80600081146101e5576040519150601f19603f3d011682016040523d82523d6000602084013e6101ea565b606091505b5091509150816101f957600080fd5b8080602001905181019061020d9190610636565b949350505050565b6000546001600160a01b031633146102485760405162461bcd60e51b815260040161023f90610653565b60405180910390fd5b6102526000610488565b565b6000546001600160a01b0316331461027e5760405162461bcd60e51b815260040161023f90610653565b6040516308f2839760e41b81526001600160a01b038281166004830152831690638f283970906024015b600060405180830381600087803b1580156102c257600080fd5b505af11580156102d6573d6000803e3d6000fd5b505050505050565b6000546001600160a01b031633146103085760405162461bcd60e51b815260040161023f90610653565b60405163278f794360e11b81526001600160a01b03841690634f1ef2869034906103389086908690600401610688565b6000604051808303818588803b15801561035157600080fd5b505af1158015610365573d6000803e3d6000fd5b5050505050505050565b6000546001600160a01b031633146103995760405162461bcd60e51b815260040161023f90610653565b604051631b2ce7f360e11b81526001600160a01b038281166004830152831690633659cfe6906024016102a8565b6000546001600160a01b031633146103f15760405162461bcd60e51b815260040161023f90610653565b6001600160a01b0381166104565760405162461bcd60e51b815260206004820152602660248201527f4f776e61626c653a206e6577206f776e657220697320746865207a65726f206160448201526564647265737360d01b606482015260840161023f565b61045f81610488565b50565b6000806000836001600160a01b03166040516101aa906303e1469160e61b815260040190565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b6001600160a01b038116811461045f57600080fd5b6000602082840312156104ff57600080fd5b813561050a816104d8565b9392505050565b6000806040838503121561052457600080fd5b823561052f816104d8565b9150602083013561053f816104d8565b809150509250929050565b634e487b7160e01b600052604160045260246000fd5b60008060006060848603121561057557600080fd5b8335610580816104d8565b92506020840135610590816104d8565b9150604084013567ffffffffffffffff808211156105ad57600080fd5b818601915086601f8301126105c157600080fd5b8135818111156105d3576105d361054a565b604051601f8201601f19908116603f011681019083821181831017156105fb576105fb61054a565b8160405282815289602084870101111561061457600080fd5b8260208601602083013760006020848301015280955050505050509250925092565b60006020828403121561064857600080fd5b815161050a816104d8565b6020808252818101527f4f776e61626c653a2063616c6c6572206973206e6f7420746865206f776e6572604082015260600190565b60018060a01b038316815260006020604081840152835180604085015260005b818110156106c4578581018301518582016060015282016106a8565b506000606082860101526060601f19601f83011685010192505050939250505056fea264697066735822122031c9f7284b1cb9d3794baac69bde229f6a9aefed5729a9b010935a33f16cff2d64736f6c63430008110033",
 }
 
 // RollupAdminLogicABI is the input ABI used to generate the binding from.
 // Deprecated: Use RollupAdminLogicMetaData.ABI instead.
 var RollupAdminLogicABI = RollupAdminLogicMetaData.ABI
+
+// RollupAdminLogicBin is the compiled bytecode used for deploying new contracts.
+// Deprecated: Use RollupAdminLogicMetaData.Bin instead.
+var RollupAdminLogicBin = RollupAdminLogicMetaData.Bin
+
+// DeployRollupAdminLogic deploys a new Ethereum contract, binding an instance of RollupAdminLogic to it.
+func DeployRollupAdminLogic(auth *bind.TransactOpts, backend bind.ContractBackend) (common.Address, *types.Transaction, *RollupAdminLogic, error) {
+	parsed, err := RollupAdminLogicMetaData.GetAbi()
+	if err != nil {
+		return common.Address{}, nil, nil, err
+	}
+	if parsed == nil {
+		return common.Address{}, nil, nil, errors.New("GetABI returned nil")
+	}
+
+	address, tx, contract, err := bind.DeployContract(auth, *parsed, common.FromHex(RollupAdminLogicBin), backend)
+	if err != nil {
+		return common.Address{}, nil, nil, err
+	}
+	return address, tx, &RollupAdminLogic{RollupAdminLogicCaller: RollupAdminLogicCaller{contract: contract}, RollupAdminLogicTransactor: RollupAdminLogicTransactor{contract: contract}, RollupAdminLogicFilterer: RollupAdminLogicFilterer{contract: contract}}, nil
+}
 
 // RollupAdminLogic is an auto generated Go binding around an Ethereum contract.
 type RollupAdminLogic struct {
@@ -70060,52 +69563,361 @@ func (_RollupAdminLogic *RollupAdminLogicTransactorRaw) Transact(opts *bind.Tran
 	return _RollupAdminLogic.Contract.contract.Transact(opts, method, params...)
 }
 
-// Fallback is a paid mutator transaction binding the contract fallback function.
+// GetProxyAdmin is a free data retrieval call binding the contract method 0xf3b7dead.
 //
-// Solidity: fallback() payable returns()
-func (_RollupAdminLogic *RollupAdminLogicTransactor) Fallback(opts *bind.TransactOpts, calldata []byte) (*types.Transaction, error) {
-	return _RollupAdminLogic.contract.RawTransact(opts, calldata)
+// Solidity: function getProxyAdmin(address proxy) view returns(address)
+func (_RollupAdminLogic *RollupAdminLogicCaller) GetProxyAdmin(opts *bind.CallOpts, proxy common.Address) (common.Address, error) {
+	var out []interface{}
+	err := _RollupAdminLogic.contract.Call(opts, &out, "getProxyAdmin", proxy)
+
+	if err != nil {
+		return *new(common.Address), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+
+	return out0, err
+
 }
 
-// Fallback is a paid mutator transaction binding the contract fallback function.
+// GetProxyAdmin is a free data retrieval call binding the contract method 0xf3b7dead.
 //
-// Solidity: fallback() payable returns()
-func (_RollupAdminLogic *RollupAdminLogicSession) Fallback(calldata []byte) (*types.Transaction, error) {
-	return _RollupAdminLogic.Contract.Fallback(&_RollupAdminLogic.TransactOpts, calldata)
+// Solidity: function getProxyAdmin(address proxy) view returns(address)
+func (_RollupAdminLogic *RollupAdminLogicSession) GetProxyAdmin(proxy common.Address) (common.Address, error) {
+	return _RollupAdminLogic.Contract.GetProxyAdmin(&_RollupAdminLogic.CallOpts, proxy)
 }
 
-// Fallback is a paid mutator transaction binding the contract fallback function.
+// GetProxyAdmin is a free data retrieval call binding the contract method 0xf3b7dead.
 //
-// Solidity: fallback() payable returns()
-func (_RollupAdminLogic *RollupAdminLogicTransactorSession) Fallback(calldata []byte) (*types.Transaction, error) {
-	return _RollupAdminLogic.Contract.Fallback(&_RollupAdminLogic.TransactOpts, calldata)
+// Solidity: function getProxyAdmin(address proxy) view returns(address)
+func (_RollupAdminLogic *RollupAdminLogicCallerSession) GetProxyAdmin(proxy common.Address) (common.Address, error) {
+	return _RollupAdminLogic.Contract.GetProxyAdmin(&_RollupAdminLogic.CallOpts, proxy)
 }
 
-// Receive is a paid mutator transaction binding the contract receive function.
+// GetProxyImplementation is a free data retrieval call binding the contract method 0x204e1c7a.
 //
-// Solidity: receive() payable returns()
-func (_RollupAdminLogic *RollupAdminLogicTransactor) Receive(opts *bind.TransactOpts) (*types.Transaction, error) {
-	return _RollupAdminLogic.contract.RawTransact(opts, nil) // calldata is disallowed for receive function
+// Solidity: function getProxyImplementation(address proxy) view returns(address)
+func (_RollupAdminLogic *RollupAdminLogicCaller) GetProxyImplementation(opts *bind.CallOpts, proxy common.Address) (common.Address, error) {
+	var out []interface{}
+	err := _RollupAdminLogic.contract.Call(opts, &out, "getProxyImplementation", proxy)
+
+	if err != nil {
+		return *new(common.Address), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+
+	return out0, err
+
 }
 
-// Receive is a paid mutator transaction binding the contract receive function.
+// GetProxyImplementation is a free data retrieval call binding the contract method 0x204e1c7a.
 //
-// Solidity: receive() payable returns()
-func (_RollupAdminLogic *RollupAdminLogicSession) Receive() (*types.Transaction, error) {
-	return _RollupAdminLogic.Contract.Receive(&_RollupAdminLogic.TransactOpts)
+// Solidity: function getProxyImplementation(address proxy) view returns(address)
+func (_RollupAdminLogic *RollupAdminLogicSession) GetProxyImplementation(proxy common.Address) (common.Address, error) {
+	return _RollupAdminLogic.Contract.GetProxyImplementation(&_RollupAdminLogic.CallOpts, proxy)
 }
 
-// Receive is a paid mutator transaction binding the contract receive function.
+// GetProxyImplementation is a free data retrieval call binding the contract method 0x204e1c7a.
 //
-// Solidity: receive() payable returns()
-func (_RollupAdminLogic *RollupAdminLogicTransactorSession) Receive() (*types.Transaction, error) {
-	return _RollupAdminLogic.Contract.Receive(&_RollupAdminLogic.TransactOpts)
+// Solidity: function getProxyImplementation(address proxy) view returns(address)
+func (_RollupAdminLogic *RollupAdminLogicCallerSession) GetProxyImplementation(proxy common.Address) (common.Address, error) {
+	return _RollupAdminLogic.Contract.GetProxyImplementation(&_RollupAdminLogic.CallOpts, proxy)
+}
+
+// Owner is a free data retrieval call binding the contract method 0x8da5cb5b.
+//
+// Solidity: function owner() view returns(address)
+func (_RollupAdminLogic *RollupAdminLogicCaller) Owner(opts *bind.CallOpts) (common.Address, error) {
+	var out []interface{}
+	err := _RollupAdminLogic.contract.Call(opts, &out, "owner")
+
+	if err != nil {
+		return *new(common.Address), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+
+	return out0, err
+
+}
+
+// Owner is a free data retrieval call binding the contract method 0x8da5cb5b.
+//
+// Solidity: function owner() view returns(address)
+func (_RollupAdminLogic *RollupAdminLogicSession) Owner() (common.Address, error) {
+	return _RollupAdminLogic.Contract.Owner(&_RollupAdminLogic.CallOpts)
+}
+
+// Owner is a free data retrieval call binding the contract method 0x8da5cb5b.
+//
+// Solidity: function owner() view returns(address)
+func (_RollupAdminLogic *RollupAdminLogicCallerSession) Owner() (common.Address, error) {
+	return _RollupAdminLogic.Contract.Owner(&_RollupAdminLogic.CallOpts)
+}
+
+// ChangeProxyAdmin is a paid mutator transaction binding the contract method 0x7eff275e.
+//
+// Solidity: function changeProxyAdmin(address proxy, address newAdmin) returns()
+func (_RollupAdminLogic *RollupAdminLogicTransactor) ChangeProxyAdmin(opts *bind.TransactOpts, proxy common.Address, newAdmin common.Address) (*types.Transaction, error) {
+	return _RollupAdminLogic.contract.Transact(opts, "changeProxyAdmin", proxy, newAdmin)
+}
+
+// ChangeProxyAdmin is a paid mutator transaction binding the contract method 0x7eff275e.
+//
+// Solidity: function changeProxyAdmin(address proxy, address newAdmin) returns()
+func (_RollupAdminLogic *RollupAdminLogicSession) ChangeProxyAdmin(proxy common.Address, newAdmin common.Address) (*types.Transaction, error) {
+	return _RollupAdminLogic.Contract.ChangeProxyAdmin(&_RollupAdminLogic.TransactOpts, proxy, newAdmin)
+}
+
+// ChangeProxyAdmin is a paid mutator transaction binding the contract method 0x7eff275e.
+//
+// Solidity: function changeProxyAdmin(address proxy, address newAdmin) returns()
+func (_RollupAdminLogic *RollupAdminLogicTransactorSession) ChangeProxyAdmin(proxy common.Address, newAdmin common.Address) (*types.Transaction, error) {
+	return _RollupAdminLogic.Contract.ChangeProxyAdmin(&_RollupAdminLogic.TransactOpts, proxy, newAdmin)
+}
+
+// RenounceOwnership is a paid mutator transaction binding the contract method 0x715018a6.
+//
+// Solidity: function renounceOwnership() returns()
+func (_RollupAdminLogic *RollupAdminLogicTransactor) RenounceOwnership(opts *bind.TransactOpts) (*types.Transaction, error) {
+	return _RollupAdminLogic.contract.Transact(opts, "renounceOwnership")
+}
+
+// RenounceOwnership is a paid mutator transaction binding the contract method 0x715018a6.
+//
+// Solidity: function renounceOwnership() returns()
+func (_RollupAdminLogic *RollupAdminLogicSession) RenounceOwnership() (*types.Transaction, error) {
+	return _RollupAdminLogic.Contract.RenounceOwnership(&_RollupAdminLogic.TransactOpts)
+}
+
+// RenounceOwnership is a paid mutator transaction binding the contract method 0x715018a6.
+//
+// Solidity: function renounceOwnership() returns()
+func (_RollupAdminLogic *RollupAdminLogicTransactorSession) RenounceOwnership() (*types.Transaction, error) {
+	return _RollupAdminLogic.Contract.RenounceOwnership(&_RollupAdminLogic.TransactOpts)
+}
+
+// TransferOwnership is a paid mutator transaction binding the contract method 0xf2fde38b.
+//
+// Solidity: function transferOwnership(address newOwner) returns()
+func (_RollupAdminLogic *RollupAdminLogicTransactor) TransferOwnership(opts *bind.TransactOpts, newOwner common.Address) (*types.Transaction, error) {
+	return _RollupAdminLogic.contract.Transact(opts, "transferOwnership", newOwner)
+}
+
+// TransferOwnership is a paid mutator transaction binding the contract method 0xf2fde38b.
+//
+// Solidity: function transferOwnership(address newOwner) returns()
+func (_RollupAdminLogic *RollupAdminLogicSession) TransferOwnership(newOwner common.Address) (*types.Transaction, error) {
+	return _RollupAdminLogic.Contract.TransferOwnership(&_RollupAdminLogic.TransactOpts, newOwner)
+}
+
+// TransferOwnership is a paid mutator transaction binding the contract method 0xf2fde38b.
+//
+// Solidity: function transferOwnership(address newOwner) returns()
+func (_RollupAdminLogic *RollupAdminLogicTransactorSession) TransferOwnership(newOwner common.Address) (*types.Transaction, error) {
+	return _RollupAdminLogic.Contract.TransferOwnership(&_RollupAdminLogic.TransactOpts, newOwner)
+}
+
+// Upgrade is a paid mutator transaction binding the contract method 0x99a88ec4.
+//
+// Solidity: function upgrade(address proxy, address implementation) returns()
+func (_RollupAdminLogic *RollupAdminLogicTransactor) Upgrade(opts *bind.TransactOpts, proxy common.Address, implementation common.Address) (*types.Transaction, error) {
+	return _RollupAdminLogic.contract.Transact(opts, "upgrade", proxy, implementation)
+}
+
+// Upgrade is a paid mutator transaction binding the contract method 0x99a88ec4.
+//
+// Solidity: function upgrade(address proxy, address implementation) returns()
+func (_RollupAdminLogic *RollupAdminLogicSession) Upgrade(proxy common.Address, implementation common.Address) (*types.Transaction, error) {
+	return _RollupAdminLogic.Contract.Upgrade(&_RollupAdminLogic.TransactOpts, proxy, implementation)
+}
+
+// Upgrade is a paid mutator transaction binding the contract method 0x99a88ec4.
+//
+// Solidity: function upgrade(address proxy, address implementation) returns()
+func (_RollupAdminLogic *RollupAdminLogicTransactorSession) Upgrade(proxy common.Address, implementation common.Address) (*types.Transaction, error) {
+	return _RollupAdminLogic.Contract.Upgrade(&_RollupAdminLogic.TransactOpts, proxy, implementation)
+}
+
+// UpgradeAndCall is a paid mutator transaction binding the contract method 0x9623609d.
+//
+// Solidity: function upgradeAndCall(address proxy, address implementation, bytes data) payable returns()
+func (_RollupAdminLogic *RollupAdminLogicTransactor) UpgradeAndCall(opts *bind.TransactOpts, proxy common.Address, implementation common.Address, data []byte) (*types.Transaction, error) {
+	return _RollupAdminLogic.contract.Transact(opts, "upgradeAndCall", proxy, implementation, data)
+}
+
+// UpgradeAndCall is a paid mutator transaction binding the contract method 0x9623609d.
+//
+// Solidity: function upgradeAndCall(address proxy, address implementation, bytes data) payable returns()
+func (_RollupAdminLogic *RollupAdminLogicSession) UpgradeAndCall(proxy common.Address, implementation common.Address, data []byte) (*types.Transaction, error) {
+	return _RollupAdminLogic.Contract.UpgradeAndCall(&_RollupAdminLogic.TransactOpts, proxy, implementation, data)
+}
+
+// UpgradeAndCall is a paid mutator transaction binding the contract method 0x9623609d.
+//
+// Solidity: function upgradeAndCall(address proxy, address implementation, bytes data) payable returns()
+func (_RollupAdminLogic *RollupAdminLogicTransactorSession) UpgradeAndCall(proxy common.Address, implementation common.Address, data []byte) (*types.Transaction, error) {
+	return _RollupAdminLogic.Contract.UpgradeAndCall(&_RollupAdminLogic.TransactOpts, proxy, implementation, data)
+}
+
+// RollupAdminLogicOwnershipTransferredIterator is returned from FilterOwnershipTransferred and is used to iterate over the raw logs and unpacked data for OwnershipTransferred events raised by the RollupAdminLogic contract.
+type RollupAdminLogicOwnershipTransferredIterator struct {
+	Event *RollupAdminLogicOwnershipTransferred // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *RollupAdminLogicOwnershipTransferredIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(RollupAdminLogicOwnershipTransferred)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(RollupAdminLogicOwnershipTransferred)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *RollupAdminLogicOwnershipTransferredIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *RollupAdminLogicOwnershipTransferredIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// RollupAdminLogicOwnershipTransferred represents a OwnershipTransferred event raised by the RollupAdminLogic contract.
+type RollupAdminLogicOwnershipTransferred struct {
+	PreviousOwner common.Address
+	NewOwner      common.Address
+	Raw           types.Log // Blockchain specific contextual infos
+}
+
+// FilterOwnershipTransferred is a free log retrieval operation binding the contract event 0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0.
+//
+// Solidity: event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)
+func (_RollupAdminLogic *RollupAdminLogicFilterer) FilterOwnershipTransferred(opts *bind.FilterOpts, previousOwner []common.Address, newOwner []common.Address) (*RollupAdminLogicOwnershipTransferredIterator, error) {
+
+	var previousOwnerRule []interface{}
+	for _, previousOwnerItem := range previousOwner {
+		previousOwnerRule = append(previousOwnerRule, previousOwnerItem)
+	}
+	var newOwnerRule []interface{}
+	for _, newOwnerItem := range newOwner {
+		newOwnerRule = append(newOwnerRule, newOwnerItem)
+	}
+
+	logs, sub, err := _RollupAdminLogic.contract.FilterLogs(opts, "OwnershipTransferred", previousOwnerRule, newOwnerRule)
+	if err != nil {
+		return nil, err
+	}
+	return &RollupAdminLogicOwnershipTransferredIterator{contract: _RollupAdminLogic.contract, event: "OwnershipTransferred", logs: logs, sub: sub}, nil
+}
+
+// WatchOwnershipTransferred is a free log subscription operation binding the contract event 0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0.
+//
+// Solidity: event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)
+func (_RollupAdminLogic *RollupAdminLogicFilterer) WatchOwnershipTransferred(opts *bind.WatchOpts, sink chan<- *RollupAdminLogicOwnershipTransferred, previousOwner []common.Address, newOwner []common.Address) (event.Subscription, error) {
+
+	var previousOwnerRule []interface{}
+	for _, previousOwnerItem := range previousOwner {
+		previousOwnerRule = append(previousOwnerRule, previousOwnerItem)
+	}
+	var newOwnerRule []interface{}
+	for _, newOwnerItem := range newOwner {
+		newOwnerRule = append(newOwnerRule, newOwnerItem)
+	}
+
+	logs, sub, err := _RollupAdminLogic.contract.WatchLogs(opts, "OwnershipTransferred", previousOwnerRule, newOwnerRule)
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(RollupAdminLogicOwnershipTransferred)
+				if err := _RollupAdminLogic.contract.UnpackLog(event, "OwnershipTransferred", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseOwnershipTransferred is a log parse operation binding the contract event 0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0.
+//
+// Solidity: event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)
+func (_RollupAdminLogic *RollupAdminLogicFilterer) ParseOwnershipTransferred(log types.Log) (*RollupAdminLogicOwnershipTransferred, error) {
+	event := new(RollupAdminLogicOwnershipTransferred)
+	if err := _RollupAdminLogic.contract.UnpackLog(event, "OwnershipTransferred", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
 }
 
 // RollupCoreMetaData contains all meta data concerning the RollupCore contract.
 var RollupCoreMetaData = &bind.MetaData{
-	ABI: "[{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"inputs\":[{\"internalType\":\"contractTransparentUpgradeableProxy\",\"name\":\"proxy\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"newAdmin\",\"type\":\"address\"}],\"name\":\"changeProxyAdmin\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"contractTransparentUpgradeableProxy\",\"name\":\"proxy\",\"type\":\"address\"}],\"name\":\"getProxyAdmin\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"contractTransparentUpgradeableProxy\",\"name\":\"proxy\",\"type\":\"address\"}],\"name\":\"getProxyImplementation\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"contractTransparentUpgradeableProxy\",\"name\":\"proxy\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"implementation\",\"type\":\"address\"}],\"name\":\"upgrade\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"contractTransparentUpgradeableProxy\",\"name\":\"proxy\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"implementation\",\"type\":\"address\"},{\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"}],\"name\":\"upgradeAndCall\",\"outputs\":[],\"stateMutability\":\"payable\",\"type\":\"function\"}]",
-	Bin: "0x608060405234801561001057600080fd5b5061001a3361001f565b61006f565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b61071c8061007e6000396000f3fe60806040526004361061007b5760003560e01c80639623609d1161004e5780639623609d1461011157806399a88ec414610124578063f2fde38b14610144578063f3b7dead1461016457600080fd5b8063204e1c7a14610080578063715018a6146100bc5780637eff275e146100d35780638da5cb5b146100f3575b600080fd5b34801561008c57600080fd5b506100a061009b3660046104ed565b610184565b6040516001600160a01b03909116815260200160405180910390f35b3480156100c857600080fd5b506100d1610215565b005b3480156100df57600080fd5b506100d16100ee366004610511565b610254565b3480156100ff57600080fd5b506000546001600160a01b03166100a0565b6100d161011f366004610560565b6102de565b34801561013057600080fd5b506100d161013f366004610511565b61036f565b34801561015057600080fd5b506100d161015f3660046104ed565b6103c7565b34801561017057600080fd5b506100a061017f3660046104ed565b610462565b6000806000836001600160a01b03166040516101aa90635c60da1b60e01b815260040190565b600060405180830381855afa9150503d80600081146101e5576040519150601f19603f3d011682016040523d82523d6000602084013e6101ea565b606091505b5091509150816101f957600080fd5b8080602001905181019061020d9190610636565b949350505050565b6000546001600160a01b031633146102485760405162461bcd60e51b815260040161023f90610653565b60405180910390fd5b6102526000610488565b565b6000546001600160a01b0316331461027e5760405162461bcd60e51b815260040161023f90610653565b6040516308f2839760e41b81526001600160a01b038281166004830152831690638f283970906024015b600060405180830381600087803b1580156102c257600080fd5b505af11580156102d6573d6000803e3d6000fd5b505050505050565b6000546001600160a01b031633146103085760405162461bcd60e51b815260040161023f90610653565b60405163278f794360e11b81526001600160a01b03841690634f1ef2869034906103389086908690600401610688565b6000604051808303818588803b15801561035157600080fd5b505af1158015610365573d6000803e3d6000fd5b5050505050505050565b6000546001600160a01b031633146103995760405162461bcd60e51b815260040161023f90610653565b604051631b2ce7f360e11b81526001600160a01b038281166004830152831690633659cfe6906024016102a8565b6000546001600160a01b031633146103f15760405162461bcd60e51b815260040161023f90610653565b6001600160a01b0381166104565760405162461bcd60e51b815260206004820152602660248201527f4f776e61626c653a206e6577206f776e657220697320746865207a65726f206160448201526564647265737360d01b606482015260840161023f565b61045f81610488565b50565b6000806000836001600160a01b03166040516101aa906303e1469160e61b815260040190565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b6001600160a01b038116811461045f57600080fd5b6000602082840312156104ff57600080fd5b813561050a816104d8565b9392505050565b6000806040838503121561052457600080fd5b823561052f816104d8565b9150602083013561053f816104d8565b809150509250929050565b634e487b7160e01b600052604160045260246000fd5b60008060006060848603121561057557600080fd5b8335610580816104d8565b92506020840135610590816104d8565b9150604084013567ffffffffffffffff808211156105ad57600080fd5b818601915086601f8301126105c157600080fd5b8135818111156105d3576105d361054a565b604051601f8201601f19908116603f011681019083821181831017156105fb576105fb61054a565b8160405282815289602084870101111561061457600080fd5b8260208601602083013760006020848301015280955050505050509250925092565b60006020828403121561064857600080fd5b815161050a816104d8565b6020808252818101527f4f776e61626c653a2063616c6c6572206973206e6f7420746865206f776e6572604082015260600190565b60018060a01b038316815260006020604081840152835180604085015260005b818110156106c4578581018301518582016060015282016106a8565b506000606082860101526060601f19601f83011685010192505050939250505056fea264697066735822122031c9f7284b1cb9d3794baac69bde229f6a9aefed5729a9b010935a33f16cff2d64736f6c63430008110033",
+	ABI: "[]",
+	Bin: "0x60566037600b82828239805160001a607314602a57634e487b7160e01b600052600060045260246000fd5b30600052607381538281f3fe73000000000000000000000000000000000000000030146080604052600080fdfea2646970667358221220bd208c86b632eba788781d00764387eb0117f4834988cb15764ea9a365cb4d7064736f6c63430008110033",
 }
 
 // RollupCoreABI is the input ABI used to generate the binding from.
@@ -70273,357 +70085,6 @@ func (_RollupCore *RollupCoreTransactorRaw) Transfer(opts *bind.TransactOpts) (*
 // Transact invokes the (paid) contract method with params as input values.
 func (_RollupCore *RollupCoreTransactorRaw) Transact(opts *bind.TransactOpts, method string, params ...interface{}) (*types.Transaction, error) {
 	return _RollupCore.Contract.contract.Transact(opts, method, params...)
-}
-
-// GetProxyAdmin is a free data retrieval call binding the contract method 0xf3b7dead.
-//
-// Solidity: function getProxyAdmin(address proxy) view returns(address)
-func (_RollupCore *RollupCoreCaller) GetProxyAdmin(opts *bind.CallOpts, proxy common.Address) (common.Address, error) {
-	var out []interface{}
-	err := _RollupCore.contract.Call(opts, &out, "getProxyAdmin", proxy)
-
-	if err != nil {
-		return *new(common.Address), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
-
-	return out0, err
-
-}
-
-// GetProxyAdmin is a free data retrieval call binding the contract method 0xf3b7dead.
-//
-// Solidity: function getProxyAdmin(address proxy) view returns(address)
-func (_RollupCore *RollupCoreSession) GetProxyAdmin(proxy common.Address) (common.Address, error) {
-	return _RollupCore.Contract.GetProxyAdmin(&_RollupCore.CallOpts, proxy)
-}
-
-// GetProxyAdmin is a free data retrieval call binding the contract method 0xf3b7dead.
-//
-// Solidity: function getProxyAdmin(address proxy) view returns(address)
-func (_RollupCore *RollupCoreCallerSession) GetProxyAdmin(proxy common.Address) (common.Address, error) {
-	return _RollupCore.Contract.GetProxyAdmin(&_RollupCore.CallOpts, proxy)
-}
-
-// GetProxyImplementation is a free data retrieval call binding the contract method 0x204e1c7a.
-//
-// Solidity: function getProxyImplementation(address proxy) view returns(address)
-func (_RollupCore *RollupCoreCaller) GetProxyImplementation(opts *bind.CallOpts, proxy common.Address) (common.Address, error) {
-	var out []interface{}
-	err := _RollupCore.contract.Call(opts, &out, "getProxyImplementation", proxy)
-
-	if err != nil {
-		return *new(common.Address), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
-
-	return out0, err
-
-}
-
-// GetProxyImplementation is a free data retrieval call binding the contract method 0x204e1c7a.
-//
-// Solidity: function getProxyImplementation(address proxy) view returns(address)
-func (_RollupCore *RollupCoreSession) GetProxyImplementation(proxy common.Address) (common.Address, error) {
-	return _RollupCore.Contract.GetProxyImplementation(&_RollupCore.CallOpts, proxy)
-}
-
-// GetProxyImplementation is a free data retrieval call binding the contract method 0x204e1c7a.
-//
-// Solidity: function getProxyImplementation(address proxy) view returns(address)
-func (_RollupCore *RollupCoreCallerSession) GetProxyImplementation(proxy common.Address) (common.Address, error) {
-	return _RollupCore.Contract.GetProxyImplementation(&_RollupCore.CallOpts, proxy)
-}
-
-// Owner is a free data retrieval call binding the contract method 0x8da5cb5b.
-//
-// Solidity: function owner() view returns(address)
-func (_RollupCore *RollupCoreCaller) Owner(opts *bind.CallOpts) (common.Address, error) {
-	var out []interface{}
-	err := _RollupCore.contract.Call(opts, &out, "owner")
-
-	if err != nil {
-		return *new(common.Address), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
-
-	return out0, err
-
-}
-
-// Owner is a free data retrieval call binding the contract method 0x8da5cb5b.
-//
-// Solidity: function owner() view returns(address)
-func (_RollupCore *RollupCoreSession) Owner() (common.Address, error) {
-	return _RollupCore.Contract.Owner(&_RollupCore.CallOpts)
-}
-
-// Owner is a free data retrieval call binding the contract method 0x8da5cb5b.
-//
-// Solidity: function owner() view returns(address)
-func (_RollupCore *RollupCoreCallerSession) Owner() (common.Address, error) {
-	return _RollupCore.Contract.Owner(&_RollupCore.CallOpts)
-}
-
-// ChangeProxyAdmin is a paid mutator transaction binding the contract method 0x7eff275e.
-//
-// Solidity: function changeProxyAdmin(address proxy, address newAdmin) returns()
-func (_RollupCore *RollupCoreTransactor) ChangeProxyAdmin(opts *bind.TransactOpts, proxy common.Address, newAdmin common.Address) (*types.Transaction, error) {
-	return _RollupCore.contract.Transact(opts, "changeProxyAdmin", proxy, newAdmin)
-}
-
-// ChangeProxyAdmin is a paid mutator transaction binding the contract method 0x7eff275e.
-//
-// Solidity: function changeProxyAdmin(address proxy, address newAdmin) returns()
-func (_RollupCore *RollupCoreSession) ChangeProxyAdmin(proxy common.Address, newAdmin common.Address) (*types.Transaction, error) {
-	return _RollupCore.Contract.ChangeProxyAdmin(&_RollupCore.TransactOpts, proxy, newAdmin)
-}
-
-// ChangeProxyAdmin is a paid mutator transaction binding the contract method 0x7eff275e.
-//
-// Solidity: function changeProxyAdmin(address proxy, address newAdmin) returns()
-func (_RollupCore *RollupCoreTransactorSession) ChangeProxyAdmin(proxy common.Address, newAdmin common.Address) (*types.Transaction, error) {
-	return _RollupCore.Contract.ChangeProxyAdmin(&_RollupCore.TransactOpts, proxy, newAdmin)
-}
-
-// RenounceOwnership is a paid mutator transaction binding the contract method 0x715018a6.
-//
-// Solidity: function renounceOwnership() returns()
-func (_RollupCore *RollupCoreTransactor) RenounceOwnership(opts *bind.TransactOpts) (*types.Transaction, error) {
-	return _RollupCore.contract.Transact(opts, "renounceOwnership")
-}
-
-// RenounceOwnership is a paid mutator transaction binding the contract method 0x715018a6.
-//
-// Solidity: function renounceOwnership() returns()
-func (_RollupCore *RollupCoreSession) RenounceOwnership() (*types.Transaction, error) {
-	return _RollupCore.Contract.RenounceOwnership(&_RollupCore.TransactOpts)
-}
-
-// RenounceOwnership is a paid mutator transaction binding the contract method 0x715018a6.
-//
-// Solidity: function renounceOwnership() returns()
-func (_RollupCore *RollupCoreTransactorSession) RenounceOwnership() (*types.Transaction, error) {
-	return _RollupCore.Contract.RenounceOwnership(&_RollupCore.TransactOpts)
-}
-
-// TransferOwnership is a paid mutator transaction binding the contract method 0xf2fde38b.
-//
-// Solidity: function transferOwnership(address newOwner) returns()
-func (_RollupCore *RollupCoreTransactor) TransferOwnership(opts *bind.TransactOpts, newOwner common.Address) (*types.Transaction, error) {
-	return _RollupCore.contract.Transact(opts, "transferOwnership", newOwner)
-}
-
-// TransferOwnership is a paid mutator transaction binding the contract method 0xf2fde38b.
-//
-// Solidity: function transferOwnership(address newOwner) returns()
-func (_RollupCore *RollupCoreSession) TransferOwnership(newOwner common.Address) (*types.Transaction, error) {
-	return _RollupCore.Contract.TransferOwnership(&_RollupCore.TransactOpts, newOwner)
-}
-
-// TransferOwnership is a paid mutator transaction binding the contract method 0xf2fde38b.
-//
-// Solidity: function transferOwnership(address newOwner) returns()
-func (_RollupCore *RollupCoreTransactorSession) TransferOwnership(newOwner common.Address) (*types.Transaction, error) {
-	return _RollupCore.Contract.TransferOwnership(&_RollupCore.TransactOpts, newOwner)
-}
-
-// Upgrade is a paid mutator transaction binding the contract method 0x99a88ec4.
-//
-// Solidity: function upgrade(address proxy, address implementation) returns()
-func (_RollupCore *RollupCoreTransactor) Upgrade(opts *bind.TransactOpts, proxy common.Address, implementation common.Address) (*types.Transaction, error) {
-	return _RollupCore.contract.Transact(opts, "upgrade", proxy, implementation)
-}
-
-// Upgrade is a paid mutator transaction binding the contract method 0x99a88ec4.
-//
-// Solidity: function upgrade(address proxy, address implementation) returns()
-func (_RollupCore *RollupCoreSession) Upgrade(proxy common.Address, implementation common.Address) (*types.Transaction, error) {
-	return _RollupCore.Contract.Upgrade(&_RollupCore.TransactOpts, proxy, implementation)
-}
-
-// Upgrade is a paid mutator transaction binding the contract method 0x99a88ec4.
-//
-// Solidity: function upgrade(address proxy, address implementation) returns()
-func (_RollupCore *RollupCoreTransactorSession) Upgrade(proxy common.Address, implementation common.Address) (*types.Transaction, error) {
-	return _RollupCore.Contract.Upgrade(&_RollupCore.TransactOpts, proxy, implementation)
-}
-
-// UpgradeAndCall is a paid mutator transaction binding the contract method 0x9623609d.
-//
-// Solidity: function upgradeAndCall(address proxy, address implementation, bytes data) payable returns()
-func (_RollupCore *RollupCoreTransactor) UpgradeAndCall(opts *bind.TransactOpts, proxy common.Address, implementation common.Address, data []byte) (*types.Transaction, error) {
-	return _RollupCore.contract.Transact(opts, "upgradeAndCall", proxy, implementation, data)
-}
-
-// UpgradeAndCall is a paid mutator transaction binding the contract method 0x9623609d.
-//
-// Solidity: function upgradeAndCall(address proxy, address implementation, bytes data) payable returns()
-func (_RollupCore *RollupCoreSession) UpgradeAndCall(proxy common.Address, implementation common.Address, data []byte) (*types.Transaction, error) {
-	return _RollupCore.Contract.UpgradeAndCall(&_RollupCore.TransactOpts, proxy, implementation, data)
-}
-
-// UpgradeAndCall is a paid mutator transaction binding the contract method 0x9623609d.
-//
-// Solidity: function upgradeAndCall(address proxy, address implementation, bytes data) payable returns()
-func (_RollupCore *RollupCoreTransactorSession) UpgradeAndCall(proxy common.Address, implementation common.Address, data []byte) (*types.Transaction, error) {
-	return _RollupCore.Contract.UpgradeAndCall(&_RollupCore.TransactOpts, proxy, implementation, data)
-}
-
-// RollupCoreOwnershipTransferredIterator is returned from FilterOwnershipTransferred and is used to iterate over the raw logs and unpacked data for OwnershipTransferred events raised by the RollupCore contract.
-type RollupCoreOwnershipTransferredIterator struct {
-	Event *RollupCoreOwnershipTransferred // Event containing the contract specifics and raw log
-
-	contract *bind.BoundContract // Generic contract to use for unpacking event data
-	event    string              // Event name to use for unpacking event data
-
-	logs chan types.Log        // Log channel receiving the found contract events
-	sub  ethereum.Subscription // Subscription for errors, completion and termination
-	done bool                  // Whether the subscription completed delivering logs
-	fail error                 // Occurred error to stop iteration
-}
-
-// Next advances the iterator to the subsequent event, returning whether there
-// are any more events found. In case of a retrieval or parsing error, false is
-// returned and Error() can be queried for the exact failure.
-func (it *RollupCoreOwnershipTransferredIterator) Next() bool {
-	// If the iterator failed, stop iterating
-	if it.fail != nil {
-		return false
-	}
-	// If the iterator completed, deliver directly whatever's available
-	if it.done {
-		select {
-		case log := <-it.logs:
-			it.Event = new(RollupCoreOwnershipTransferred)
-			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-				it.fail = err
-				return false
-			}
-			it.Event.Raw = log
-			return true
-
-		default:
-			return false
-		}
-	}
-	// Iterator still in progress, wait for either a data or an error event
-	select {
-	case log := <-it.logs:
-		it.Event = new(RollupCoreOwnershipTransferred)
-		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-			it.fail = err
-			return false
-		}
-		it.Event.Raw = log
-		return true
-
-	case err := <-it.sub.Err():
-		it.done = true
-		it.fail = err
-		return it.Next()
-	}
-}
-
-// Error returns any retrieval or parsing error occurred during filtering.
-func (it *RollupCoreOwnershipTransferredIterator) Error() error {
-	return it.fail
-}
-
-// Close terminates the iteration process, releasing any pending underlying
-// resources.
-func (it *RollupCoreOwnershipTransferredIterator) Close() error {
-	it.sub.Unsubscribe()
-	return nil
-}
-
-// RollupCoreOwnershipTransferred represents a OwnershipTransferred event raised by the RollupCore contract.
-type RollupCoreOwnershipTransferred struct {
-	PreviousOwner common.Address
-	NewOwner      common.Address
-	Raw           types.Log // Blockchain specific contextual infos
-}
-
-// FilterOwnershipTransferred is a free log retrieval operation binding the contract event 0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0.
-//
-// Solidity: event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)
-func (_RollupCore *RollupCoreFilterer) FilterOwnershipTransferred(opts *bind.FilterOpts, previousOwner []common.Address, newOwner []common.Address) (*RollupCoreOwnershipTransferredIterator, error) {
-
-	var previousOwnerRule []interface{}
-	for _, previousOwnerItem := range previousOwner {
-		previousOwnerRule = append(previousOwnerRule, previousOwnerItem)
-	}
-	var newOwnerRule []interface{}
-	for _, newOwnerItem := range newOwner {
-		newOwnerRule = append(newOwnerRule, newOwnerItem)
-	}
-
-	logs, sub, err := _RollupCore.contract.FilterLogs(opts, "OwnershipTransferred", previousOwnerRule, newOwnerRule)
-	if err != nil {
-		return nil, err
-	}
-	return &RollupCoreOwnershipTransferredIterator{contract: _RollupCore.contract, event: "OwnershipTransferred", logs: logs, sub: sub}, nil
-}
-
-// WatchOwnershipTransferred is a free log subscription operation binding the contract event 0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0.
-//
-// Solidity: event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)
-func (_RollupCore *RollupCoreFilterer) WatchOwnershipTransferred(opts *bind.WatchOpts, sink chan<- *RollupCoreOwnershipTransferred, previousOwner []common.Address, newOwner []common.Address) (event.Subscription, error) {
-
-	var previousOwnerRule []interface{}
-	for _, previousOwnerItem := range previousOwner {
-		previousOwnerRule = append(previousOwnerRule, previousOwnerItem)
-	}
-	var newOwnerRule []interface{}
-	for _, newOwnerItem := range newOwner {
-		newOwnerRule = append(newOwnerRule, newOwnerItem)
-	}
-
-	logs, sub, err := _RollupCore.contract.WatchLogs(opts, "OwnershipTransferred", previousOwnerRule, newOwnerRule)
-	if err != nil {
-		return nil, err
-	}
-	return event.NewSubscription(func(quit <-chan struct{}) error {
-		defer sub.Unsubscribe()
-		for {
-			select {
-			case log := <-logs:
-				// New log arrived, parse the event and forward to the user
-				event := new(RollupCoreOwnershipTransferred)
-				if err := _RollupCore.contract.UnpackLog(event, "OwnershipTransferred", log); err != nil {
-					return err
-				}
-				event.Raw = log
-
-				select {
-				case sink <- event:
-				case err := <-sub.Err():
-					return err
-				case <-quit:
-					return nil
-				}
-			case err := <-sub.Err():
-				return err
-			case <-quit:
-				return nil
-			}
-		}
-	}), nil
-}
-
-// ParseOwnershipTransferred is a log parse operation binding the contract event 0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0.
-//
-// Solidity: event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)
-func (_RollupCore *RollupCoreFilterer) ParseOwnershipTransferred(log types.Log) (*RollupCoreOwnershipTransferred, error) {
-	event := new(RollupCoreOwnershipTransferred)
-	if err := _RollupCore.contract.UnpackLog(event, "OwnershipTransferred", log); err != nil {
-		return nil, err
-	}
-	event.Raw = log
-	return event, nil
 }
 
 // RollupCreatorMetaData contains all meta data concerning the RollupCreator contract.
@@ -85715,34 +85176,12 @@ func (_RollupProxy *RollupProxyFilterer) ParseTemplatesUpdated(log types.Log) (*
 
 // RollupTestMetaData contains all meta data concerning the RollupTest contract.
 var RollupTestMetaData = &bind.MetaData{
-	ABI: "[]",
-	Bin: "0x60566037600b82828239805160001a607314602a57634e487b7160e01b600052600060045260246000fd5b30600052607381538281f3fe73000000000000000000000000000000000000000030146080604052600080fdfea2646970667358221220f105f91eb1054bc1ea58edf7c3ae8fa5cc58edd7e9612f496400e61a4e08fb8364736f6c63430008110033",
+	ABI: "[{\"stateMutability\":\"payable\",\"type\":\"fallback\"},{\"stateMutability\":\"payable\",\"type\":\"receive\"}]",
 }
 
 // RollupTestABI is the input ABI used to generate the binding from.
 // Deprecated: Use RollupTestMetaData.ABI instead.
 var RollupTestABI = RollupTestMetaData.ABI
-
-// RollupTestBin is the compiled bytecode used for deploying new contracts.
-// Deprecated: Use RollupTestMetaData.Bin instead.
-var RollupTestBin = RollupTestMetaData.Bin
-
-// DeployRollupTest deploys a new Ethereum contract, binding an instance of RollupTest to it.
-func DeployRollupTest(auth *bind.TransactOpts, backend bind.ContractBackend) (common.Address, *types.Transaction, *RollupTest, error) {
-	parsed, err := RollupTestMetaData.GetAbi()
-	if err != nil {
-		return common.Address{}, nil, nil, err
-	}
-	if parsed == nil {
-		return common.Address{}, nil, nil, errors.New("GetABI returned nil")
-	}
-
-	address, tx, contract, err := bind.DeployContract(auth, *parsed, common.FromHex(RollupTestBin), backend)
-	if err != nil {
-		return common.Address{}, nil, nil, err
-	}
-	return address, tx, &RollupTest{RollupTestCaller: RollupTestCaller{contract: contract}, RollupTestTransactor: RollupTestTransactor{contract: contract}, RollupTestFilterer: RollupTestFilterer{contract: contract}}, nil
-}
 
 // RollupTest is an auto generated Go binding around an Ethereum contract.
 type RollupTest struct {
@@ -85884,6 +85323,48 @@ func (_RollupTest *RollupTestTransactorRaw) Transfer(opts *bind.TransactOpts) (*
 // Transact invokes the (paid) contract method with params as input values.
 func (_RollupTest *RollupTestTransactorRaw) Transact(opts *bind.TransactOpts, method string, params ...interface{}) (*types.Transaction, error) {
 	return _RollupTest.Contract.contract.Transact(opts, method, params...)
+}
+
+// Fallback is a paid mutator transaction binding the contract fallback function.
+//
+// Solidity: fallback() payable returns()
+func (_RollupTest *RollupTestTransactor) Fallback(opts *bind.TransactOpts, calldata []byte) (*types.Transaction, error) {
+	return _RollupTest.contract.RawTransact(opts, calldata)
+}
+
+// Fallback is a paid mutator transaction binding the contract fallback function.
+//
+// Solidity: fallback() payable returns()
+func (_RollupTest *RollupTestSession) Fallback(calldata []byte) (*types.Transaction, error) {
+	return _RollupTest.Contract.Fallback(&_RollupTest.TransactOpts, calldata)
+}
+
+// Fallback is a paid mutator transaction binding the contract fallback function.
+//
+// Solidity: fallback() payable returns()
+func (_RollupTest *RollupTestTransactorSession) Fallback(calldata []byte) (*types.Transaction, error) {
+	return _RollupTest.Contract.Fallback(&_RollupTest.TransactOpts, calldata)
+}
+
+// Receive is a paid mutator transaction binding the contract receive function.
+//
+// Solidity: receive() payable returns()
+func (_RollupTest *RollupTestTransactor) Receive(opts *bind.TransactOpts) (*types.Transaction, error) {
+	return _RollupTest.contract.RawTransact(opts, nil) // calldata is disallowed for receive function
+}
+
+// Receive is a paid mutator transaction binding the contract receive function.
+//
+// Solidity: receive() payable returns()
+func (_RollupTest *RollupTestSession) Receive() (*types.Transaction, error) {
+	return _RollupTest.Contract.Receive(&_RollupTest.TransactOpts)
+}
+
+// Receive is a paid mutator transaction binding the contract receive function.
+//
+// Solidity: receive() payable returns()
+func (_RollupTest *RollupTestTransactorSession) Receive() (*types.Transaction, error) {
+	return _RollupTest.Contract.Receive(&_RollupTest.TransactOpts)
 }
 
 // RollupUserLogicMetaData contains all meta data concerning the RollupUserLogic contract.
@@ -105413,7 +104894,7 @@ func (_StorageSlot *StorageSlotTransactorRaw) Transact(opts *bind.TransactOpts, 
 // TestMetaData contains all meta data concerning the Test contract.
 var TestMetaData = &bind.MetaData{
 	ABI: "[]",
-	Bin: "0x60566037600b82828239805160001a607314602a57634e487b7160e01b600052600060045260246000fd5b30600052607381538281f3fe73000000000000000000000000000000000000000030146080604052600080fdfea2646970667358221220c361ac303016292f7419b41701082d7400130f712640310acc1dbad356c65cdd64736f6c63430008110033",
+	Bin: "0x60566037600b82828239805160001a607314602a57634e487b7160e01b600052600060045260246000fd5b30600052607381538281f3fe73000000000000000000000000000000000000000030146080604052600080fdfea2646970667358221220a3f901fe75c988d2b9e7df419c12c435707e24ece67d1aae866c7ad19d237d9664736f6c63430008110033",
 }
 
 // TestABI is the input ABI used to generate the binding from.
@@ -105736,8 +105217,8 @@ func (_TestBase *TestBaseTransactorRaw) Transact(opts *bind.TransactOpts, method
 
 // TransparentUpgradeableProxyMetaData contains all meta data concerning the TransparentUpgradeableProxy contract.
 var TransparentUpgradeableProxyMetaData = &bind.MetaData{
-	ABI: "[]",
-	Bin: "0x60566037600b82828239805160001a607314602a57634e487b7160e01b600052600060045260246000fd5b30600052607381538281f3fe73000000000000000000000000000000000000000030146080604052600080fdfea2646970667358221220a3f901fe75c988d2b9e7df419c12c435707e24ece67d1aae866c7ad19d237d9664736f6c63430008110033",
+	ABI: "[{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"who\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"bytes4\",\"name\":\"fsig\",\"type\":\"bytes4\"},{\"indexed\":false,\"internalType\":\"bytes32\",\"name\":\"keysHash\",\"type\":\"bytes32\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"slot\",\"type\":\"uint256\"}],\"name\":\"SlotFound\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"who\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"slot\",\"type\":\"uint256\"}],\"name\":\"WARNING_UninitedSlot\",\"type\":\"event\"}]",
+	Bin: "0x60566037600b82828239805160001a607314602a57634e487b7160e01b600052600060045260246000fd5b30600052607381538281f3fe73000000000000000000000000000000000000000030146080604052600080fdfea264697066735822122047673f8db11c2259959e3f159f9e9333ff785f7439caa5da206e41403628d73164736f6c63430008110033",
 }
 
 // TransparentUpgradeableProxyABI is the input ABI used to generate the binding from.
@@ -105907,36 +105388,286 @@ func (_TransparentUpgradeableProxy *TransparentUpgradeableProxyTransactorRaw) Tr
 	return _TransparentUpgradeableProxy.Contract.contract.Transact(opts, method, params...)
 }
 
+// TransparentUpgradeableProxySlotFoundIterator is returned from FilterSlotFound and is used to iterate over the raw logs and unpacked data for SlotFound events raised by the TransparentUpgradeableProxy contract.
+type TransparentUpgradeableProxySlotFoundIterator struct {
+	Event *TransparentUpgradeableProxySlotFound // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *TransparentUpgradeableProxySlotFoundIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(TransparentUpgradeableProxySlotFound)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(TransparentUpgradeableProxySlotFound)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *TransparentUpgradeableProxySlotFoundIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *TransparentUpgradeableProxySlotFoundIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// TransparentUpgradeableProxySlotFound represents a SlotFound event raised by the TransparentUpgradeableProxy contract.
+type TransparentUpgradeableProxySlotFound struct {
+	Who      common.Address
+	Fsig     [4]byte
+	KeysHash [32]byte
+	Slot     *big.Int
+	Raw      types.Log // Blockchain specific contextual infos
+}
+
+// FilterSlotFound is a free log retrieval operation binding the contract event 0x9c9555b1e3102e3cf48f427d79cb678f5d9bd1ed0ad574389461e255f95170ed.
+//
+// Solidity: event SlotFound(address who, bytes4 fsig, bytes32 keysHash, uint256 slot)
+func (_TransparentUpgradeableProxy *TransparentUpgradeableProxyFilterer) FilterSlotFound(opts *bind.FilterOpts) (*TransparentUpgradeableProxySlotFoundIterator, error) {
+
+	logs, sub, err := _TransparentUpgradeableProxy.contract.FilterLogs(opts, "SlotFound")
+	if err != nil {
+		return nil, err
+	}
+	return &TransparentUpgradeableProxySlotFoundIterator{contract: _TransparentUpgradeableProxy.contract, event: "SlotFound", logs: logs, sub: sub}, nil
+}
+
+// WatchSlotFound is a free log subscription operation binding the contract event 0x9c9555b1e3102e3cf48f427d79cb678f5d9bd1ed0ad574389461e255f95170ed.
+//
+// Solidity: event SlotFound(address who, bytes4 fsig, bytes32 keysHash, uint256 slot)
+func (_TransparentUpgradeableProxy *TransparentUpgradeableProxyFilterer) WatchSlotFound(opts *bind.WatchOpts, sink chan<- *TransparentUpgradeableProxySlotFound) (event.Subscription, error) {
+
+	logs, sub, err := _TransparentUpgradeableProxy.contract.WatchLogs(opts, "SlotFound")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(TransparentUpgradeableProxySlotFound)
+				if err := _TransparentUpgradeableProxy.contract.UnpackLog(event, "SlotFound", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseSlotFound is a log parse operation binding the contract event 0x9c9555b1e3102e3cf48f427d79cb678f5d9bd1ed0ad574389461e255f95170ed.
+//
+// Solidity: event SlotFound(address who, bytes4 fsig, bytes32 keysHash, uint256 slot)
+func (_TransparentUpgradeableProxy *TransparentUpgradeableProxyFilterer) ParseSlotFound(log types.Log) (*TransparentUpgradeableProxySlotFound, error) {
+	event := new(TransparentUpgradeableProxySlotFound)
+	if err := _TransparentUpgradeableProxy.contract.UnpackLog(event, "SlotFound", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// TransparentUpgradeableProxyWARNINGUninitedSlotIterator is returned from FilterWARNINGUninitedSlot and is used to iterate over the raw logs and unpacked data for WARNINGUninitedSlot events raised by the TransparentUpgradeableProxy contract.
+type TransparentUpgradeableProxyWARNINGUninitedSlotIterator struct {
+	Event *TransparentUpgradeableProxyWARNINGUninitedSlot // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *TransparentUpgradeableProxyWARNINGUninitedSlotIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(TransparentUpgradeableProxyWARNINGUninitedSlot)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(TransparentUpgradeableProxyWARNINGUninitedSlot)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *TransparentUpgradeableProxyWARNINGUninitedSlotIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *TransparentUpgradeableProxyWARNINGUninitedSlotIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// TransparentUpgradeableProxyWARNINGUninitedSlot represents a WARNINGUninitedSlot event raised by the TransparentUpgradeableProxy contract.
+type TransparentUpgradeableProxyWARNINGUninitedSlot struct {
+	Who  common.Address
+	Slot *big.Int
+	Raw  types.Log // Blockchain specific contextual infos
+}
+
+// FilterWARNINGUninitedSlot is a free log retrieval operation binding the contract event 0x080fc4a96620c4462e705b23f346413fe3796bb63c6f8d8591baec0e231577a5.
+//
+// Solidity: event WARNING_UninitedSlot(address who, uint256 slot)
+func (_TransparentUpgradeableProxy *TransparentUpgradeableProxyFilterer) FilterWARNINGUninitedSlot(opts *bind.FilterOpts) (*TransparentUpgradeableProxyWARNINGUninitedSlotIterator, error) {
+
+	logs, sub, err := _TransparentUpgradeableProxy.contract.FilterLogs(opts, "WARNING_UninitedSlot")
+	if err != nil {
+		return nil, err
+	}
+	return &TransparentUpgradeableProxyWARNINGUninitedSlotIterator{contract: _TransparentUpgradeableProxy.contract, event: "WARNING_UninitedSlot", logs: logs, sub: sub}, nil
+}
+
+// WatchWARNINGUninitedSlot is a free log subscription operation binding the contract event 0x080fc4a96620c4462e705b23f346413fe3796bb63c6f8d8591baec0e231577a5.
+//
+// Solidity: event WARNING_UninitedSlot(address who, uint256 slot)
+func (_TransparentUpgradeableProxy *TransparentUpgradeableProxyFilterer) WatchWARNINGUninitedSlot(opts *bind.WatchOpts, sink chan<- *TransparentUpgradeableProxyWARNINGUninitedSlot) (event.Subscription, error) {
+
+	logs, sub, err := _TransparentUpgradeableProxy.contract.WatchLogs(opts, "WARNING_UninitedSlot")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(TransparentUpgradeableProxyWARNINGUninitedSlot)
+				if err := _TransparentUpgradeableProxy.contract.UnpackLog(event, "WARNING_UninitedSlot", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseWARNINGUninitedSlot is a log parse operation binding the contract event 0x080fc4a96620c4462e705b23f346413fe3796bb63c6f8d8591baec0e231577a5.
+//
+// Solidity: event WARNING_UninitedSlot(address who, uint256 slot)
+func (_TransparentUpgradeableProxy *TransparentUpgradeableProxyFilterer) ParseWARNINGUninitedSlot(log types.Log) (*TransparentUpgradeableProxyWARNINGUninitedSlot, error) {
+	event := new(TransparentUpgradeableProxyWARNINGUninitedSlot)
+	if err := _TransparentUpgradeableProxy.contract.UnpackLog(event, "WARNING_UninitedSlot", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
 // UUPSNotUpgradeableMetaData contains all meta data concerning the UUPSNotUpgradeable contract.
 var UUPSNotUpgradeableMetaData = &bind.MetaData{
-	ABI: "[{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"who\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"bytes4\",\"name\":\"fsig\",\"type\":\"bytes4\"},{\"indexed\":false,\"internalType\":\"bytes32\",\"name\":\"keysHash\",\"type\":\"bytes32\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"slot\",\"type\":\"uint256\"}],\"name\":\"SlotFound\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"who\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"slot\",\"type\":\"uint256\"}],\"name\":\"WARNING_UninitedSlot\",\"type\":\"event\"}]",
-	Bin: "0x60566037600b82828239805160001a607314602a57634e487b7160e01b600052600060045260246000fd5b30600052607381538281f3fe73000000000000000000000000000000000000000030146080604052600080fdfea264697066735822122047673f8db11c2259959e3f159f9e9333ff785f7439caa5da206e41403628d73164736f6c63430008110033",
+	ABI: "[]",
 }
 
 // UUPSNotUpgradeableABI is the input ABI used to generate the binding from.
 // Deprecated: Use UUPSNotUpgradeableMetaData.ABI instead.
 var UUPSNotUpgradeableABI = UUPSNotUpgradeableMetaData.ABI
-
-// UUPSNotUpgradeableBin is the compiled bytecode used for deploying new contracts.
-// Deprecated: Use UUPSNotUpgradeableMetaData.Bin instead.
-var UUPSNotUpgradeableBin = UUPSNotUpgradeableMetaData.Bin
-
-// DeployUUPSNotUpgradeable deploys a new Ethereum contract, binding an instance of UUPSNotUpgradeable to it.
-func DeployUUPSNotUpgradeable(auth *bind.TransactOpts, backend bind.ContractBackend) (common.Address, *types.Transaction, *UUPSNotUpgradeable, error) {
-	parsed, err := UUPSNotUpgradeableMetaData.GetAbi()
-	if err != nil {
-		return common.Address{}, nil, nil, err
-	}
-	if parsed == nil {
-		return common.Address{}, nil, nil, errors.New("GetABI returned nil")
-	}
-
-	address, tx, contract, err := bind.DeployContract(auth, *parsed, common.FromHex(UUPSNotUpgradeableBin), backend)
-	if err != nil {
-		return common.Address{}, nil, nil, err
-	}
-	return address, tx, &UUPSNotUpgradeable{UUPSNotUpgradeableCaller: UUPSNotUpgradeableCaller{contract: contract}, UUPSNotUpgradeableTransactor: UUPSNotUpgradeableTransactor{contract: contract}, UUPSNotUpgradeableFilterer: UUPSNotUpgradeableFilterer{contract: contract}}, nil
-}
 
 // UUPSNotUpgradeable is an auto generated Go binding around an Ethereum contract.
 type UUPSNotUpgradeable struct {
@@ -106080,286 +105811,36 @@ func (_UUPSNotUpgradeable *UUPSNotUpgradeableTransactorRaw) Transact(opts *bind.
 	return _UUPSNotUpgradeable.Contract.contract.Transact(opts, method, params...)
 }
 
-// UUPSNotUpgradeableSlotFoundIterator is returned from FilterSlotFound and is used to iterate over the raw logs and unpacked data for SlotFound events raised by the UUPSNotUpgradeable contract.
-type UUPSNotUpgradeableSlotFoundIterator struct {
-	Event *UUPSNotUpgradeableSlotFound // Event containing the contract specifics and raw log
-
-	contract *bind.BoundContract // Generic contract to use for unpacking event data
-	event    string              // Event name to use for unpacking event data
-
-	logs chan types.Log        // Log channel receiving the found contract events
-	sub  ethereum.Subscription // Subscription for errors, completion and termination
-	done bool                  // Whether the subscription completed delivering logs
-	fail error                 // Occurred error to stop iteration
-}
-
-// Next advances the iterator to the subsequent event, returning whether there
-// are any more events found. In case of a retrieval or parsing error, false is
-// returned and Error() can be queried for the exact failure.
-func (it *UUPSNotUpgradeableSlotFoundIterator) Next() bool {
-	// If the iterator failed, stop iterating
-	if it.fail != nil {
-		return false
-	}
-	// If the iterator completed, deliver directly whatever's available
-	if it.done {
-		select {
-		case log := <-it.logs:
-			it.Event = new(UUPSNotUpgradeableSlotFound)
-			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-				it.fail = err
-				return false
-			}
-			it.Event.Raw = log
-			return true
-
-		default:
-			return false
-		}
-	}
-	// Iterator still in progress, wait for either a data or an error event
-	select {
-	case log := <-it.logs:
-		it.Event = new(UUPSNotUpgradeableSlotFound)
-		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-			it.fail = err
-			return false
-		}
-		it.Event.Raw = log
-		return true
-
-	case err := <-it.sub.Err():
-		it.done = true
-		it.fail = err
-		return it.Next()
-	}
-}
-
-// Error returns any retrieval or parsing error occurred during filtering.
-func (it *UUPSNotUpgradeableSlotFoundIterator) Error() error {
-	return it.fail
-}
-
-// Close terminates the iteration process, releasing any pending underlying
-// resources.
-func (it *UUPSNotUpgradeableSlotFoundIterator) Close() error {
-	it.sub.Unsubscribe()
-	return nil
-}
-
-// UUPSNotUpgradeableSlotFound represents a SlotFound event raised by the UUPSNotUpgradeable contract.
-type UUPSNotUpgradeableSlotFound struct {
-	Who      common.Address
-	Fsig     [4]byte
-	KeysHash [32]byte
-	Slot     *big.Int
-	Raw      types.Log // Blockchain specific contextual infos
-}
-
-// FilterSlotFound is a free log retrieval operation binding the contract event 0x9c9555b1e3102e3cf48f427d79cb678f5d9bd1ed0ad574389461e255f95170ed.
-//
-// Solidity: event SlotFound(address who, bytes4 fsig, bytes32 keysHash, uint256 slot)
-func (_UUPSNotUpgradeable *UUPSNotUpgradeableFilterer) FilterSlotFound(opts *bind.FilterOpts) (*UUPSNotUpgradeableSlotFoundIterator, error) {
-
-	logs, sub, err := _UUPSNotUpgradeable.contract.FilterLogs(opts, "SlotFound")
-	if err != nil {
-		return nil, err
-	}
-	return &UUPSNotUpgradeableSlotFoundIterator{contract: _UUPSNotUpgradeable.contract, event: "SlotFound", logs: logs, sub: sub}, nil
-}
-
-// WatchSlotFound is a free log subscription operation binding the contract event 0x9c9555b1e3102e3cf48f427d79cb678f5d9bd1ed0ad574389461e255f95170ed.
-//
-// Solidity: event SlotFound(address who, bytes4 fsig, bytes32 keysHash, uint256 slot)
-func (_UUPSNotUpgradeable *UUPSNotUpgradeableFilterer) WatchSlotFound(opts *bind.WatchOpts, sink chan<- *UUPSNotUpgradeableSlotFound) (event.Subscription, error) {
-
-	logs, sub, err := _UUPSNotUpgradeable.contract.WatchLogs(opts, "SlotFound")
-	if err != nil {
-		return nil, err
-	}
-	return event.NewSubscription(func(quit <-chan struct{}) error {
-		defer sub.Unsubscribe()
-		for {
-			select {
-			case log := <-logs:
-				// New log arrived, parse the event and forward to the user
-				event := new(UUPSNotUpgradeableSlotFound)
-				if err := _UUPSNotUpgradeable.contract.UnpackLog(event, "SlotFound", log); err != nil {
-					return err
-				}
-				event.Raw = log
-
-				select {
-				case sink <- event:
-				case err := <-sub.Err():
-					return err
-				case <-quit:
-					return nil
-				}
-			case err := <-sub.Err():
-				return err
-			case <-quit:
-				return nil
-			}
-		}
-	}), nil
-}
-
-// ParseSlotFound is a log parse operation binding the contract event 0x9c9555b1e3102e3cf48f427d79cb678f5d9bd1ed0ad574389461e255f95170ed.
-//
-// Solidity: event SlotFound(address who, bytes4 fsig, bytes32 keysHash, uint256 slot)
-func (_UUPSNotUpgradeable *UUPSNotUpgradeableFilterer) ParseSlotFound(log types.Log) (*UUPSNotUpgradeableSlotFound, error) {
-	event := new(UUPSNotUpgradeableSlotFound)
-	if err := _UUPSNotUpgradeable.contract.UnpackLog(event, "SlotFound", log); err != nil {
-		return nil, err
-	}
-	event.Raw = log
-	return event, nil
-}
-
-// UUPSNotUpgradeableWARNINGUninitedSlotIterator is returned from FilterWARNINGUninitedSlot and is used to iterate over the raw logs and unpacked data for WARNINGUninitedSlot events raised by the UUPSNotUpgradeable contract.
-type UUPSNotUpgradeableWARNINGUninitedSlotIterator struct {
-	Event *UUPSNotUpgradeableWARNINGUninitedSlot // Event containing the contract specifics and raw log
-
-	contract *bind.BoundContract // Generic contract to use for unpacking event data
-	event    string              // Event name to use for unpacking event data
-
-	logs chan types.Log        // Log channel receiving the found contract events
-	sub  ethereum.Subscription // Subscription for errors, completion and termination
-	done bool                  // Whether the subscription completed delivering logs
-	fail error                 // Occurred error to stop iteration
-}
-
-// Next advances the iterator to the subsequent event, returning whether there
-// are any more events found. In case of a retrieval or parsing error, false is
-// returned and Error() can be queried for the exact failure.
-func (it *UUPSNotUpgradeableWARNINGUninitedSlotIterator) Next() bool {
-	// If the iterator failed, stop iterating
-	if it.fail != nil {
-		return false
-	}
-	// If the iterator completed, deliver directly whatever's available
-	if it.done {
-		select {
-		case log := <-it.logs:
-			it.Event = new(UUPSNotUpgradeableWARNINGUninitedSlot)
-			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-				it.fail = err
-				return false
-			}
-			it.Event.Raw = log
-			return true
-
-		default:
-			return false
-		}
-	}
-	// Iterator still in progress, wait for either a data or an error event
-	select {
-	case log := <-it.logs:
-		it.Event = new(UUPSNotUpgradeableWARNINGUninitedSlot)
-		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
-			it.fail = err
-			return false
-		}
-		it.Event.Raw = log
-		return true
-
-	case err := <-it.sub.Err():
-		it.done = true
-		it.fail = err
-		return it.Next()
-	}
-}
-
-// Error returns any retrieval or parsing error occurred during filtering.
-func (it *UUPSNotUpgradeableWARNINGUninitedSlotIterator) Error() error {
-	return it.fail
-}
-
-// Close terminates the iteration process, releasing any pending underlying
-// resources.
-func (it *UUPSNotUpgradeableWARNINGUninitedSlotIterator) Close() error {
-	it.sub.Unsubscribe()
-	return nil
-}
-
-// UUPSNotUpgradeableWARNINGUninitedSlot represents a WARNINGUninitedSlot event raised by the UUPSNotUpgradeable contract.
-type UUPSNotUpgradeableWARNINGUninitedSlot struct {
-	Who  common.Address
-	Slot *big.Int
-	Raw  types.Log // Blockchain specific contextual infos
-}
-
-// FilterWARNINGUninitedSlot is a free log retrieval operation binding the contract event 0x080fc4a96620c4462e705b23f346413fe3796bb63c6f8d8591baec0e231577a5.
-//
-// Solidity: event WARNING_UninitedSlot(address who, uint256 slot)
-func (_UUPSNotUpgradeable *UUPSNotUpgradeableFilterer) FilterWARNINGUninitedSlot(opts *bind.FilterOpts) (*UUPSNotUpgradeableWARNINGUninitedSlotIterator, error) {
-
-	logs, sub, err := _UUPSNotUpgradeable.contract.FilterLogs(opts, "WARNING_UninitedSlot")
-	if err != nil {
-		return nil, err
-	}
-	return &UUPSNotUpgradeableWARNINGUninitedSlotIterator{contract: _UUPSNotUpgradeable.contract, event: "WARNING_UninitedSlot", logs: logs, sub: sub}, nil
-}
-
-// WatchWARNINGUninitedSlot is a free log subscription operation binding the contract event 0x080fc4a96620c4462e705b23f346413fe3796bb63c6f8d8591baec0e231577a5.
-//
-// Solidity: event WARNING_UninitedSlot(address who, uint256 slot)
-func (_UUPSNotUpgradeable *UUPSNotUpgradeableFilterer) WatchWARNINGUninitedSlot(opts *bind.WatchOpts, sink chan<- *UUPSNotUpgradeableWARNINGUninitedSlot) (event.Subscription, error) {
-
-	logs, sub, err := _UUPSNotUpgradeable.contract.WatchLogs(opts, "WARNING_UninitedSlot")
-	if err != nil {
-		return nil, err
-	}
-	return event.NewSubscription(func(quit <-chan struct{}) error {
-		defer sub.Unsubscribe()
-		for {
-			select {
-			case log := <-logs:
-				// New log arrived, parse the event and forward to the user
-				event := new(UUPSNotUpgradeableWARNINGUninitedSlot)
-				if err := _UUPSNotUpgradeable.contract.UnpackLog(event, "WARNING_UninitedSlot", log); err != nil {
-					return err
-				}
-				event.Raw = log
-
-				select {
-				case sink <- event:
-				case err := <-sub.Err():
-					return err
-				case <-quit:
-					return nil
-				}
-			case err := <-sub.Err():
-				return err
-			case <-quit:
-				return nil
-			}
-		}
-	}), nil
-}
-
-// ParseWARNINGUninitedSlot is a log parse operation binding the contract event 0x080fc4a96620c4462e705b23f346413fe3796bb63c6f8d8591baec0e231577a5.
-//
-// Solidity: event WARNING_UninitedSlot(address who, uint256 slot)
-func (_UUPSNotUpgradeable *UUPSNotUpgradeableFilterer) ParseWARNINGUninitedSlot(log types.Log) (*UUPSNotUpgradeableWARNINGUninitedSlot, error) {
-	event := new(UUPSNotUpgradeableWARNINGUninitedSlot)
-	if err := _UUPSNotUpgradeable.contract.UnpackLog(event, "WARNING_UninitedSlot", log); err != nil {
-		return nil, err
-	}
-	event.Raw = log
-	return event, nil
-}
-
 // UUPSUpgradeableMetaData contains all meta data concerning the UUPSUpgradeable contract.
 var UUPSUpgradeableMetaData = &bind.MetaData{
 	ABI: "[]",
+	Bin: "0x60566037600b82828239805160001a607314602a57634e487b7160e01b600052600060045260246000fd5b30600052607381538281f3fe73000000000000000000000000000000000000000030146080604052600080fdfea2646970667358221220083db2afc7d3eb7fedaea46bf7aaecf748fe1943cff99c98ef6ce159024a6c1764736f6c63430008110033",
 }
 
 // UUPSUpgradeableABI is the input ABI used to generate the binding from.
 // Deprecated: Use UUPSUpgradeableMetaData.ABI instead.
 var UUPSUpgradeableABI = UUPSUpgradeableMetaData.ABI
+
+// UUPSUpgradeableBin is the compiled bytecode used for deploying new contracts.
+// Deprecated: Use UUPSUpgradeableMetaData.Bin instead.
+var UUPSUpgradeableBin = UUPSUpgradeableMetaData.Bin
+
+// DeployUUPSUpgradeable deploys a new Ethereum contract, binding an instance of UUPSUpgradeable to it.
+func DeployUUPSUpgradeable(auth *bind.TransactOpts, backend bind.ContractBackend) (common.Address, *types.Transaction, *UUPSUpgradeable, error) {
+	parsed, err := UUPSUpgradeableMetaData.GetAbi()
+	if err != nil {
+		return common.Address{}, nil, nil, err
+	}
+	if parsed == nil {
+		return common.Address{}, nil, nil, errors.New("GetABI returned nil")
+	}
+
+	address, tx, contract, err := bind.DeployContract(auth, *parsed, common.FromHex(UUPSUpgradeableBin), backend)
+	if err != nil {
+		return common.Address{}, nil, nil, err
+	}
+	return address, tx, &UUPSUpgradeable{UUPSUpgradeableCaller: UUPSUpgradeableCaller{contract: contract}, UUPSUpgradeableTransactor: UUPSUpgradeableTransactor{contract: contract}, UUPSUpgradeableFilterer: UUPSUpgradeableFilterer{contract: contract}}, nil
+}
 
 // UUPSUpgradeable is an auto generated Go binding around an Ethereum contract.
 type UUPSUpgradeable struct {
@@ -106505,34 +105986,12 @@ func (_UUPSUpgradeable *UUPSUpgradeableTransactorRaw) Transact(opts *bind.Transa
 
 // UpgradeableBeaconMetaData contains all meta data concerning the UpgradeableBeacon contract.
 var UpgradeableBeaconMetaData = &bind.MetaData{
-	ABI: "[]",
-	Bin: "0x60566037600b82828239805160001a607314602a57634e487b7160e01b600052600060045260246000fd5b30600052607381538281f3fe73000000000000000000000000000000000000000030146080604052600080fdfea2646970667358221220083db2afc7d3eb7fedaea46bf7aaecf748fe1943cff99c98ef6ce159024a6c1764736f6c63430008110033",
+	ABI: "[{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"name\":\"log\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"log_address\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256[]\",\"name\":\"val\",\"type\":\"uint256[]\"}],\"name\":\"log_array\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"int256[]\",\"name\":\"val\",\"type\":\"int256[]\"}],\"name\":\"log_array\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address[]\",\"name\":\"val\",\"type\":\"address[]\"}],\"name\":\"log_array\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"bytes\",\"name\":\"\",\"type\":\"bytes\"}],\"name\":\"log_bytes\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"name\":\"log_bytes32\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"int256\",\"name\":\"\",\"type\":\"int256\"}],\"name\":\"log_int\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"string\",\"name\":\"key\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"val\",\"type\":\"address\"}],\"name\":\"log_named_address\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"string\",\"name\":\"key\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"uint256[]\",\"name\":\"val\",\"type\":\"uint256[]\"}],\"name\":\"log_named_array\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"string\",\"name\":\"key\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"int256[]\",\"name\":\"val\",\"type\":\"int256[]\"}],\"name\":\"log_named_array\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"string\",\"name\":\"key\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"address[]\",\"name\":\"val\",\"type\":\"address[]\"}],\"name\":\"log_named_array\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"string\",\"name\":\"key\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"bytes\",\"name\":\"val\",\"type\":\"bytes\"}],\"name\":\"log_named_bytes\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"string\",\"name\":\"key\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"bytes32\",\"name\":\"val\",\"type\":\"bytes32\"}],\"name\":\"log_named_bytes32\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"string\",\"name\":\"key\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"int256\",\"name\":\"val\",\"type\":\"int256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"decimals\",\"type\":\"uint256\"}],\"name\":\"log_named_decimal_int\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"string\",\"name\":\"key\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"val\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"decimals\",\"type\":\"uint256\"}],\"name\":\"log_named_decimal_uint\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"string\",\"name\":\"key\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"int256\",\"name\":\"val\",\"type\":\"int256\"}],\"name\":\"log_named_int\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"string\",\"name\":\"key\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"val\",\"type\":\"string\"}],\"name\":\"log_named_string\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"string\",\"name\":\"key\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"val\",\"type\":\"uint256\"}],\"name\":\"log_named_uint\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"name\":\"log_string\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"log_uint\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"bytes\",\"name\":\"\",\"type\":\"bytes\"}],\"name\":\"logs\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"IS_TEST\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"failed\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}]",
 }
 
 // UpgradeableBeaconABI is the input ABI used to generate the binding from.
 // Deprecated: Use UpgradeableBeaconMetaData.ABI instead.
 var UpgradeableBeaconABI = UpgradeableBeaconMetaData.ABI
-
-// UpgradeableBeaconBin is the compiled bytecode used for deploying new contracts.
-// Deprecated: Use UpgradeableBeaconMetaData.Bin instead.
-var UpgradeableBeaconBin = UpgradeableBeaconMetaData.Bin
-
-// DeployUpgradeableBeacon deploys a new Ethereum contract, binding an instance of UpgradeableBeacon to it.
-func DeployUpgradeableBeacon(auth *bind.TransactOpts, backend bind.ContractBackend) (common.Address, *types.Transaction, *UpgradeableBeacon, error) {
-	parsed, err := UpgradeableBeaconMetaData.GetAbi()
-	if err != nil {
-		return common.Address{}, nil, nil, err
-	}
-	if parsed == nil {
-		return common.Address{}, nil, nil, errors.New("GetABI returned nil")
-	}
-
-	address, tx, contract, err := bind.DeployContract(auth, *parsed, common.FromHex(UpgradeableBeaconBin), backend)
-	if err != nil {
-		return common.Address{}, nil, nil, err
-	}
-	return address, tx, &UpgradeableBeacon{UpgradeableBeaconCaller: UpgradeableBeaconCaller{contract: contract}, UpgradeableBeaconTransactor: UpgradeableBeaconTransactor{contract: contract}, UpgradeableBeaconFilterer: UpgradeableBeaconFilterer{contract: contract}}, nil
-}
 
 // UpgradeableBeacon is an auto generated Go binding around an Ethereum contract.
 type UpgradeableBeacon struct {
@@ -106674,6 +106133,3019 @@ func (_UpgradeableBeacon *UpgradeableBeaconTransactorRaw) Transfer(opts *bind.Tr
 // Transact invokes the (paid) contract method with params as input values.
 func (_UpgradeableBeacon *UpgradeableBeaconTransactorRaw) Transact(opts *bind.TransactOpts, method string, params ...interface{}) (*types.Transaction, error) {
 	return _UpgradeableBeacon.Contract.contract.Transact(opts, method, params...)
+}
+
+// ISTEST is a free data retrieval call binding the contract method 0xfa7626d4.
+//
+// Solidity: function IS_TEST() view returns(bool)
+func (_UpgradeableBeacon *UpgradeableBeaconCaller) ISTEST(opts *bind.CallOpts) (bool, error) {
+	var out []interface{}
+	err := _UpgradeableBeacon.contract.Call(opts, &out, "IS_TEST")
+
+	if err != nil {
+		return *new(bool), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(bool)).(*bool)
+
+	return out0, err
+
+}
+
+// ISTEST is a free data retrieval call binding the contract method 0xfa7626d4.
+//
+// Solidity: function IS_TEST() view returns(bool)
+func (_UpgradeableBeacon *UpgradeableBeaconSession) ISTEST() (bool, error) {
+	return _UpgradeableBeacon.Contract.ISTEST(&_UpgradeableBeacon.CallOpts)
+}
+
+// ISTEST is a free data retrieval call binding the contract method 0xfa7626d4.
+//
+// Solidity: function IS_TEST() view returns(bool)
+func (_UpgradeableBeacon *UpgradeableBeaconCallerSession) ISTEST() (bool, error) {
+	return _UpgradeableBeacon.Contract.ISTEST(&_UpgradeableBeacon.CallOpts)
+}
+
+// Failed is a paid mutator transaction binding the contract method 0xba414fa6.
+//
+// Solidity: function failed() returns(bool)
+func (_UpgradeableBeacon *UpgradeableBeaconTransactor) Failed(opts *bind.TransactOpts) (*types.Transaction, error) {
+	return _UpgradeableBeacon.contract.Transact(opts, "failed")
+}
+
+// Failed is a paid mutator transaction binding the contract method 0xba414fa6.
+//
+// Solidity: function failed() returns(bool)
+func (_UpgradeableBeacon *UpgradeableBeaconSession) Failed() (*types.Transaction, error) {
+	return _UpgradeableBeacon.Contract.Failed(&_UpgradeableBeacon.TransactOpts)
+}
+
+// Failed is a paid mutator transaction binding the contract method 0xba414fa6.
+//
+// Solidity: function failed() returns(bool)
+func (_UpgradeableBeacon *UpgradeableBeaconTransactorSession) Failed() (*types.Transaction, error) {
+	return _UpgradeableBeacon.Contract.Failed(&_UpgradeableBeacon.TransactOpts)
+}
+
+// UpgradeableBeaconLogIterator is returned from FilterLog and is used to iterate over the raw logs and unpacked data for Log events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogIterator struct {
+	Event *UpgradeableBeaconLog // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLog)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLog)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLog represents a Log event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLog struct {
+	Arg0 string
+	Raw  types.Log // Blockchain specific contextual infos
+}
+
+// FilterLog is a free log retrieval operation binding the contract event 0x41304facd9323d75b11bcdd609cb38effffdb05710f7caf0e9b16c6d9d709f50.
+//
+// Solidity: event log(string arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLog(opts *bind.FilterOpts) (*UpgradeableBeaconLogIterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogIterator{contract: _UpgradeableBeacon.contract, event: "log", logs: logs, sub: sub}, nil
+}
+
+// WatchLog is a free log subscription operation binding the contract event 0x41304facd9323d75b11bcdd609cb38effffdb05710f7caf0e9b16c6d9d709f50.
+//
+// Solidity: event log(string arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLog(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLog) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLog)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLog is a log parse operation binding the contract event 0x41304facd9323d75b11bcdd609cb38effffdb05710f7caf0e9b16c6d9d709f50.
+//
+// Solidity: event log(string arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLog(log types.Log) (*UpgradeableBeaconLog, error) {
+	event := new(UpgradeableBeaconLog)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogAddressIterator is returned from FilterLogAddress and is used to iterate over the raw logs and unpacked data for LogAddress events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogAddressIterator struct {
+	Event *UpgradeableBeaconLogAddress // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogAddressIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogAddress)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogAddress)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogAddressIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogAddressIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogAddress represents a LogAddress event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogAddress struct {
+	Arg0 common.Address
+	Raw  types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogAddress is a free log retrieval operation binding the contract event 0x7ae74c527414ae135fd97047b12921a5ec3911b804197855d67e25c7b75ee6f3.
+//
+// Solidity: event log_address(address arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogAddress(opts *bind.FilterOpts) (*UpgradeableBeaconLogAddressIterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log_address")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogAddressIterator{contract: _UpgradeableBeacon.contract, event: "log_address", logs: logs, sub: sub}, nil
+}
+
+// WatchLogAddress is a free log subscription operation binding the contract event 0x7ae74c527414ae135fd97047b12921a5ec3911b804197855d67e25c7b75ee6f3.
+//
+// Solidity: event log_address(address arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogAddress(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogAddress) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log_address")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogAddress)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_address", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogAddress is a log parse operation binding the contract event 0x7ae74c527414ae135fd97047b12921a5ec3911b804197855d67e25c7b75ee6f3.
+//
+// Solidity: event log_address(address arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogAddress(log types.Log) (*UpgradeableBeaconLogAddress, error) {
+	event := new(UpgradeableBeaconLogAddress)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_address", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogArrayIterator is returned from FilterLogArray and is used to iterate over the raw logs and unpacked data for LogArray events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogArrayIterator struct {
+	Event *UpgradeableBeaconLogArray // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogArrayIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogArray)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogArray)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogArrayIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogArrayIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogArray represents a LogArray event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogArray struct {
+	Val []*big.Int
+	Raw types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogArray is a free log retrieval operation binding the contract event 0xfb102865d50addddf69da9b5aa1bced66c80cf869a5c8d0471a467e18ce9cab1.
+//
+// Solidity: event log_array(uint256[] val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogArray(opts *bind.FilterOpts) (*UpgradeableBeaconLogArrayIterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log_array")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogArrayIterator{contract: _UpgradeableBeacon.contract, event: "log_array", logs: logs, sub: sub}, nil
+}
+
+// WatchLogArray is a free log subscription operation binding the contract event 0xfb102865d50addddf69da9b5aa1bced66c80cf869a5c8d0471a467e18ce9cab1.
+//
+// Solidity: event log_array(uint256[] val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogArray(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogArray) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log_array")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogArray)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_array", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogArray is a log parse operation binding the contract event 0xfb102865d50addddf69da9b5aa1bced66c80cf869a5c8d0471a467e18ce9cab1.
+//
+// Solidity: event log_array(uint256[] val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogArray(log types.Log) (*UpgradeableBeaconLogArray, error) {
+	event := new(UpgradeableBeaconLogArray)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_array", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogArray0Iterator is returned from FilterLogArray0 and is used to iterate over the raw logs and unpacked data for LogArray0 events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogArray0Iterator struct {
+	Event *UpgradeableBeaconLogArray0 // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogArray0Iterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogArray0)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogArray0)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogArray0Iterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogArray0Iterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogArray0 represents a LogArray0 event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogArray0 struct {
+	Val []*big.Int
+	Raw types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogArray0 is a free log retrieval operation binding the contract event 0x890a82679b470f2bd82816ed9b161f97d8b967f37fa3647c21d5bf39749e2dd5.
+//
+// Solidity: event log_array(int256[] val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogArray0(opts *bind.FilterOpts) (*UpgradeableBeaconLogArray0Iterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log_array0")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogArray0Iterator{contract: _UpgradeableBeacon.contract, event: "log_array0", logs: logs, sub: sub}, nil
+}
+
+// WatchLogArray0 is a free log subscription operation binding the contract event 0x890a82679b470f2bd82816ed9b161f97d8b967f37fa3647c21d5bf39749e2dd5.
+//
+// Solidity: event log_array(int256[] val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogArray0(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogArray0) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log_array0")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogArray0)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_array0", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogArray0 is a log parse operation binding the contract event 0x890a82679b470f2bd82816ed9b161f97d8b967f37fa3647c21d5bf39749e2dd5.
+//
+// Solidity: event log_array(int256[] val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogArray0(log types.Log) (*UpgradeableBeaconLogArray0, error) {
+	event := new(UpgradeableBeaconLogArray0)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_array0", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogArray1Iterator is returned from FilterLogArray1 and is used to iterate over the raw logs and unpacked data for LogArray1 events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogArray1Iterator struct {
+	Event *UpgradeableBeaconLogArray1 // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogArray1Iterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogArray1)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogArray1)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogArray1Iterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogArray1Iterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogArray1 represents a LogArray1 event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogArray1 struct {
+	Val []common.Address
+	Raw types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogArray1 is a free log retrieval operation binding the contract event 0x40e1840f5769073d61bd01372d9b75baa9842d5629a0c99ff103be1178a8e9e2.
+//
+// Solidity: event log_array(address[] val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogArray1(opts *bind.FilterOpts) (*UpgradeableBeaconLogArray1Iterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log_array1")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogArray1Iterator{contract: _UpgradeableBeacon.contract, event: "log_array1", logs: logs, sub: sub}, nil
+}
+
+// WatchLogArray1 is a free log subscription operation binding the contract event 0x40e1840f5769073d61bd01372d9b75baa9842d5629a0c99ff103be1178a8e9e2.
+//
+// Solidity: event log_array(address[] val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogArray1(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogArray1) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log_array1")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogArray1)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_array1", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogArray1 is a log parse operation binding the contract event 0x40e1840f5769073d61bd01372d9b75baa9842d5629a0c99ff103be1178a8e9e2.
+//
+// Solidity: event log_array(address[] val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogArray1(log types.Log) (*UpgradeableBeaconLogArray1, error) {
+	event := new(UpgradeableBeaconLogArray1)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_array1", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogBytesIterator is returned from FilterLogBytes and is used to iterate over the raw logs and unpacked data for LogBytes events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogBytesIterator struct {
+	Event *UpgradeableBeaconLogBytes // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogBytesIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogBytes)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogBytes)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogBytesIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogBytesIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogBytes represents a LogBytes event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogBytes struct {
+	Arg0 []byte
+	Raw  types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogBytes is a free log retrieval operation binding the contract event 0x23b62ad0584d24a75f0bf3560391ef5659ec6db1269c56e11aa241d637f19b20.
+//
+// Solidity: event log_bytes(bytes arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogBytes(opts *bind.FilterOpts) (*UpgradeableBeaconLogBytesIterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log_bytes")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogBytesIterator{contract: _UpgradeableBeacon.contract, event: "log_bytes", logs: logs, sub: sub}, nil
+}
+
+// WatchLogBytes is a free log subscription operation binding the contract event 0x23b62ad0584d24a75f0bf3560391ef5659ec6db1269c56e11aa241d637f19b20.
+//
+// Solidity: event log_bytes(bytes arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogBytes(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogBytes) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log_bytes")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogBytes)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_bytes", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogBytes is a log parse operation binding the contract event 0x23b62ad0584d24a75f0bf3560391ef5659ec6db1269c56e11aa241d637f19b20.
+//
+// Solidity: event log_bytes(bytes arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogBytes(log types.Log) (*UpgradeableBeaconLogBytes, error) {
+	event := new(UpgradeableBeaconLogBytes)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_bytes", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogBytes32Iterator is returned from FilterLogBytes32 and is used to iterate over the raw logs and unpacked data for LogBytes32 events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogBytes32Iterator struct {
+	Event *UpgradeableBeaconLogBytes32 // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogBytes32Iterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogBytes32)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogBytes32)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogBytes32Iterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogBytes32Iterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogBytes32 represents a LogBytes32 event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogBytes32 struct {
+	Arg0 [32]byte
+	Raw  types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogBytes32 is a free log retrieval operation binding the contract event 0xe81699b85113eea1c73e10588b2b035e55893369632173afd43feb192fac64e3.
+//
+// Solidity: event log_bytes32(bytes32 arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogBytes32(opts *bind.FilterOpts) (*UpgradeableBeaconLogBytes32Iterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log_bytes32")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogBytes32Iterator{contract: _UpgradeableBeacon.contract, event: "log_bytes32", logs: logs, sub: sub}, nil
+}
+
+// WatchLogBytes32 is a free log subscription operation binding the contract event 0xe81699b85113eea1c73e10588b2b035e55893369632173afd43feb192fac64e3.
+//
+// Solidity: event log_bytes32(bytes32 arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogBytes32(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogBytes32) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log_bytes32")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogBytes32)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_bytes32", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogBytes32 is a log parse operation binding the contract event 0xe81699b85113eea1c73e10588b2b035e55893369632173afd43feb192fac64e3.
+//
+// Solidity: event log_bytes32(bytes32 arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogBytes32(log types.Log) (*UpgradeableBeaconLogBytes32, error) {
+	event := new(UpgradeableBeaconLogBytes32)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_bytes32", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogIntIterator is returned from FilterLogInt and is used to iterate over the raw logs and unpacked data for LogInt events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogIntIterator struct {
+	Event *UpgradeableBeaconLogInt // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogIntIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogInt)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogInt)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogIntIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogIntIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogInt represents a LogInt event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogInt struct {
+	Arg0 *big.Int
+	Raw  types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogInt is a free log retrieval operation binding the contract event 0x0eb5d52624c8d28ada9fc55a8c502ed5aa3fbe2fb6e91b71b5f376882b1d2fb8.
+//
+// Solidity: event log_int(int256 arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogInt(opts *bind.FilterOpts) (*UpgradeableBeaconLogIntIterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log_int")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogIntIterator{contract: _UpgradeableBeacon.contract, event: "log_int", logs: logs, sub: sub}, nil
+}
+
+// WatchLogInt is a free log subscription operation binding the contract event 0x0eb5d52624c8d28ada9fc55a8c502ed5aa3fbe2fb6e91b71b5f376882b1d2fb8.
+//
+// Solidity: event log_int(int256 arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogInt(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogInt) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log_int")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogInt)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_int", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogInt is a log parse operation binding the contract event 0x0eb5d52624c8d28ada9fc55a8c502ed5aa3fbe2fb6e91b71b5f376882b1d2fb8.
+//
+// Solidity: event log_int(int256 arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogInt(log types.Log) (*UpgradeableBeaconLogInt, error) {
+	event := new(UpgradeableBeaconLogInt)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_int", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogNamedAddressIterator is returned from FilterLogNamedAddress and is used to iterate over the raw logs and unpacked data for LogNamedAddress events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedAddressIterator struct {
+	Event *UpgradeableBeaconLogNamedAddress // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogNamedAddressIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogNamedAddress)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogNamedAddress)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogNamedAddressIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogNamedAddressIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogNamedAddress represents a LogNamedAddress event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedAddress struct {
+	Key string
+	Val common.Address
+	Raw types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogNamedAddress is a free log retrieval operation binding the contract event 0x9c4e8541ca8f0dc1c413f9108f66d82d3cecb1bddbce437a61caa3175c4cc96f.
+//
+// Solidity: event log_named_address(string key, address val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogNamedAddress(opts *bind.FilterOpts) (*UpgradeableBeaconLogNamedAddressIterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log_named_address")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogNamedAddressIterator{contract: _UpgradeableBeacon.contract, event: "log_named_address", logs: logs, sub: sub}, nil
+}
+
+// WatchLogNamedAddress is a free log subscription operation binding the contract event 0x9c4e8541ca8f0dc1c413f9108f66d82d3cecb1bddbce437a61caa3175c4cc96f.
+//
+// Solidity: event log_named_address(string key, address val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogNamedAddress(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogNamedAddress) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log_named_address")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogNamedAddress)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_address", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogNamedAddress is a log parse operation binding the contract event 0x9c4e8541ca8f0dc1c413f9108f66d82d3cecb1bddbce437a61caa3175c4cc96f.
+//
+// Solidity: event log_named_address(string key, address val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogNamedAddress(log types.Log) (*UpgradeableBeaconLogNamedAddress, error) {
+	event := new(UpgradeableBeaconLogNamedAddress)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_address", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogNamedArrayIterator is returned from FilterLogNamedArray and is used to iterate over the raw logs and unpacked data for LogNamedArray events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedArrayIterator struct {
+	Event *UpgradeableBeaconLogNamedArray // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogNamedArrayIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogNamedArray)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogNamedArray)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogNamedArrayIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogNamedArrayIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogNamedArray represents a LogNamedArray event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedArray struct {
+	Key string
+	Val []*big.Int
+	Raw types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogNamedArray is a free log retrieval operation binding the contract event 0x00aaa39c9ffb5f567a4534380c737075702e1f7f14107fc95328e3b56c0325fb.
+//
+// Solidity: event log_named_array(string key, uint256[] val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogNamedArray(opts *bind.FilterOpts) (*UpgradeableBeaconLogNamedArrayIterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log_named_array")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogNamedArrayIterator{contract: _UpgradeableBeacon.contract, event: "log_named_array", logs: logs, sub: sub}, nil
+}
+
+// WatchLogNamedArray is a free log subscription operation binding the contract event 0x00aaa39c9ffb5f567a4534380c737075702e1f7f14107fc95328e3b56c0325fb.
+//
+// Solidity: event log_named_array(string key, uint256[] val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogNamedArray(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogNamedArray) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log_named_array")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogNamedArray)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_array", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogNamedArray is a log parse operation binding the contract event 0x00aaa39c9ffb5f567a4534380c737075702e1f7f14107fc95328e3b56c0325fb.
+//
+// Solidity: event log_named_array(string key, uint256[] val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogNamedArray(log types.Log) (*UpgradeableBeaconLogNamedArray, error) {
+	event := new(UpgradeableBeaconLogNamedArray)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_array", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogNamedArray0Iterator is returned from FilterLogNamedArray0 and is used to iterate over the raw logs and unpacked data for LogNamedArray0 events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedArray0Iterator struct {
+	Event *UpgradeableBeaconLogNamedArray0 // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogNamedArray0Iterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogNamedArray0)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogNamedArray0)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogNamedArray0Iterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogNamedArray0Iterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogNamedArray0 represents a LogNamedArray0 event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedArray0 struct {
+	Key string
+	Val []*big.Int
+	Raw types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogNamedArray0 is a free log retrieval operation binding the contract event 0xa73eda09662f46dde729be4611385ff34fe6c44fbbc6f7e17b042b59a3445b57.
+//
+// Solidity: event log_named_array(string key, int256[] val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogNamedArray0(opts *bind.FilterOpts) (*UpgradeableBeaconLogNamedArray0Iterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log_named_array0")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogNamedArray0Iterator{contract: _UpgradeableBeacon.contract, event: "log_named_array0", logs: logs, sub: sub}, nil
+}
+
+// WatchLogNamedArray0 is a free log subscription operation binding the contract event 0xa73eda09662f46dde729be4611385ff34fe6c44fbbc6f7e17b042b59a3445b57.
+//
+// Solidity: event log_named_array(string key, int256[] val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogNamedArray0(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogNamedArray0) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log_named_array0")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogNamedArray0)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_array0", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogNamedArray0 is a log parse operation binding the contract event 0xa73eda09662f46dde729be4611385ff34fe6c44fbbc6f7e17b042b59a3445b57.
+//
+// Solidity: event log_named_array(string key, int256[] val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogNamedArray0(log types.Log) (*UpgradeableBeaconLogNamedArray0, error) {
+	event := new(UpgradeableBeaconLogNamedArray0)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_array0", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogNamedArray1Iterator is returned from FilterLogNamedArray1 and is used to iterate over the raw logs and unpacked data for LogNamedArray1 events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedArray1Iterator struct {
+	Event *UpgradeableBeaconLogNamedArray1 // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogNamedArray1Iterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogNamedArray1)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogNamedArray1)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogNamedArray1Iterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogNamedArray1Iterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogNamedArray1 represents a LogNamedArray1 event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedArray1 struct {
+	Key string
+	Val []common.Address
+	Raw types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogNamedArray1 is a free log retrieval operation binding the contract event 0x3bcfb2ae2e8d132dd1fce7cf278a9a19756a9fceabe470df3bdabb4bc577d1bd.
+//
+// Solidity: event log_named_array(string key, address[] val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogNamedArray1(opts *bind.FilterOpts) (*UpgradeableBeaconLogNamedArray1Iterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log_named_array1")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogNamedArray1Iterator{contract: _UpgradeableBeacon.contract, event: "log_named_array1", logs: logs, sub: sub}, nil
+}
+
+// WatchLogNamedArray1 is a free log subscription operation binding the contract event 0x3bcfb2ae2e8d132dd1fce7cf278a9a19756a9fceabe470df3bdabb4bc577d1bd.
+//
+// Solidity: event log_named_array(string key, address[] val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogNamedArray1(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogNamedArray1) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log_named_array1")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogNamedArray1)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_array1", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogNamedArray1 is a log parse operation binding the contract event 0x3bcfb2ae2e8d132dd1fce7cf278a9a19756a9fceabe470df3bdabb4bc577d1bd.
+//
+// Solidity: event log_named_array(string key, address[] val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogNamedArray1(log types.Log) (*UpgradeableBeaconLogNamedArray1, error) {
+	event := new(UpgradeableBeaconLogNamedArray1)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_array1", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogNamedBytesIterator is returned from FilterLogNamedBytes and is used to iterate over the raw logs and unpacked data for LogNamedBytes events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedBytesIterator struct {
+	Event *UpgradeableBeaconLogNamedBytes // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogNamedBytesIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogNamedBytes)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogNamedBytes)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogNamedBytesIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogNamedBytesIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogNamedBytes represents a LogNamedBytes event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedBytes struct {
+	Key string
+	Val []byte
+	Raw types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogNamedBytes is a free log retrieval operation binding the contract event 0xd26e16cad4548705e4c9e2d94f98ee91c289085ee425594fd5635fa2964ccf18.
+//
+// Solidity: event log_named_bytes(string key, bytes val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogNamedBytes(opts *bind.FilterOpts) (*UpgradeableBeaconLogNamedBytesIterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log_named_bytes")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogNamedBytesIterator{contract: _UpgradeableBeacon.contract, event: "log_named_bytes", logs: logs, sub: sub}, nil
+}
+
+// WatchLogNamedBytes is a free log subscription operation binding the contract event 0xd26e16cad4548705e4c9e2d94f98ee91c289085ee425594fd5635fa2964ccf18.
+//
+// Solidity: event log_named_bytes(string key, bytes val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogNamedBytes(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogNamedBytes) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log_named_bytes")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogNamedBytes)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_bytes", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogNamedBytes is a log parse operation binding the contract event 0xd26e16cad4548705e4c9e2d94f98ee91c289085ee425594fd5635fa2964ccf18.
+//
+// Solidity: event log_named_bytes(string key, bytes val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogNamedBytes(log types.Log) (*UpgradeableBeaconLogNamedBytes, error) {
+	event := new(UpgradeableBeaconLogNamedBytes)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_bytes", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogNamedBytes32Iterator is returned from FilterLogNamedBytes32 and is used to iterate over the raw logs and unpacked data for LogNamedBytes32 events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedBytes32Iterator struct {
+	Event *UpgradeableBeaconLogNamedBytes32 // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogNamedBytes32Iterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogNamedBytes32)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogNamedBytes32)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogNamedBytes32Iterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogNamedBytes32Iterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogNamedBytes32 represents a LogNamedBytes32 event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedBytes32 struct {
+	Key string
+	Val [32]byte
+	Raw types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogNamedBytes32 is a free log retrieval operation binding the contract event 0xafb795c9c61e4fe7468c386f925d7a5429ecad9c0495ddb8d38d690614d32f99.
+//
+// Solidity: event log_named_bytes32(string key, bytes32 val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogNamedBytes32(opts *bind.FilterOpts) (*UpgradeableBeaconLogNamedBytes32Iterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log_named_bytes32")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogNamedBytes32Iterator{contract: _UpgradeableBeacon.contract, event: "log_named_bytes32", logs: logs, sub: sub}, nil
+}
+
+// WatchLogNamedBytes32 is a free log subscription operation binding the contract event 0xafb795c9c61e4fe7468c386f925d7a5429ecad9c0495ddb8d38d690614d32f99.
+//
+// Solidity: event log_named_bytes32(string key, bytes32 val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogNamedBytes32(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogNamedBytes32) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log_named_bytes32")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogNamedBytes32)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_bytes32", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogNamedBytes32 is a log parse operation binding the contract event 0xafb795c9c61e4fe7468c386f925d7a5429ecad9c0495ddb8d38d690614d32f99.
+//
+// Solidity: event log_named_bytes32(string key, bytes32 val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogNamedBytes32(log types.Log) (*UpgradeableBeaconLogNamedBytes32, error) {
+	event := new(UpgradeableBeaconLogNamedBytes32)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_bytes32", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogNamedDecimalIntIterator is returned from FilterLogNamedDecimalInt and is used to iterate over the raw logs and unpacked data for LogNamedDecimalInt events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedDecimalIntIterator struct {
+	Event *UpgradeableBeaconLogNamedDecimalInt // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogNamedDecimalIntIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogNamedDecimalInt)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogNamedDecimalInt)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogNamedDecimalIntIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogNamedDecimalIntIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogNamedDecimalInt represents a LogNamedDecimalInt event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedDecimalInt struct {
+	Key      string
+	Val      *big.Int
+	Decimals *big.Int
+	Raw      types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogNamedDecimalInt is a free log retrieval operation binding the contract event 0x5da6ce9d51151ba10c09a559ef24d520b9dac5c5b8810ae8434e4d0d86411a95.
+//
+// Solidity: event log_named_decimal_int(string key, int256 val, uint256 decimals)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogNamedDecimalInt(opts *bind.FilterOpts) (*UpgradeableBeaconLogNamedDecimalIntIterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log_named_decimal_int")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogNamedDecimalIntIterator{contract: _UpgradeableBeacon.contract, event: "log_named_decimal_int", logs: logs, sub: sub}, nil
+}
+
+// WatchLogNamedDecimalInt is a free log subscription operation binding the contract event 0x5da6ce9d51151ba10c09a559ef24d520b9dac5c5b8810ae8434e4d0d86411a95.
+//
+// Solidity: event log_named_decimal_int(string key, int256 val, uint256 decimals)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogNamedDecimalInt(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogNamedDecimalInt) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log_named_decimal_int")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogNamedDecimalInt)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_decimal_int", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogNamedDecimalInt is a log parse operation binding the contract event 0x5da6ce9d51151ba10c09a559ef24d520b9dac5c5b8810ae8434e4d0d86411a95.
+//
+// Solidity: event log_named_decimal_int(string key, int256 val, uint256 decimals)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogNamedDecimalInt(log types.Log) (*UpgradeableBeaconLogNamedDecimalInt, error) {
+	event := new(UpgradeableBeaconLogNamedDecimalInt)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_decimal_int", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogNamedDecimalUintIterator is returned from FilterLogNamedDecimalUint and is used to iterate over the raw logs and unpacked data for LogNamedDecimalUint events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedDecimalUintIterator struct {
+	Event *UpgradeableBeaconLogNamedDecimalUint // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogNamedDecimalUintIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogNamedDecimalUint)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogNamedDecimalUint)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogNamedDecimalUintIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogNamedDecimalUintIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogNamedDecimalUint represents a LogNamedDecimalUint event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedDecimalUint struct {
+	Key      string
+	Val      *big.Int
+	Decimals *big.Int
+	Raw      types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogNamedDecimalUint is a free log retrieval operation binding the contract event 0xeb8ba43ced7537421946bd43e828b8b2b8428927aa8f801c13d934bf11aca57b.
+//
+// Solidity: event log_named_decimal_uint(string key, uint256 val, uint256 decimals)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogNamedDecimalUint(opts *bind.FilterOpts) (*UpgradeableBeaconLogNamedDecimalUintIterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log_named_decimal_uint")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogNamedDecimalUintIterator{contract: _UpgradeableBeacon.contract, event: "log_named_decimal_uint", logs: logs, sub: sub}, nil
+}
+
+// WatchLogNamedDecimalUint is a free log subscription operation binding the contract event 0xeb8ba43ced7537421946bd43e828b8b2b8428927aa8f801c13d934bf11aca57b.
+//
+// Solidity: event log_named_decimal_uint(string key, uint256 val, uint256 decimals)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogNamedDecimalUint(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogNamedDecimalUint) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log_named_decimal_uint")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogNamedDecimalUint)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_decimal_uint", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogNamedDecimalUint is a log parse operation binding the contract event 0xeb8ba43ced7537421946bd43e828b8b2b8428927aa8f801c13d934bf11aca57b.
+//
+// Solidity: event log_named_decimal_uint(string key, uint256 val, uint256 decimals)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogNamedDecimalUint(log types.Log) (*UpgradeableBeaconLogNamedDecimalUint, error) {
+	event := new(UpgradeableBeaconLogNamedDecimalUint)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_decimal_uint", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogNamedIntIterator is returned from FilterLogNamedInt and is used to iterate over the raw logs and unpacked data for LogNamedInt events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedIntIterator struct {
+	Event *UpgradeableBeaconLogNamedInt // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogNamedIntIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogNamedInt)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogNamedInt)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogNamedIntIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogNamedIntIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogNamedInt represents a LogNamedInt event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedInt struct {
+	Key string
+	Val *big.Int
+	Raw types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogNamedInt is a free log retrieval operation binding the contract event 0x2fe632779174374378442a8e978bccfbdcc1d6b2b0d81f7e8eb776ab2286f168.
+//
+// Solidity: event log_named_int(string key, int256 val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogNamedInt(opts *bind.FilterOpts) (*UpgradeableBeaconLogNamedIntIterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log_named_int")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogNamedIntIterator{contract: _UpgradeableBeacon.contract, event: "log_named_int", logs: logs, sub: sub}, nil
+}
+
+// WatchLogNamedInt is a free log subscription operation binding the contract event 0x2fe632779174374378442a8e978bccfbdcc1d6b2b0d81f7e8eb776ab2286f168.
+//
+// Solidity: event log_named_int(string key, int256 val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogNamedInt(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogNamedInt) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log_named_int")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogNamedInt)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_int", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogNamedInt is a log parse operation binding the contract event 0x2fe632779174374378442a8e978bccfbdcc1d6b2b0d81f7e8eb776ab2286f168.
+//
+// Solidity: event log_named_int(string key, int256 val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogNamedInt(log types.Log) (*UpgradeableBeaconLogNamedInt, error) {
+	event := new(UpgradeableBeaconLogNamedInt)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_int", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogNamedStringIterator is returned from FilterLogNamedString and is used to iterate over the raw logs and unpacked data for LogNamedString events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedStringIterator struct {
+	Event *UpgradeableBeaconLogNamedString // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogNamedStringIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogNamedString)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogNamedString)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogNamedStringIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogNamedStringIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogNamedString represents a LogNamedString event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedString struct {
+	Key string
+	Val string
+	Raw types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogNamedString is a free log retrieval operation binding the contract event 0x280f4446b28a1372417dda658d30b95b2992b12ac9c7f378535f29a97acf3583.
+//
+// Solidity: event log_named_string(string key, string val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogNamedString(opts *bind.FilterOpts) (*UpgradeableBeaconLogNamedStringIterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log_named_string")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogNamedStringIterator{contract: _UpgradeableBeacon.contract, event: "log_named_string", logs: logs, sub: sub}, nil
+}
+
+// WatchLogNamedString is a free log subscription operation binding the contract event 0x280f4446b28a1372417dda658d30b95b2992b12ac9c7f378535f29a97acf3583.
+//
+// Solidity: event log_named_string(string key, string val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogNamedString(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogNamedString) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log_named_string")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogNamedString)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_string", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogNamedString is a log parse operation binding the contract event 0x280f4446b28a1372417dda658d30b95b2992b12ac9c7f378535f29a97acf3583.
+//
+// Solidity: event log_named_string(string key, string val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogNamedString(log types.Log) (*UpgradeableBeaconLogNamedString, error) {
+	event := new(UpgradeableBeaconLogNamedString)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_string", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogNamedUintIterator is returned from FilterLogNamedUint and is used to iterate over the raw logs and unpacked data for LogNamedUint events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedUintIterator struct {
+	Event *UpgradeableBeaconLogNamedUint // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogNamedUintIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogNamedUint)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogNamedUint)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogNamedUintIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogNamedUintIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogNamedUint represents a LogNamedUint event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogNamedUint struct {
+	Key string
+	Val *big.Int
+	Raw types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogNamedUint is a free log retrieval operation binding the contract event 0xb2de2fbe801a0df6c0cbddfd448ba3c41d48a040ca35c56c8196ef0fcae721a8.
+//
+// Solidity: event log_named_uint(string key, uint256 val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogNamedUint(opts *bind.FilterOpts) (*UpgradeableBeaconLogNamedUintIterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log_named_uint")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogNamedUintIterator{contract: _UpgradeableBeacon.contract, event: "log_named_uint", logs: logs, sub: sub}, nil
+}
+
+// WatchLogNamedUint is a free log subscription operation binding the contract event 0xb2de2fbe801a0df6c0cbddfd448ba3c41d48a040ca35c56c8196ef0fcae721a8.
+//
+// Solidity: event log_named_uint(string key, uint256 val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogNamedUint(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogNamedUint) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log_named_uint")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogNamedUint)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_uint", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogNamedUint is a log parse operation binding the contract event 0xb2de2fbe801a0df6c0cbddfd448ba3c41d48a040ca35c56c8196ef0fcae721a8.
+//
+// Solidity: event log_named_uint(string key, uint256 val)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogNamedUint(log types.Log) (*UpgradeableBeaconLogNamedUint, error) {
+	event := new(UpgradeableBeaconLogNamedUint)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_named_uint", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogStringIterator is returned from FilterLogString and is used to iterate over the raw logs and unpacked data for LogString events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogStringIterator struct {
+	Event *UpgradeableBeaconLogString // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogStringIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogString)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogString)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogStringIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogStringIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogString represents a LogString event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogString struct {
+	Arg0 string
+	Raw  types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogString is a free log retrieval operation binding the contract event 0x0b2e13ff20ac7b474198655583edf70dedd2c1dc980e329c4fbb2fc0748b796b.
+//
+// Solidity: event log_string(string arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogString(opts *bind.FilterOpts) (*UpgradeableBeaconLogStringIterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log_string")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogStringIterator{contract: _UpgradeableBeacon.contract, event: "log_string", logs: logs, sub: sub}, nil
+}
+
+// WatchLogString is a free log subscription operation binding the contract event 0x0b2e13ff20ac7b474198655583edf70dedd2c1dc980e329c4fbb2fc0748b796b.
+//
+// Solidity: event log_string(string arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogString(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogString) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log_string")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogString)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_string", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogString is a log parse operation binding the contract event 0x0b2e13ff20ac7b474198655583edf70dedd2c1dc980e329c4fbb2fc0748b796b.
+//
+// Solidity: event log_string(string arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogString(log types.Log) (*UpgradeableBeaconLogString, error) {
+	event := new(UpgradeableBeaconLogString)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_string", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogUintIterator is returned from FilterLogUint and is used to iterate over the raw logs and unpacked data for LogUint events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogUintIterator struct {
+	Event *UpgradeableBeaconLogUint // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogUintIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogUint)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogUint)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogUintIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogUintIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogUint represents a LogUint event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogUint struct {
+	Arg0 *big.Int
+	Raw  types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogUint is a free log retrieval operation binding the contract event 0x2cab9790510fd8bdfbd2115288db33fec66691d476efc5427cfd4c0969301755.
+//
+// Solidity: event log_uint(uint256 arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogUint(opts *bind.FilterOpts) (*UpgradeableBeaconLogUintIterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "log_uint")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogUintIterator{contract: _UpgradeableBeacon.contract, event: "log_uint", logs: logs, sub: sub}, nil
+}
+
+// WatchLogUint is a free log subscription operation binding the contract event 0x2cab9790510fd8bdfbd2115288db33fec66691d476efc5427cfd4c0969301755.
+//
+// Solidity: event log_uint(uint256 arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogUint(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogUint) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "log_uint")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogUint)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_uint", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogUint is a log parse operation binding the contract event 0x2cab9790510fd8bdfbd2115288db33fec66691d476efc5427cfd4c0969301755.
+//
+// Solidity: event log_uint(uint256 arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogUint(log types.Log) (*UpgradeableBeaconLogUint, error) {
+	event := new(UpgradeableBeaconLogUint)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "log_uint", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// UpgradeableBeaconLogsIterator is returned from FilterLogs and is used to iterate over the raw logs and unpacked data for Logs events raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogsIterator struct {
+	Event *UpgradeableBeaconLogs // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *UpgradeableBeaconLogsIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(UpgradeableBeaconLogs)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(UpgradeableBeaconLogs)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *UpgradeableBeaconLogsIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *UpgradeableBeaconLogsIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// UpgradeableBeaconLogs represents a Logs event raised by the UpgradeableBeacon contract.
+type UpgradeableBeaconLogs struct {
+	Arg0 []byte
+	Raw  types.Log // Blockchain specific contextual infos
+}
+
+// FilterLogs is a free log retrieval operation binding the contract event 0xe7950ede0394b9f2ce4a5a1bf5a7e1852411f7e6661b4308c913c4bfd11027e4.
+//
+// Solidity: event logs(bytes arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) FilterLogs(opts *bind.FilterOpts) (*UpgradeableBeaconLogsIterator, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.FilterLogs(opts, "logs")
+	if err != nil {
+		return nil, err
+	}
+	return &UpgradeableBeaconLogsIterator{contract: _UpgradeableBeacon.contract, event: "logs", logs: logs, sub: sub}, nil
+}
+
+// WatchLogs is a free log subscription operation binding the contract event 0xe7950ede0394b9f2ce4a5a1bf5a7e1852411f7e6661b4308c913c4bfd11027e4.
+//
+// Solidity: event logs(bytes arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) WatchLogs(opts *bind.WatchOpts, sink chan<- *UpgradeableBeaconLogs) (event.Subscription, error) {
+
+	logs, sub, err := _UpgradeableBeacon.contract.WatchLogs(opts, "logs")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(UpgradeableBeaconLogs)
+				if err := _UpgradeableBeacon.contract.UnpackLog(event, "logs", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseLogs is a log parse operation binding the contract event 0xe7950ede0394b9f2ce4a5a1bf5a7e1852411f7e6661b4308c913c4bfd11027e4.
+//
+// Solidity: event logs(bytes arg0)
+func (_UpgradeableBeacon *UpgradeableBeaconFilterer) ParseLogs(log types.Log) (*UpgradeableBeaconLogs, error) {
+	event := new(UpgradeableBeaconLogs)
+	if err := _UpgradeableBeacon.contract.UnpackLog(event, "logs", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
 }
 
 // ValidatorUtilsMetaData contains all meta data concerning the ValidatorUtils contract.
