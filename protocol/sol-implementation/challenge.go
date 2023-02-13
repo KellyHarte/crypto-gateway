@@ -1,4 +1,4 @@
-package assertionchain
+package solimpl
 
 import (
 	"math/big"
@@ -12,14 +12,6 @@ func (c *Challenge) AddLeaf(
 	assertion *Assertion,
 	history util.HistoryCommitment,
 ) (*ChallengeVertex, error) {
-	// Refresh the inner fields of our before making on-chain calls.
-	if err := assertion.invalidate(); err != nil {
-		return nil, err
-	}
-	if err := c.invalidate(); err != nil {
-		return nil, err
-	}
-
 	// Flatten the last leaf proof for submission to the chain.
 	lastLeafProof := make([]byte, 0)
 	for _, h := range history.LastLeafProof {
@@ -29,7 +21,7 @@ func (c *Challenge) AddLeaf(
 		ChallengeId:            c.id,
 		ClaimId:                assertion.id,
 		Height:                 big.NewInt(int64(history.Height)),
-		HistoryCommitment:      history.Merkle,
+		HistoryRoot:            history.Merkle,
 		FirstState:             history.FirstLeaf,
 		FirstStatehistoryProof: make([]byte, 0), // TODO: Add in.
 		LastState:              history.LastLeaf,
