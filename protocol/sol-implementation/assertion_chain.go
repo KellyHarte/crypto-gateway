@@ -1,7 +1,7 @@
-// Package assertionchain includes an easy-to-use abstraction
+// Package solimpl includes an easy-to-use abstraction
 // around the challenge protocol contracts using their Go
 // bindings and exposes minimal details of Ethereum's internals.
-package assertionchain
+package solimpl
 
 import (
 	"bytes"
@@ -20,16 +20,17 @@ import (
 )
 
 var (
-	ErrUnconfirmedParent = errors.New("parent assertion is not confirmed")
-	ErrRejectedAssertion = errors.New("assertion already rejected")
-	ErrInvalidChildren   = errors.New("invalid children")
-	ErrNotFound          = errors.New("item not found on-chain")
-	ErrAlreadyExists     = errors.New("item already exists on-chain")
-	ErrPrevDoesNotExist  = errors.New("assertion predecessor does not exist")
-	ErrTooLate           = errors.New("too late to create assertion sibling")
-	ErrInvalidHeight     = errors.New("invalid assertion height")
-	uint256Ty, _         = abi.NewType("uint256", "", nil)
-	hashTy, _            = abi.NewType("bytes32", "", nil)
+	ErrUnconfirmedParent   = errors.New("parent assertion is not confirmed")
+	ErrNonPendingAssertion = errors.New("assertion is not pending")
+	ErrRejectedAssertion   = errors.New("assertion already rejected")
+	ErrInvalidChildren     = errors.New("invalid children")
+	ErrNotFound            = errors.New("item not found on-chain")
+	ErrAlreadyExists       = errors.New("item already exists on-chain")
+	ErrPrevDoesNotExist    = errors.New("assertion predecessor does not exist")
+	ErrTooLate             = errors.New("too late to create assertion sibling")
+	ErrInvalidHeight       = errors.New("invalid assertion height")
+	uint256Ty, _           = abi.NewType("uint256", "", nil)
+	hashTy, _              = abi.NewType("bytes32", "", nil)
 )
 
 // ChainCommitter defines a type of chain backend that supports
@@ -178,6 +179,21 @@ func (a *Assertion) Confirm() error {
 	}
 }
 
+// Reject creates a rejection for the given assertion.
+func (a *Assertion) Reject() error {
+	_, err := a.chain.writer.RejectAssertion(a.chain.txOpts, a.id)
+	switch {
+	case err == nil:
+		return nil
+	case strings.Contains(err.Error(), "Assertion does not exist"):
+		return errors.Wrapf(ErrNotFound, "assertion with id %#x", a.id)
+	case strings.Contains(err.Error(), "Assertion is not pending"):
+		return errors.Wrapf(ErrNonPendingAssertion, "assertion with id %#x", a.id)
+	default:
+		return err
+	}
+}
+
 func handleCreateSuccessionChallengeError(err error, assertionId common.Hash) error {
 	if err == nil {
 		return nil
@@ -266,4 +282,19 @@ func getAssertionId(
 		prevAssertionId,
 	)
 	return crypto.Keccak256Hash(packed)
+}
+
+func copyTxOpts(opts *bind.TransactOpts) *bind.TransactOpts {
+	return &bind.TransactOpts{
+		From:      opts.From,
+		Nonce:     opts.Nonce,
+		Signer:    opts.Signer,
+		Value:     opts.Value,
+		GasPrice:  opts.GasPrice,
+		GasFeeCap: opts.GasFeeCap,
+		GasTipCap: opts.GasTipCap,
+		GasLimit:  opts.GasLimit,
+		Context:   opts.Context,
+		NoSend:    opts.NoSend,
+	}
 }

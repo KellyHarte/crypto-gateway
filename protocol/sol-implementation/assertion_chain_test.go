@@ -1,4 +1,4 @@
-package assertionchain
+package solimpl
 
 import (
 	"context"
@@ -159,6 +159,55 @@ func TestAssertion_Confirm(t *testing.T) {
 	})
 }
 
+func TestAssertion_Reject(t *testing.T) {
+	acc, err := setupAccount()
+	require.NoError(t, err)
+
+	chain, _ := setupAssertionChainWithChallengeManager(t)
+	commit := util.StateCommitment{
+		Height:    1,
+		StateRoot: common.BytesToHash([]byte{1}),
+	}
+	genesisId := common.Hash{}
+	created, err := chain.CreateAssertion(commit, genesisId)
+	require.NoError(t, err)
+	require.Equal(t, commit.StateRoot[:], created.inner.StateHash[:])
+	acc.backend.Commit()
+
+	commit = util.StateCommitment{
+		Height:    1,
+		StateRoot: common.BytesToHash([]byte{2}),
+	}
+	created, err = chain.CreateAssertion(commit, genesisId)
+	require.NoError(t, err)
+	require.Equal(t, commit.StateRoot[:], created.inner.StateHash[:])
+	acc.backend.Commit()
+
+	_, err = chain.CreateSuccessionChallenge(genesisId)
+	require.NoError(t, err)
+
+	t.Run("Can reject assertion", func(t *testing.T) {
+		t.Skip("TODO: Can't reject assertion. Blocked by one step proof")
+		require.Equal(t, uint8(0), created.inner.Status) // Pending.
+		require.NoError(t, created.Reject())
+		acc.backend.Commit()
+		created, err = chain.AssertionByID(created.id)
+		require.NoError(t, err)
+		require.Equal(t, uint8(2), created.inner.Status) // Confirmed.
+	})
+
+	t.Run("Unknown assertion", func(t *testing.T) {
+		created.id = common.BytesToHash([]byte("meow"))
+		require.ErrorIs(t, created.Reject(), ErrNotFound)
+	})
+
+	t.Run("Already confirmed assertion", func(t *testing.T) {
+		ga, err := chain.AssertionByID(genesisId)
+		require.NoError(t, err)
+		require.ErrorIs(t, ga.Reject(), ErrNonPendingAssertion)
+	})
+}
+
 func TestChallengePeriodSeconds(t *testing.T) {
 	ctx := context.Background()
 	acc, err := setupAccount()
@@ -295,7 +344,7 @@ func setupAssertionChainWithChallengeManager(t *testing.T) (*AssertionChain, *te
 	require.NoError(t, err)
 
 	genesisStateRoot := common.BytesToHash([]byte("foo"))
-	challengePeriodSeconds := big.NewInt(30)
+	challengePeriodSeconds := big.NewInt(1000)
 	assertionChainAddr, _, _, err := outgen.DeployAssertionChain(
 		acc.txOpts,
 		acc.backend,
