@@ -1,22 +1,21 @@
 // Copyright 2021-2022, Offchain Labs, Inc.
 // For license information, see https://github.com/nitro/blob/master/LICENSE
 
+//go:build redistest
+// +build redistest
+
 package redisutil
 
 import (
-	"fmt"
+	"os"
 	"testing"
-
-	"github.com/alicebob/miniredis/v2"
-
-	"github.com/offchainlabs/nitro/util/testhelpers"
 )
 
 // t param is used to make sure this is only called in tests
-func GetTestRedisURL(t *testing.T) (*miniredis.Miniredis, string) {
-	redisServer, err := miniredis.Run()
-	testhelpers.RequireImpl(t, err)
-
-	return redisServer, fmt.Sprintf("redis://%s/0", redisServer.Addr())
-
+func GetTestRedisURL(t *testing.T) string {
+	redisUrl := os.Getenv("TEST_REDIS")
+	if redisUrl == "" {
+		redisUrl = DefaultTestRedisURL
+	}
+	return redisUrl
 }
