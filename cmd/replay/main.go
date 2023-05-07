@@ -20,11 +20,13 @@ import (
 	"github.com/ethereum/go-ethereum/log"
 	"github.com/ethereum/go-ethereum/params"
 	"github.com/ethereum/go-ethereum/rlp"
+
 	"github.com/offchainlabs/nitro/arbos"
 	"github.com/offchainlabs/nitro/arbos/arbosState"
 	"github.com/offchainlabs/nitro/arbos/arbostypes"
 	"github.com/offchainlabs/nitro/arbos/burn"
 	"github.com/offchainlabs/nitro/arbstate"
+	"github.com/offchainlabs/nitro/cmd/chaininfo"
 	"github.com/offchainlabs/nitro/das/dastree"
 	"github.com/offchainlabs/nitro/gethhook"
 	"github.com/offchainlabs/nitro/wavmio"
@@ -221,7 +223,7 @@ func main() {
 			}
 		} else {
 			log.Info("Falling back to hardcoded chain config.")
-			chainConfig, err = arbos.GetChainConfig(chainId, genesisBlockNum)
+			chainConfig, err = chaininfo.GetChainConfig(chainId, genesisBlockNum, []string{})
 			if err != nil {
 				panic(err)
 			}
@@ -247,10 +249,9 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-
 		if chainConfig == nil {
 			log.Info("No chain config in the init message. Falling back to hardcoded chain config.")
-			chainConfig, err = arbos.GetChainConfig(chainId, 0)
+			chainConfig, err = chaininfo.GetChainConfig(chainId, 0, []string{})
 			if err != nil {
 				panic(err)
 			}
