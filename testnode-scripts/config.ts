@@ -210,8 +210,10 @@ function writeConfigs(argv: any) {
                 }
             },
             "block-validator": {
-                "url": argv.validationNodeUrl,
-                "jwtsecret": valJwtSecret,
+				"validation-server" : {
+					"url": argv.validationNodeUrl,
+					"jwtsecret": valJwtSecret,
+				}
             }
         },
         "init": {
