@@ -9,15 +9,14 @@ arbitrum::arbitrum_main!(user_main);
 
 fn user_main(input: Vec<u8>) -> Result<Vec<u8>, Vec<u8>> {
     let mut input = input.as_slice();
-    let should_revert_all = input[0];
-    let count = input[1];
-    input = &input[2..];
+    let count = input[0];
+    input = &input[1..];
 
     // combined output of all calls
     let mut output = vec![];
 
-    println(format!("Calling {count} contract(s), and reverting all? {}", should_revert_all));
-    for i in 0..count {
+    println(format!("Calling {count} contract(s)"));
+    for _ in 0..count {
         let length = u32::from_be_bytes(input[..4].try_into().unwrap()) as usize;
         input = &input[4..];
 
@@ -37,38 +36,26 @@ fn user_main(input: Vec<u8>) -> Result<Vec<u8>, Vec<u8>> {
         let data = &curr[20..];
         println(match value {
             Some(value) if value != Bytes32::default() => format!(
-                "{i} Calling {addr} with {} bytes and value {} {kind}",
-                hex::encode(data),
-                hex::encode(&value)
+                "Calling {addr} with {} bytes and value {} {kind}",
+                data.len(),
+                hex::encode(value)
             ),
-            _ => format!("{i} Calling {addr} with {} bytes {kind}", hex::encode(data)),
+            _ => format!("Calling {addr} with {} bytes {kind}", curr.len()),
         });
+
         let return_data = match kind {
             0 => Call::new().value(value.unwrap_or_default()),
             1 => Call::new_delegate(),
             2 => Call::new_static(),
             x => panic!("unknown call kind {x}"),
-        }.call(addr, data);
-        let results = match return_data {
-            Ok(data) => {
-                println(format!("SUCCESS Call {}", i));
-                Ok::<Vec<u8>, Vec<u8>>(data)
-            },
-            Err(data) => {
-                println(format!("FAILED Call {}", i));
-                if should_revert_all == 1 {
-                    return Err(data);
-                }
-                Ok(data)
-            }
-        }?;
-        if !results.is_empty() {
+        }.call(addr, data)?;
+        if !return_data.is_empty() {
             println(format!(
-                "{i} Contract {addr} returned {} bytes",
-                results.len(),
+                "Contract {addr} returned {} bytes",
+                return_data.len()
             ));
         }
-        output.extend(results);
+        output.extend(return_data);
         input = next;
     }
 
@@ -76,5 +63,5 @@ fn user_main(input: Vec<u8>) -> Result<Vec<u8>, Vec<u8>> {
 }
 
 fn println(_text: impl AsRef<str>) {
-    //arbitrum::debug::println(text)
+    // arbitrum::debug::println(text)
 }
