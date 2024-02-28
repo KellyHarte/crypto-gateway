@@ -13,8 +13,8 @@ pub fn environ_sizes_get<'a, E: CallerEnv<'a>>(
     length_ptr: Uptr,
     data_size_ptr: Uptr,
 ) -> Errno {
-    caller_env.caller_write_u32(length_ptr, 0);
-    caller_env.caller_write_u32(data_size_ptr, 0);
+    caller_env.write_u32(length_ptr, 0);
+    caller_env.write_u32(data_size_ptr, 0);
     ERRNO_SUCCESS
 }
 
@@ -31,12 +31,12 @@ pub fn fd_write<'a, E: CallerEnv<'a>>(
     let mut size = 0;
     for i in 0..iovecs_len {
         let ptr = iovecs_ptr + i * 8;
-        let iovec = caller_env.caller_read_u32(ptr);
-        let len = caller_env.caller_read_u32(ptr + 4);
-        caller_env.caller_print_string(iovec, len);
+        let iovec = caller_env.read_u32(ptr);
+        let len = caller_env.read_u32(ptr + 4);
+        caller_env.print_string(iovec, len);
         size += len;
     }
-    caller_env.caller_write_u32(ret_ptr, size);
+    caller_env.write_u32(ret_ptr, size);
     ERRNO_SUCCESS
 }
 
@@ -220,22 +220,22 @@ pub fn clock_time_get<'a, E: CallerEnv<'a>>(
     _precision: u64,
     time_ptr: Uptr,
 ) -> Errno {
-    caller_env.caller_advance_time(TIME_INTERVAL);
-    caller_env.caller_write_u64(time_ptr, caller_env.caller_get_time());
+    caller_env.advance_time(TIME_INTERVAL);
+    caller_env.write_u64(time_ptr, caller_env.get_time());
     ERRNO_SUCCESS
 }
 
 pub fn random_get<'a, E: CallerEnv<'a>>(mut caller_env: E, mut buf: u32, mut len: u32) -> Errno {
     while len >= 4 {
         let next_rand = caller_env.next_rand_u32();
-        caller_env.caller_write_u32(buf, next_rand);
+        caller_env.write_u32(buf, next_rand);
         buf += 4;
         len -= 4;
     }
     if len > 0 {
         let mut rem = caller_env.next_rand_u32();
         for _ in 0..len {
-            caller_env.caller_write_u8(buf, rem as u8);
+            caller_env.write_u8(buf, rem as u8);
             buf += 1;
             rem >>= 8;
         }
@@ -248,14 +248,14 @@ pub fn args_sizes_get<'a, E: CallerEnv<'a>>(
     length_ptr: Uptr,
     data_size_ptr: Uptr,
 ) -> Errno {
-    caller_env.caller_write_u32(length_ptr, 1);
-    caller_env.caller_write_u32(data_size_ptr, 4);
+    caller_env.write_u32(length_ptr, 1);
+    caller_env.write_u32(data_size_ptr, 4);
     ERRNO_SUCCESS
 }
 
 pub fn args_get<'a, E: CallerEnv<'a>>(mut caller_env: E, argv_buf: Uptr, data_buf: Uptr) -> Errno {
-    caller_env.caller_write_u32(argv_buf, data_buf as u32);
-    caller_env.caller_write_u32(data_buf, 0x6E6962); // "bin\0"
+    caller_env.write_u32(argv_buf, data_buf as u32);
+    caller_env.write_u32(data_buf, 0x6E6962); // "bin\0"
     ERRNO_SUCCESS
 }
 
@@ -270,15 +270,15 @@ pub fn poll_oneoff<'a, E: CallerEnv<'a>>(
     const SUBSCRIPTION_SIZE: u32 = 48;
     for i in 0..nsubscriptions {
         let subs_base = in_subs + (SUBSCRIPTION_SIZE * (i as u32));
-        let subs_type = caller_env.caller_read_u32(subs_base + 8);
+        let subs_type = caller_env.read_u32(subs_base + 8);
         if subs_type != 0 {
             // not a clock subscription type
             continue;
         }
-        let user_data = caller_env.caller_read_u32(subs_base);
-        caller_env.caller_write_u32(out_evt, user_data);
-        caller_env.caller_write_u32(out_evt + 8, 0);
-        caller_env.caller_write_u32(nevents_ptr, 1);
+        let user_data = caller_env.read_u32(subs_base);
+        caller_env.write_u32(out_evt, user_data);
+        caller_env.write_u32(out_evt + 8, 0);
+        caller_env.write_u32(nevents_ptr, 1);
         return ERRNO_SUCCESS;
     }
     ERRNO_INTVAL
