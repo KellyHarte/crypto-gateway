@@ -15,8 +15,8 @@ pub enum BrotliStatus {
 #[derive(PartialEq)]
 #[repr(usize)]
 pub(super) enum BrotliBool {
-    True,
     False,
+    True,
 }
 
 #[repr(C)]
