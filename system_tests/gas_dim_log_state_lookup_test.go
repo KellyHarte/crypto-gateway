@@ -34,7 +34,7 @@ func TestDimLogBalanceCold(t *testing.T) {
 	defer cleanup()
 
 	_, contract := deployGasDimensionTestContract(t, builder, auth, gasdimensionsgen.DeployBalance)
-	receipt := callOnContract(t, builder, auth, contract.CallBalanceCold)
+	_, receipt := callOnContract(t, builder, auth, contract.CallBalanceCold)
 
 	traceResult := callDebugTraceTransactionWithLogger(t, ctx, builder, receipt.TxHash)
 	balanceLog := getSpecificDimensionLog(t, traceResult.DimensionLogs, "BALANCE")
@@ -66,7 +66,7 @@ func TestDimLogBalanceWarm(t *testing.T) {
 	defer cleanup()
 
 	_, contract := deployGasDimensionTestContract(t, builder, auth, gasdimensionsgen.DeployBalance)
-	receipt := callOnContract(t, builder, auth, contract.CallBalanceWarm)
+	_, receipt := callOnContract(t, builder, auth, contract.CallBalanceWarm)
 
 	traceResult := callDebugTraceTransactionWithLogger(t, ctx, builder, receipt.TxHash)
 	balanceLog := getSpecificDimensionLog(t, traceResult.DimensionLogs, "BALANCE")
@@ -103,7 +103,7 @@ func TestDimLogExtCodeSizeCold(t *testing.T) {
 	defer cleanup()
 
 	_, contract := deployGasDimensionTestContract(t, builder, auth, gasdimensionsgen.DeployExtCodeSize)
-	receipt := callOnContract(t, builder, auth, contract.GetExtCodeSizeCold)
+	_, receipt := callOnContract(t, builder, auth, contract.GetExtCodeSizeCold)
 
 	traceResult := callDebugTraceTransactionWithLogger(t, ctx, builder, receipt.TxHash)
 	extCodeSizeLog := getSpecificDimensionLog(t, traceResult.DimensionLogs, "EXTCODESIZE")
@@ -135,7 +135,7 @@ func TestDimLogExtCodeSizeWarm(t *testing.T) {
 	defer cleanup()
 
 	_, contract := deployGasDimensionTestContract(t, builder, auth, gasdimensionsgen.DeployExtCodeSize)
-	receipt := callOnContract(t, builder, auth, contract.GetExtCodeSizeWarm)
+	_, receipt := callOnContract(t, builder, auth, contract.GetExtCodeSizeWarm)
 
 	traceResult := callDebugTraceTransactionWithLogger(t, ctx, builder, receipt.TxHash)
 	extCodeSizeLog := getSpecificDimensionLog(t, traceResult.DimensionLogs, "EXTCODESIZE")
@@ -172,7 +172,7 @@ func TestDimLogExtCodeHashCold(t *testing.T) {
 	defer cleanup()
 
 	_, contract := deployGasDimensionTestContract(t, builder, auth, gasdimensionsgen.DeployExtCodeHash)
-	receipt := callOnContract(t, builder, auth, contract.GetExtCodeHashCold)
+	_, receipt := callOnContract(t, builder, auth, contract.GetExtCodeHashCold)
 
 	traceResult := callDebugTraceTransactionWithLogger(t, ctx, builder, receipt.TxHash)
 	extCodeHashLog := getSpecificDimensionLog(t, traceResult.DimensionLogs, "EXTCODEHASH")
@@ -204,7 +204,7 @@ func TestDimLogExtCodeHashWarm(t *testing.T) {
 	defer cleanup()
 
 	_, contract := deployGasDimensionTestContract(t, builder, auth, gasdimensionsgen.DeployExtCodeHash)
-	receipt := callOnContract(t, builder, auth, contract.GetExtCodeHashWarm)
+	_, receipt := callOnContract(t, builder, auth, contract.GetExtCodeHashWarm)
 
 	traceResult := callDebugTraceTransactionWithLogger(t, ctx, builder, receipt.TxHash)
 	extCodeHashLog := getSpecificDimensionLog(t, traceResult.DimensionLogs, "EXTCODEHASH")
@@ -244,7 +244,7 @@ func TestDimLogSloadCold(t *testing.T) {
 	defer cleanup()
 
 	_, contract := deployGasDimensionTestContract(t, builder, auth, gasdimensionsgen.DeploySload)
-	receipt := callOnContract(t, builder, auth, contract.ColdSload)
+	_, receipt := callOnContract(t, builder, auth, contract.ColdSload)
 
 	traceResult := callDebugTraceTransactionWithLogger(t, ctx, builder, receipt.TxHash)
 	sloadLog := getSpecificDimensionLog(t, traceResult.DimensionLogs, "SLOAD")
@@ -277,7 +277,7 @@ func TestDimLogSloadWarm(t *testing.T) {
 	defer cleanup()
 
 	_, contract := deployGasDimensionTestContract(t, builder, auth, gasdimensionsgen.DeploySload)
-	receipt := callOnContract(t, builder, auth, contract.WarmSload)
+	_, receipt := callOnContract(t, builder, auth, contract.WarmSload)
 
 	traceResult := callDebugTraceTransactionWithLogger(t, ctx, builder, receipt.TxHash)
 	sloadLog := getSpecificDimensionLog(t, traceResult.DimensionLogs, "SLOAD")
